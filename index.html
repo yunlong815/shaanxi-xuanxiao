@@ -1,0 +1,2477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>陕西高职单招择校通 · 测一测你能上哪所学校</title>
+<meta name="description" content="覆盖陕西高职单招院校专业库，12道选择题，生成冲稳保择校报告。三校生重点关注。">
+<style>
+:root{
+  --radius:16px;
+  /* 默认：科技蓝（深色科技风） */
+  --bg:#0b1220; --card:#121b30; --text:#e8eefc; --muted:#8fa0bd; --border:#223052;
+  --primary:#38bdf8; --primary-dark:#7dd3fc; --primary-bg:rgba(56,189,248,.12);
+  --g1:#0ea5e9; --g2:#2563eb; --g3:#22d3ee;
+  --grid:rgba(125,211,252,.08);
+  --ok:#34d399; --ok-bg:rgba(52,211,153,.12); --warm:#fbbf24; --warm-bg:rgba(251,191,36,.12);
+  --risk:#f87171; --risk-bg:rgba(248,113,113,.12); --gold:#fbbf24; --gold-bg:rgba(251,191,36,.14);
+  --header-bg:rgba(11,18,32,.9);
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px -12px rgba(0,0,0,.5);
+  --shadow-lg:0 4px 12px rgba(0,0,0,.4),0 24px 48px -24px rgba(14,165,233,.35);
+}
+:root[data-theme="aurora"]{
+  --bg:#12081f; --card:#1c0f2e; --text:#f3e8ff; --muted:#b39ddb; --border:#35235a;
+  --primary:#a78bfa; --primary-dark:#c4b5fd; --primary-bg:rgba(167,139,250,.14);
+  --g1:#7c3aed; --g2:#c026d3; --g3:#8b5cf6;
+  --grid:rgba(196,181,253,.08);
+  --ok:#34d399; --ok-bg:rgba(52,211,153,.14); --warm:#fbbf24; --warm-bg:rgba(251,191,36,.14);
+  --risk:#fb7185; --risk-bg:rgba(251,113,133,.14); --gold:#fbbf24; --gold-bg:rgba(251,191,36,.14);
+  --header-bg:rgba(18,8,31,.9);
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px -12px rgba(0,0,0,.5);
+  --shadow-lg:0 4px 12px rgba(0,0,0,.4),0 24px 48px -24px rgba(124,58,237,.4);
+}
+:root[data-theme="cloud"]{
+  --bg:#f4f5fb; --card:#ffffff; --text:#141828; --muted:#5d6577; --border:#e7eaf2;
+  --primary:#4f46e5; --primary-dark:#3730a3; --primary-bg:#eef0ff;
+  --g1:#4f46e5; --g2:#6d28d9; --g3:#a855f7;
+  --grid:rgba(79,70,229,.06);
+  --ok:#0d9e5c; --ok-bg:#e6f7ef; --warm:#e8842a; --warm-bg:#fdf2e4;
+  --risk:#dc3d43; --risk-bg:#fdeced; --gold:#b25a00; --gold-bg:#fff4e6;
+  --header-bg:rgba(255,255,255,.9);
+  --shadow:0 1px 2px rgba(20,24,40,.05),0 8px 24px -12px rgba(20,24,40,.12);
+  --shadow-lg:0 4px 12px rgba(20,24,40,.08),0 24px 48px -24px rgba(79,70,229,.25);
+}
+:root[data-theme="sunset"]{
+  --bg:#faf5ef; --card:#ffffff; --text:#2b2118; --muted:#8a7a6a; --border:#ecdfcc;
+  --primary:#ea580c; --primary-dark:#c2410c; --primary-bg:#ffefe4;
+  --g1:#f97316; --g2:#ea580c; --g3:#f59e0b;
+  --grid:rgba(234,88,12,.07);
+  --ok:#0d9e5c; --ok-bg:#e6f7ef; --warm:#d97706; --warm-bg:#fdf2e4;
+  --risk:#dc3d43; --risk-bg:#fdecec; --gold:#92400e; --gold-bg:#fef3c7;
+  --header-bg:rgba(250,245,239,.92);
+  --shadow:0 1px 2px rgba(80,50,20,.06),0 8px 24px -12px rgba(80,50,20,.14);
+  --shadow-lg:0 4px 12px rgba(80,50,20,.08),0 24px 48px -24px rgba(249,115,22,.3);
+}
+:root[data-theme="forest"]{
+  --bg:#0a1512; --card:#0f2119; --text:#dff5e8; --muted:#8fb8a3; --border:#1e3d2f;
+  --primary:#34d399; --primary-dark:#6ee7b7; --primary-bg:rgba(52,211,153,.12);
+  --g1:#059669; --g2:#10b981; --g3:#2dd4bf;
+  --grid:rgba(110,231,183,.07);
+  --ok:#34d399; --ok-bg:rgba(52,211,153,.14); --warm:#fbbf24; --warm-bg:rgba(251,191,36,.14);
+  --risk:#f87171; --risk-bg:rgba(248,113,113,.14); --gold:#fbbf24; --gold-bg:rgba(251,191,36,.14);
+  --header-bg:rgba(10,21,18,.9);
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px -12px rgba(0,0,0,.5);
+  --shadow-lg:0 4px 12px rgba(0,0,0,.4),0 24px 48px -24px rgba(16,185,129,.3);
+}
+:root[data-theme="neon"]{
+  --bg:#05050f; --card:#101024; --text:#f1f2ff; --muted:#9a9cc4; --border:#262650;
+  --primary:#f472b6; --primary-dark:#f9a8d4; --primary-bg:rgba(244,114,182,.12);
+  --g1:#db2777; --g2:#8b5cf6; --g3:#f472b6;
+  --grid:rgba(244,114,182,.08);
+  --ok:#34d399; --ok-bg:rgba(52,211,153,.14); --warm:#fbbf24; --warm-bg:rgba(251,191,36,.14);
+  --risk:#fb7185; --risk-bg:rgba(251,113,133,.14); --gold:#fbbf24; --gold-bg:rgba(251,191,36,.14);
+  --header-bg:rgba(5,5,15,.9);
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 8px 24px -12px rgba(0,0,0,.6);
+  --shadow-lg:0 4px 12px rgba(0,0,0,.5),0 24px 48px -24px rgba(219,39,119,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+a{color:var(--primary);text-decoration:none}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+/* 顶栏 */
+header{position:sticky;top:0;z-index:50;background:var(--header-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;height:60px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px;white-space:nowrap}
+.logo .lg-ic{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--g1),var(--g2) 55%,var(--g3));display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;box-shadow:0 4px 10px -2px rgba(79,70,229,.5)}
+.logo em{font-style:normal;background:linear-gradient(90deg,var(--g1),var(--g3));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{margin-left:auto;display:flex;gap:4px}
+.nav-links a{padding:8px 16px;border-radius:999px;font-size:15px;color:var(--muted);font-weight:500;white-space:nowrap}
+.nav-links a.active,.nav-links a:hover{background:var(--primary-bg);color:var(--primary-dark)}
+.nav-badge{display:none;margin-left:6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--primary);color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center;vertical-align:middle}
+.nav-badge.on{display:inline-block}
+.nav-links a.nav-exam{background:linear-gradient(135deg,#23C1E4,#56D9F7 55%,#80EBFB);color:#083540;font-weight:700;box-shadow:0 2px 8px -2px rgba(35,193,228,.5)}
+.nav-links a.nav-exam:hover{background:linear-gradient(135deg,#1cb4d8,#43cdef 55%,#6fe4fb);color:#083540}
+/* 首页 hero */
+.hero{position:relative;overflow:hidden;color:#fff;padding:64px 0 120px;background-image:repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 46px),repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 46px),linear-gradient(140deg,var(--g1) 0%,var(--g2) 45%,var(--g3) 100%)}
+.hero::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.09);top:-160px;right:-80px}
+.hero::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.07);bottom:-120px;left:-60px}
+.hero .wrap{position:relative;z-index:1}
+.hero .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600;margin-bottom:18px}
+.hero h1{font-size:40px;letter-spacing:.5px;line-height:1.25;margin-bottom:14px}
+.hero h1 span{background:linear-gradient(90deg,#ffd86b,#ffb3c1);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:16.5px;color:rgba(255,255,255,.85);max-width:600px;margin-bottom:28px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 34px;border-radius:999px;font-size:16px;font-weight:700;border:none;cursor:pointer;transition:.18s}
+.btn.primary{background:var(--card);color:var(--primary-dark);border:1px solid var(--primary);box-shadow:0 10px 24px -8px rgba(0,0,0,.35)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px -8px rgba(0,0,0,.4)}
+.btn.line{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+.btn.line:hover{background:rgba(255,255,255,.25)}
+.btn.small{padding:9px 24px;font-size:14px}
+.btn.ghost{background:var(--card);color:var(--primary);border:1.5px solid var(--primary)}
+.btn.ghost:hover{background:var(--primary-bg)}
+/* 首页下方上移卡片 */
+.home-body{margin-top:-84px;position:relative;z-index:2}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:40px}
+.pledge{background:var(--primary-bg);border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:14px;padding:16px 20px;font-size:13.5px;color:var(--text);line-height:1.75;margin-bottom:26px}
+.pledge b{color:var(--primary-dark)}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);text-align:center}
+.stat b{display:block;font-size:28px;background:linear-gradient(90deg,var(--g1),var(--g3));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat span{font-size:13px;color:var(--muted)}
+/* 分数速查 */
+/* 分数尺（跟随主题） */
+.ruler{background:linear-gradient(135deg,var(--primary-bg),var(--card) 60%);border:1px solid var(--border);border-radius:22px;padding:34px 36px;margin-bottom:40px;color:var(--text);display:grid;grid-template-columns:1.05fr 1fr;gap:40px;box-shadow:var(--shadow-lg)}
+.ruler-eyebrow{display:flex;align-items:center;gap:10px;color:var(--primary);font-weight:800;font-size:14px;letter-spacing:2px;margin-bottom:14px}
+.ruler-eyebrow i{width:26px;height:2px;background:var(--primary);display:inline-block}
+.ruler-h{font-size:29px;font-weight:800;line-height:1.35;color:var(--text);margin-bottom:22px}
+.ruler-num{font-weight:800;line-height:1;margin-bottom:14px}
+.ruler-num b{font-size:76px;color:var(--primary);letter-spacing:-1px}
+.ruler-num span{font-size:20px;color:var(--muted);margin-left:6px}
+.ruler-desc{font-size:13.5px;color:var(--muted);line-height:1.7;margin-bottom:20px;max-width:340px}
+.ruler input[type=range]{width:100%;flex:none;height:5px;-webkit-appearance:none;appearance:none;background:var(--border);border-radius:99px;outline:none;margin:6px 0}
+.ruler input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:5px;background:var(--primary);border:none;box-shadow:0 2px 10px -2px var(--primary);cursor:pointer}
+.ruler input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:5px;background:var(--primary);border:none;cursor:pointer}
+.ruler-scale{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:2px}
+.ruler-scale em{font-style:normal;color:var(--muted)}
+.ruler-boxes{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:18px;background:var(--card)}
+.rbox{padding:18px 16px;border-right:1px solid var(--border)}
+.rbox:last-child{border-right:none}
+.rbox b{display:block;font-size:34px;font-weight:800;line-height:1}
+.rbox span{font-size:13px;color:var(--muted);margin-top:6px;display:block}
+.rbox-ok b{color:var(--ok)}.rbox-mid b{color:var(--warm)}.rbox-far b{color:var(--muted)}
+.ruler-list{display:flex;flex-direction:column;max-height:280px;overflow:auto}
+.rl-item{display:flex;justify-content:space-between;align-items:center;padding:11px 4px;border-bottom:1px solid var(--border);font-size:14.5px;color:var(--text);cursor:pointer;transition:.12s}
+.rl-item:hover{background:var(--primary-bg);color:var(--primary-dark)}
+.rl-item b{color:var(--primary);font-weight:800}
+.rl-more{font-size:12.5px;color:var(--muted);padding:8px 4px}
+.rl-empty{font-size:13.5px;color:var(--muted);padding:14px 4px;line-height:1.7}
+.ruler-foot{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.6}
+.ruler-foot a{color:var(--primary)}
+.ruler-cta{display:flex;gap:18px;margin-top:16px;flex-wrap:wrap}
+.ruler-cta a{color:var(--primary);font-weight:700;font-size:14px}
+@media(max-width:760px){.ruler{grid-template-columns:1fr;gap:26px;padding:26px 22px}.ruler-h{font-size:24px}.ruler-num b{font-size:60px}}
+/* 三步走 */
+section.block{padding:8px 0 36px}
+h2.sec{font-size:23px;margin-bottom:6px}
+h2.sec small{font-size:13.5px;color:var(--muted);font-weight:400;margin-left:8px}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.s3{position:relative;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);overflow:hidden}
+.s3::after{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--g1),var(--g3))}
+.s3 .num{font-size:15px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.s3 .t{font-weight:800;font-size:17px;margin-bottom:6px}
+.s3 p{font-size:13.5px;color:var(--muted)}
+/* 表格 */
+.tblwrap{overflow-x:auto;border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--border)}
+table.tline{width:100%;border-collapse:collapse;background:var(--card);font-size:14px;min-width:600px}
+table.tline thead tr{background:linear-gradient(90deg,var(--g1),var(--g2));color:#fff;text-align:left}
+table.tline th{padding:12px 16px;font-weight:600;white-space:nowrap}
+table.tline td{padding:10px 16px;border-top:1px solid var(--border);white-space:nowrap}
+table.tline tbody tr{cursor:pointer;transition:.1s}
+table.tline tbody tr:hover{background:var(--primary-bg)}
+table.tline td b{cursor:pointer}
+/* 院校库 */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;align-items:center}
+.filters select,.filters input{padding:10px 14px;border:1.5px solid var(--border);border-radius:12px;font-size:14px;background:var(--card);color:var(--text);transition:.15s}
+.filters input{flex:1;min-width:180px}
+.filters input:focus,.filters select:focus{border-color:var(--primary);outline:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px}
+.col-card{position:relative;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;cursor:pointer;transition:.18s;box-shadow:var(--shadow)}
+.col-card:hover{border-color:transparent;transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.col-card .name{font-weight:800;font-size:16.5px;margin-bottom:4px}
+.col-card .meta{font-size:13px;color:var(--muted);margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:var(--primary-bg);color:var(--primary-dark);border-radius:8px;font-size:12px;padding:2px 9px;font-weight:500}
+.tag.hot{background:var(--gold-bg);color:var(--gold)}
+.lineinfo{margin-top:12px;font-size:13px;color:var(--muted);border-top:1px dashed var(--border);padding-top:10px}
+.lineinfo b{color:var(--text)}
+.lineinfo .sx{color:var(--risk);font-weight:700}
+.diff-tag{display:inline-block;border-radius:8px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+/* 问卷 */
+.quiz-shell{max-width:660px;margin:34px auto}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.quiz-step{font-size:13.5px;color:var(--muted);font-weight:600}
+.quiz-dots{display:flex;gap:5px}
+.quiz-dots i{width:8px;height:8px;border-radius:50%;background:var(--border);transition:.2s}
+.quiz-dots i.on{background:var(--primary);transform:scale(1.15)}
+ .quiz-dots i.done{background:var(--g3)}
+.progress{height:7px;background:var(--border);border-radius:99px;overflow:hidden;margin-bottom:22px}
+.progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--g1),var(--g3));transition:.3s}
+.quiz-box{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:32px 30px;box-shadow:var(--shadow-lg);color:var(--text)}
+.q-emoji{font-size:30px;margin-bottom:10px;display:block}
+.q-title{font-size:21px;font-weight:800;margin-bottom:6px}
+.q-sub{font-size:14px;color:var(--muted);margin-bottom:22px}
+.opts{display:grid;gap:11px}
+.opt{border:1.5px solid var(--border);border-radius:14px;padding:14px 18px;cursor:pointer;font-size:15.5px;transition:.13s;background:var(--card);color:var(--text);display:flex;align-items:center;gap:12px}
+.opt:hover{border-color:var(--primary);background:var(--primary-bg)}
+.opt.sel{border-color:var(--primary);background:var(--primary-bg);font-weight:700}
+.opt .ic{font-size:20px;width:26px;text-align:center}
+.opt .side{margin-left:auto;display:none;color:var(--primary);font-weight:800}
+.opt.sel .side{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1.5px solid var(--border);border-radius:999px;padding:9px 18px;font-size:14.5px;cursor:pointer;transition:.13s;background:var(--card);color:var(--text)}
+.chip:hover{border-color:var(--primary)}
+.chip.sel{border-color:var(--primary);background:linear-gradient(90deg,var(--g1),var(--g2));color:#fff;font-weight:700;box-shadow:0 4px 12px -4px rgba(79,70,229,.5)}
+.chip .cd{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.chip.sel .cd{color:rgba(255,255,255,.8)}
+.q-actions{display:flex;justify-content:space-between;margin-top:28px;gap:10px}
+.q-actions .btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.ghost.small,.q-actions .btn{padding:10px 26px;font-size:15px}
+.muted-note{font-size:12.5px;color:var(--muted);margin-top:16px;text-align:center}
+/* 结果 */
+.result-head{max-width:880px;margin:34px auto 0;text-align:center}
+.rpt{position:relative;overflow:hidden;background-image:repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 46px),linear-gradient(135deg,var(--g1),var(--g2) 55%,var(--g3));border-radius:24px;padding:38px 30px;color:#fff;box-shadow:var(--shadow-lg)}
+.rpt::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.08);top:-120px;right:-60px}
+.rpt h2{font-size:26px;margin-bottom:8px;position:relative}
+.rpt .r-meta{font-size:15px;color:rgba(255,255,255,.85);position:relative}
+.rpt .r-chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px;position:relative}
+.rpt .r-chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:8px 18px;font-size:14px}
+.rpt .r-chip b{font-size:19px;margin-left:2px}
+.tier{max-width:880px;margin:26px auto}
+.tier-head{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;border-bottom:2px solid var(--border);padding-bottom:10px}
+.tier-head .t{font-size:20px;font-weight:800}
+.tier-head .d{font-size:13px;color:var(--muted)}
+.tier-head .cnt{margin-left:auto;font-size:13px;font-weight:700;border-radius:8px;padding:2px 10px}
+.rec{background:var(--card);border:1px solid var(--border);border-left:5px solid var(--primary);border-radius:14px;padding:20px;margin-bottom:14px;box-shadow:var(--shadow);transition:.15s}
+.rec:hover{transform:translateX(3px)}
+.rec.chong{border-left-color:var(--risk)}
+.rec.wen{border-left-color:var(--warm)}
+.rec.bao{border-left-color:var(--ok)}
+.rec-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+.rec-top .name{font-size:18px;font-weight:800;cursor:pointer}
+.rec-top .name:hover{color:var(--primary)}
+.rec-top .nat{font-size:12px;color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:1px 8px}
+.match{margin-left:auto;border-radius:9px;padding:3px 12px;font-size:14px;font-weight:800}
+.chong .match{background:var(--risk-bg);color:var(--risk)}
+.wen .match{background:var(--warm-bg);color:var(--warm)}
+.bao .match{background:var(--ok-bg);color:var(--ok)}
+.rec-meta{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.rec-meta b{color:var(--text)}
+/* 分数条 */
+.scorebar{margin:12px 0 14px;position:relative}
+.sb-scale{height:10px;border-radius:99px;background:linear-gradient(90deg,#fde3e4,#fdebcf 45%,#e0f5e9);position:relative}
+.sb-you{position:absolute;top:-8px;width:3px;height:26px;background:var(--primary-dark);border-radius:2px}
+.sb-you::after{content:"你 "attr(data-v);position:absolute;top:-22px;left:-14px;font-size:12px;font-weight:800;color:var(--primary-dark);white-space:nowrap}
+.sb-line{position:absolute;top:-2px;width:3px;height:14px;background:var(--risk);border-radius:2px;transform:translateX(-3px)}
+.sb-cap{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px}
+.rec .majors{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.reason{font-size:13px;color:var(--primary-dark);background:var(--primary-bg);border-radius:9px;padding:6px 12px;display:inline-block}
+.warn{font-size:13px;color:var(--gold);background:var(--gold-bg);border-radius:9px;padding:6px 12px;display:inline-block;margin-left:6px}
+.match-note{font-size:11.5px;color:var(--muted);margin:2px 0 8px}
+.qual-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.qtag{font-size:12.5px;font-weight:600;color:var(--primary-dark);background:var(--primary-bg);border-radius:8px;padding:4px 11px}
+/* 方向卡 */
+.dirgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.dircard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.dircard .dh{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;margin-bottom:8px}
+.dircard .dh .rk{width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
+.dircard p{font-size:13.5px;color:var(--muted)}
+.dircard p b{color:var(--text)}
+.guide{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+.guide h3{margin-bottom:10px;font-size:17px}
+.guide ol{padding-left:20px;font-size:14px;color:var(--muted)}
+.guide ol li{margin:7px 0}
+.guide ol b{color:var(--text)}
+/* 无统一线院校卡片 */
+.noline-block{margin-top:16px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.nb-head{font-size:14.5px;color:var(--muted);margin-bottom:14px}
+.nb-head b{color:var(--primary-dark);font-size:16px}
+.nb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.nb-card{border:1px solid var(--border);border-radius:12px;padding:12px 14px;cursor:pointer;transition:.15s;background:var(--card)}
+.nb-card:hover{border-color:var(--primary);background:var(--primary-bg);transform:translateY(-2px)}
+.nb-name{font-weight:700;font-size:14px;margin-bottom:2px}
+.nb-meta{font-size:12px;color:var(--muted);margin-bottom:8px}
+.nb-tags{display:flex;flex-wrap:wrap;gap:4px}
+.nb-tags .tag{font-size:11px;padding:1px 7px}
+/* 多维匹配条 */
+.mdgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin:10px 0 12px}
+.mdbar{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.mdbar span{width:60px;flex:none}
+.mdbar b{width:28px;text-align:right;color:var(--text)}
+.mdtrack{flex:1;height:7px;border-radius:99px;background:var(--bg);overflow:hidden}
+.mdtrack i{display:block;height:100%;border-radius:99px}
+/* 弹窗 */
+.modal-mask{position:fixed;inset:0;background:rgba(18,20,38,.5);backdrop-filter:blur(4px);z-index:100;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:34px 16px}
+.modal-mask.show{display:flex}
+.modal{background:var(--card);border-radius:22px;max-width:720px;width:100%;padding:30px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.modal h3{font-size:22px;margin-bottom:4px;padding-right:30px}
+.modal .close{float:right;font-size:22px;cursor:pointer;color:var(--muted);line-height:1}
+.modal .m-meta{color:var(--muted);font-size:14px;margin-bottom:16px}
+.m-lines{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.m-lines .pill{background:var(--primary-bg);color:var(--primary-dark);border-radius:10px;padding:7px 16px;font-size:14px}
+.m-lines .pill b{font-size:16px}
+.official{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.off-btn{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;padding:7px 14px;border-radius:10px;background:var(--primary-bg);color:var(--primary-dark);border:1px solid var(--border);cursor:pointer;transition:.12s;text-decoration:none}
+.off-btn:hover{border-color:var(--primary);transform:translateY(-1px)}
+.off-tel{background:var(--ok-bg);color:var(--ok)}
+.off-mute{background:var(--bg);color:var(--muted);cursor:default}
+.off-note{width:100%;font-size:12px;color:var(--gold);background:var(--gold-bg);border-radius:8px;padding:6px 10px}
+.cat-group{margin-bottom:14px}
+.cat-group .cg-title{font-weight:700;font-size:15px;margin-bottom:7px}
+.cat-group ul{list-style:none;display:flex;flex-wrap:wrap;gap:7px}
+.cat-group li{background:var(--bg);border-radius:8px;padding:4px 11px;font-size:13px;transition:.12s}
+.cat-group li:hover{background:var(--primary-bg);color:var(--primary-dark)}
+.cat-group p{margin:0;font-size:14px;line-height:1.7}
+.cat-group li.hot{background:var(--gold-bg);color:var(--gold);font-weight:700}
+.empty{text-align:center;color:var(--muted);padding:36px 0;background:var(--card);border-radius:14px;border:1px dashed var(--border)}
+footer{margin-top:60px;padding:30px 0 44px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+.fade{animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:760px){
+  .nav{height:auto;flex-wrap:wrap;padding:8px 0;gap:8px}
+  .nav-links{width:100%;margin-left:0;flex-wrap:wrap;gap:5px}
+  .nav-links a{padding:6px 12px;font-size:13.5px}
+  .theme-nav-btn{height:32px;font-size:12.5px;padding:0 12px}
+  .theme-nav-btn .t-sw{width:18px;height:18px}
+  .hero{padding:44px 0 100px}
+  .hero h1{font-size:28px}
+  .hero p{font-size:15px}
+  .logo{font-size:16px}
+  .nav-links a{padding:6px 11px;font-size:13.5px}
+  .quiz-box{padding:24px 18px}
+  .q-title{font-size:18px}
+  .rec-top .name{font-size:16px}
+  .rpt{padding:28px 20px}
+  .qc-score b{font-size:28px}
+}
+/* ===== 主题切换（导航栏） ===== */
+.theme-menu{position:relative;display:flex;align-items:center}
+.theme-nav-btn{display:flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--border);cursor:pointer;font-size:13.5px;font-weight:600;color:var(--text);transition:.15s}
+.theme-nav-btn:hover{border-color:var(--primary)}
+.theme-nav-btn .t-sw{width:20px;height:20px;border-radius:50%}
+.theme-nav-btn .t-chev{font-size:11px;color:var(--muted)}
+.theme-panel-nav{position:absolute;top:44px;right:0;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;display:none;box-shadow:var(--shadow-lg);width:250px;color:var(--text)}
+.theme-panel-nav.show{display:block}
+.theme-panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;display:none;box-shadow:var(--shadow-lg);width:250px;color:var(--text)}
+.theme-panel.show{display:block}
+.theme-panel .t-title{font-size:12.5px;color:var(--muted);margin-bottom:10px;font-weight:600;letter-spacing:1px}
+.t-opt{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;cursor:pointer;font-size:14px;transition:.12s}
+.t-opt:hover{background:var(--primary-bg)}
+.t-opt.sel{background:var(--primary-bg);font-weight:700;color:var(--primary-dark)}
+.t-sw{width:28px;height:28px;border-radius:9px;flex:none;border:1px solid var(--border);background:linear-gradient(135deg,var(--s1),var(--s2))}
+.t-check{margin-left:auto;display:none;color:var(--primary);font-weight:800}
+.t-opt.sel .t-check{display:inline}
+/* ===== 换算器 / 指南 / 反查 / 志愿表 ===== */
+.calc{margin-top:20px;border:1.5px dashed var(--border);border-radius:14px;padding:16px;background:var(--bg)}
+.calc .calc-t{font-weight:700;font-size:14.5px;margin-bottom:12px}
+.calc-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.calc-row label{font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px;flex:1;min-width:140px}
+.calc-row input{padding:8px 12px;border:1.5px solid var(--border);border-radius:9px;font-size:15px;background:var(--card);color:var(--text);width:100%}
+.calc-hint{font-size:12px;color:var(--muted);margin-bottom:10px}
+.calc-out{font-size:14px;color:var(--primary-dark);font-weight:700;margin-left:10px}
+.tl{position:relative;padding-left:34px;margin:20px 0}
+.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--g1),var(--g3))}
+.tl-item{position:relative;padding:0 0 26px}
+.tl-item .dot{position:absolute;left:-34px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--card);border:2.5px solid var(--primary);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--primary)}
+.tl-item.done .dot{background:var(--primary);color:#fff}
+.tl-item .t-date{font-size:13px;font-weight:800;color:var(--primary-dark)}
+.tl-item .t-title{font-weight:800;font-size:16.5px;margin:2px 0 4px}
+.tl-item p{font-size:14px;color:var(--muted)}
+/* 倒计时大横幅 */
+.cd-hero{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:34px 24px 26px;text-align:center;box-shadow:var(--shadow-lg);margin:18px 0 26px;position:relative;overflow:hidden}
+.cd-hero::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--primary-bg);top:-110px;right:-70px}
+.cd-num{position:relative;font-size:88px;font-weight:800;line-height:1;background:linear-gradient(90deg,var(--g1),var(--g3));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.cd-num .cd-unit{font-size:26px;font-weight:800;margin-left:8px;-webkit-text-fill-color:var(--primary-dark)}
+.cd-label{position:relative;font-size:18px;font-weight:800;margin-top:10px}
+.cd-sub{position:relative;font-size:12.5px;color:var(--muted);margin-top:6px}
+.faq details{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:10px;box-shadow:var(--shadow)}
+.faq summary{cursor:pointer;font-weight:700;font-size:15px}
+.faq details p{margin-top:10px;font-size:14px;color:var(--muted)}
+.quick-links{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.qlink{flex:1;min-width:170px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;cursor:pointer;transition:.15s;box-shadow:var(--shadow);display:block;color:var(--text)}
+.qlink:hover{border-color:var(--primary);transform:translateY(-2px);color:var(--text)}
+.qlink .qi{font-size:24px;margin-bottom:6px}
+.qlink .qt{font-weight:800;font-size:15.5px}
+.qlink p{font-size:12.5px;color:var(--muted);margin-top:4px}
+.wish-btn{background:var(--primary-bg);color:var(--primary-dark);border:1px solid var(--primary);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;cursor:pointer;margin-top:10px}
+.wish-btn:hover{background:var(--primary);color:#fff}
+.wish-btn.added{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.dict-row{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.dict-type{display:flex;background:var(--bg);border-radius:999px;padding:3px;border:1px solid var(--border)}
+.dict-type button{border:none;background:none;padding:7px 18px;border-radius:999px;font-size:13.5px;cursor:pointer;color:var(--muted)}
+.dict-type button.on{background:var(--primary);color:#fff;font-weight:700}
+.wish-total{font-size:15px;color:var(--muted);margin:16px 0}
+.wish-bar{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:14px 0 12px}
+.wish-score{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wish-score label{font-size:13.5px;color:var(--muted)}
+.wish-score input{width:90px;padding:8px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:16px;font-weight:700;background:var(--card);color:var(--text)}
+.wish-score input:focus{border-color:var(--primary);outline:none}
+.wish-hint{font-size:12.5px;color:var(--muted)}
+.wish-bar .wish-total{margin:0}
+.wish-bar .wish-total b{color:var(--primary);font-size:20px}
+.wish-total b{color:var(--primary);font-size:20px}
+@media print{
+  header,footer,.theme-menu,.quiz-shell,.result-head,.q-actions,.no-print{display:none !important}
+  body{background:#fff;color:#000}
+  .tblwrap{box-shadow:none !important;border:none !important}
+  .tline{font-size:15px;min-width:0 !important;table-layout:fixed;width:100%}
+  .tline th,.tline td{padding:11px 12px;overflow:hidden}
+  /* 分数线 / 涨跌 / 分差 三列加宽放大，方便长辈阅读 */
+  .tline th:nth-child(4),.tline td:nth-child(4),
+  .tline th:nth-child(5),.tline td:nth-child(5),
+  .tline th:nth-child(6),.tline td:nth-child(6){width:15%;text-align:center}
+  .tline th:nth-child(2),.tline td:nth-child(2){width:auto}
+  .tline .df{font-size:17px;font-weight:800;color:#000}
+  .tline .sx{font-size:17px;font-weight:800}
+  .tline *{color:#000 !important;border-color:#bbb !important}
+  .tline thead tr{background:#f0f0f0 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rec,.guide,.nb-card{box-shadow:none !important;break-inside:avoid}
+}
+/* ===== 开场动画 ===== */
+#intro{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:radial-gradient(1100px 750px at 50% 44%,#28206e 0%,#16123a 55%,#0d0b24 100%);opacity:1;transition:opacity .55s ease;cursor:pointer}
+#intro.gone{opacity:0;pointer-events:none}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%}
+.intro-cta{position:relative;z-index:2;width:220px;height:220px;border-radius:50%;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;
+  background:linear-gradient(145deg,var(--g1),var(--g2) 55%,var(--g3));box-shadow:0 0 0 10px rgba(124,58,237,.14),0 0 0 22px rgba(124,58,237,.07),0 18px 60px rgba(79,70,229,.55);
+  opacity:0;transform:scale(.5);transition:opacity .6s ease,transform .6s cubic-bezier(.2,1.4,.4,1);pointer-events:none;user-select:none}
+.intro-cta.show{opacity:1;transform:scale(1);pointer-events:auto;animation:ctaPulse 2.2s ease-in-out infinite}
+@keyframes ctaPulse{0%,100%{box-shadow:0 0 0 10px rgba(124,58,237,.14),0 0 0 22px rgba(124,58,237,.07),0 18px 60px rgba(79,70,229,.55)}50%{box-shadow:0 0 0 16px rgba(124,58,237,.20),0 0 0 32px rgba(124,58,237,.09),0 18px 80px rgba(79,70,229,.7)}}
+.intro-cta .ic-emoji{font-size:34px;margin-bottom:6px}
+.intro-cta .ic-t1{font-size:17px;font-weight:800;letter-spacing:1px}
+.intro-cta .ic-t2{font-size:12.5px;color:rgba(255,255,255,.85);margin-top:6px}
+.intro-cta .ic-t2 b{font-size:15px;color:#ffd86b}
+.intro-cta .ic-click{margin-top:12px;font-size:13px;font-weight:700;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 16px;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.55}}
+.intro-cta:hover{transform:scale(1.05)}
+.intro-skip{position:absolute;top:18px;right:22px;z-index:3;color:rgba(255,255,255,.55);font-size:13px;cursor:pointer;padding:6px 12px}
+.intro-skip:hover{color:#fff}
+@media(max-width:600px){.intro-cta{width:180px;height:180px}.intro-cta .ic-emoji{font-size:28px}.intro-cta .ic-t1{font-size:14.5px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav class="nav">
+  <div class="logo"><span class="lg-ic">🎓</span>陕西高职<em>单招择校通</em></div>
+  <div class="nav-links">
+    <a href="#/home" data-r="home">首页</a>
+    <a href="#/list" data-r="list">院校专业库</a>
+      <a href="#/quiz" data-r="quiz">择校测评</a>
+      <a href="#/wish" data-r="wish">我的志愿表<span class="nav-badge" id="navWishN"></span></a>
+      <a href="#/guide" data-r="guide">备考指南</a>
+      <a class="nav-exam" href="https://www.sneac.edu.cn/pageone.html" target="_blank" rel="noopener noreferrer">高职分类考试 ↗</a>
+    <div class="theme-menu">
+      <button class="theme-nav-btn" id="themeNavBtn" title="切换主题" aria-label="切换主题">
+        <span class="t-sw" id="themeBtnSw"></span><span id="themeBtnName">云端白</span><span class="t-chev">▾</span>
+      </button>
+      <div class="theme-panel theme-panel-nav" id="themePanelNav"></div>
+    </div>
+  </div>
+</nav></div></header>
+
+<div id="app"></div>
+
+<footer><div class="wrap">
+  <p><b>关于本站：</b>陕西三校生高职分类考试（单招）公益升学信息服务平台，免费、不承诺录取、不制造焦虑。</p>
+  <p style="margin-top:6px"><b>数据说明：</b>分数线整理自 2026 年陕西省高职分类考试各校公示的<b>预录取线</b>（普高生/三校生分别划线，为参考值、非最终录取线）。各校总分口径不同：多数校 600 分，陕西工商职业学院为 750 分（文化 300 + 技能 450），全站已统一折算为 600 分制再公平比较；专业为代表性招生方向，非全量名单；就业去向为行业通用描述。</p>
+  <p style="margin-top:6px">本站内容仅供参考，不构成任何录取承诺。招生政策、院校名单、专业与计划以陕西省教育考试院及各院校官方发布为准。发现错误欢迎<a href="#/ask">纠错反馈</a>。</p>
+  <p style="margin-top:6px;color:var(--muted)">数据更新至 2026 年 4 月（各校 2026 预录取线）；2027 年分数线公布后同步更新。</p>
+</div></footer>
+
+<div class="modal-mask" id="modalMask"><div class="modal" id="modal"></div></div>
+
+<script src="data.js"></script>
+<script>
+/* ============ 工具 ============ */
+const $app = document.getElementById("app");
+const SIM_STEPS = ["提出入学申请","文化统考模拟","填报专业志愿","职业技能模拟","成绩与预录取","报到注册"];
+const $mask = document.getElementById("modalMask");
+const $modal = document.getElementById("modal");
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+window.addEventListener("hashchange", render);
+$mask.addEventListener("click", e=>{ if(e.target===$mask) closeModal(); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeModal(); });
+
+function openCollege(code){
+  const c = COLLEGES.find(c=>c.code===code); if(!c) return;
+  const cats = collegeCats(c);
+  let html = `<span class="close" onclick="closeModal()">✕</span>
+    <h3>${esc(c.name)}</h3>
+    <div class="m-meta">${esc(c.nature)} · ${esc(c.city)} · ${c.tier} · 代码 ${esc(c.code)}${c.plan?` · 2026 计划 ${c.plan} 人`:""}</div>
+    <div class="m-lines">
+      ${c.sanXiao!=null?`<div class="pill">三校生预录取线 <b>${line600(c,true)}</b>${markOf(c)!==600?`<span style="font-size:12px;color:var(--muted)">（原${c.sanXiao}/总分${markOf(c)}）</span>`:""}</div>`:""}
+      ${c.puGao!=null?`<div class="pill">普高生预录取线 <b>${line600(c,false)}</b>${markOf(c)!==600?`<span style="font-size:12px;color:var(--muted)">（原${c.puGao}/总分${markOf(c)}）</span>`:""}</div>`:""}
+      ${c.noLine?`<div class="pill">2026 线未收录，以简章为准</div>`:""}
+      ${c.note?`<div class="pill">⚠️ ${esc(c.note)}</div>`:""}
+    </div>
+    ${c.sanXiao!=null||c.puGao!=null?`<div class="muted-note" style="text-align:left;margin-top:-6px">📅 数据年份：2026 年各校<b>预录取线</b>（参考，非最终录取线）· 直接和你的分数比大小即可。</div>`:""}
+    ${(()=>{const si=schoolInfo(c.code);if(!si)return "";return `<div class="official">
+      ${si.web?`<a class="off-btn" href="${si.web}" target="_blank" rel="noopener">🏫 学校官网</a>`:""}
+      ${si.zc?`<a class="off-btn" href="${si.zc}" target="_blank" rel="noopener">📄 招生章程</a>`:`<span class="off-btn off-mute">📄 章程待核实</span>`}
+      ${si.tel?`<a class="off-btn off-tel" href="tel:${si.tel.replace(/[、，\s].*$/,'')}">📞 ${esc(si.tel)}</a>`:""}
+      ${si.note?`<div class="off-note">⚠️ ${esc(si.note)}</div>`:""}
+    </div>`;})()}
+    <div class="tags" style="margin-bottom:16px">${cats.map(id=>`<span class="tag">${catName(id)}</span>`).join("")}</div>`;
+  if(c.hot && c.hot.length) html += `<div class="cat-group"><div class="cg-title">⭐ 王牌/热门专业（点击看详情）</div><ul>${c.hot.map(m=>`<li class="hot" style="cursor:pointer" onclick="openMajor('${m}','${c.code}')">${esc(m)} ›</li>`).join("")}</ul></div>`;
+  cats.forEach(id=>{
+    const ms = majorsOf(c,id); if(!ms.length) return;
+    html += `<div class="cat-group"><div class="cg-title">${catName(id)} · ${JOBS[id]?esc(JOBS[id].posts):""}</div><ul>${ms.map(m=>`<li${c.hot&&c.hot.includes(m)?' class="hot"':""} style="cursor:pointer" title="查看专业详情" onclick="openMajor('${m}','${c.code}')">${esc(m)} ›</li>`).join("")}</ul></div>`;
+  });
+  html += `<div class="cat-group"><div class="cg-title">🛠️ 职业技能测试怎么考</div>
+    <p style="font-size:13.5px;color:var(--text);margin:0">
+    ${c.examNote ? `<b>该校：</b>${esc(c.examNote)}<br>` : ""}
+    <b>三校生：</b>职业技能测试＝专业能力测试（多为机测/笔试）+ 技术技能测试（机测或实操），形式与分值按各校章程（如陕西工商 2026 为机测 450 分，考政治素养、通用专业基础、通用岗位技能、心理素质、沟通协调）；<b>普高生：</b>职业适应性测试（多为面试或机测，300 分）。校考占综合分<b>不低于 50%</b>，是文化课弱同学的最大翻盘点——专业认知、通用素养、实操都能短期突击。</p></div>`;
+  html += `<div class="muted-note" style="text-align:left">⭐ 校线是全校最低专业线，王牌/热门专业实际录取一般要高出 20~50 分${c.hot&&c.hot.length?`（该校热门：${esc(c.hot.join("、"))}）`:""}。专业名称可点击查看详情。</div>
+    <div class="muted-note" style="text-align:left">🔗 数据来源：学校官网 / 招生章程 / 陕西省教育考试院公示（2026 年 4 月整理）；专业为代表性方向、非全量名单，以当年招生简章为准。信息如有出入，欢迎<a href="#/ask">纠错反馈</a>。</div>
+    <div class="muted-note" style="text-align:left">💰 学费参考：${c.tier==="公办"?"公办一般 6500 元/学年（双高专业 7150）":"民办高职约 0.8~1.3 万/学年"}${c.nature.includes("本科")?"，民办本科专科专业更高":""}。三年总花费（学费+住宿+基本生活费）估算：${c.tier==="公办"?"约 5.5~7 万":"约 8~11 万"}，具体看所在城市消费。宿舍与校区以院校公布为准。<button class="wish-btn" onclick="addWish('${c.code}',null,${JSON.stringify(c.hot||[]).replace(/"/g,'&quot;')});closeModal()">＋ 加入我的志愿表</button></div>`;
+  $modal.innerHTML = html; $mask.classList.add("show");
+}
+function closeModal(){ $mask.classList.remove("show"); }
+window.openCollege = openCollege; window.closeModal = closeModal;
+
+/* 专业详情页 */
+function majorInfo(name){
+  const key = name.replace(/[（(][^)）]*[)）]$/,"").trim();
+  if(MAJOR_INFO[key]) return { name: key, ...MAJOR_INFO[key], generic:false };
+  let catId = null;
+  for(const c of COLLEGES){
+    for(const id of collegeCats(c)){
+      if((c.majors[id]||[]).includes(name)){ catId = id; break; }
+    }
+    if(catId) break;
+  }
+  catId = catId || "jixie";
+  return {
+    what: JOBS[catId] ? JOBS[catId].posts : "",
+    learn: CAT_LEARN[catId] || "以院校人才培养方案为准",
+    future: JOBS[catId] ? JOBS[catId].note : "",
+    income: CAT_INCOME[catId] || "以当地市场行情为准",
+    generic:true
+  };
+}
+window.openMajor = function(name, fromCode){
+  const info = majorInfo(name);
+  const isSan = quizState.answers.identity==="sanxiao";
+  if(!_majorIdx) _majorIdx = buildMajorIndex();
+  const schools = (_majorIdx[name]||[]).map(({c})=>c);
+  const uniq = [...new Map(schools.map(c=>[c.code,c])).values()]
+    .sort((a,b)=>{
+      const la = isSan? a.sanXiao : a.puGao, lb = isSan? b.sanXiao : b.puGao;
+      if(la==null && lb==null) return 0;
+      if(la==null) return 1; if(lb==null) return -1;
+      return la - lb;
+    });
+  let html = `<span class="close" onclick="closeModal()">✕</span>`;
+  if(fromCode) html += `<a href="javascript:void(0)" onclick="openCollege('${fromCode}')" style="font-size:13px;display:inline-block;margin-bottom:8px">← 返回院校专业列表</a>`;
+  html += `<h3>${esc(name)}</h3>
+    <div class="m-meta">专业详情 · 数据按陕西专科毕业生市场行情整理，因城市/单位/个人差异较大，仅供参考</div>
+    <div class="cat-group"><div class="cg-title">💼 做什么（对口岗位）</div><p style="font-size:14px;color:var(--text)">${esc(info.what)}</p></div>
+    <div class="cat-group"><div class="cg-title">📚 学什么（核心课程）</div><p style="font-size:14px;color:var(--text)">${esc(info.learn)}</p></div>
+    <div class="cat-group"><div class="cg-title">🚀 未来发展与升学路径</div><p style="font-size:14px;color:var(--text)">${esc(info.future)}</p></div>
+    <div class="cat-group"><div class="cg-title">💰 收入参考</div><p style="font-size:14px;color:var(--text)"><b style="color:var(--primary-dark)">${esc(info.income)}</b></p></div>`;
+  if(uniq.length){
+    html += `<div class="cat-group"><div class="cg-title">🏛️ 全省开设院校（${isSan?"按三校生线":"按普高生线"}升序，点击查看院校）</div>
+      <ul>${uniq.map(c=>{
+        const line = isSan? c.sanXiao : c.puGao;
+        return `<li style="cursor:pointer" onclick="openCollege('${c.code}')"><b>${esc(c.name)}</b>${line!=null?` — ${isSan?"三校生线":"普高生线"} ${line}`:"（线未收录）"}</li>`;
+      }).join("")}</ul></div>`;
+  }
+  html += `<div class="muted-note" style="text-align:left">${info.generic?"该专业暂无独立详情，以上为大类通用介绍。":""}收入为行业公开数据整理，不构成任何承诺；专业开设与名称以当年招生简章为准。</div>`;
+  $modal.innerHTML = html; $mask.classList.add("show");
+};
+
+/* 专业就业去向 */
+const JOBS = {
+  jixie:    {posts:"数控技师 / 设备运维 / 汽车机电维修", note:"陕汽、法士特、比亚迪等省内制造企业用人需求大"},
+  dianzi:   {posts:"软件测试 / 运维工程师 / 网络工程师", note:"西安 IT 岗位密集，专升本通道成熟"},
+  tielu:    {posts:"线路工 / 机车检修 / 地铁站务", note:"对接西安铁路局、中铁各局、各地地铁公司"},
+  hangkong: {posts:"飞机维修机务 / 无人机操控", note:"阎良航空基地与各大航司机务体系"},
+  nengyuan: {posts:"电网运维 / 化工操作 / 矿井技术员", note:"国家电网、延长石油、陕煤等系统内就业"},
+  yiyao:    {posts:"护士 / 药士 / 医学检验技师", note:"医院刚需岗位，需考护士执业等资格证"},
+  jiaoyu:   {posts:"幼儿教师 / 早教老师", note:"需考教师资格证，编制机会看地方招考"},
+  caijing:  {posts:"会计 / 电商运营 / 物流专员", note:"万金油方向，就业面宽、起薪一般"},
+  jianzhu:  {posts:"施工员 / 造价员 / 测量员", note:"可考二建，建筑企业对口稳定"},
+  nonglin:  {posts:"农技员 / 宠物医生助理 / 园艺师", note:"基层需求稳定、竞争相对小"},
+  yishu:    {posts:"演出 / 设计 / 自媒体运营", note:"吃天赋与资源，文化分要求最低"},
+  shenghuo: {posts:"导游 / 厨师 / 高铁乘务", note:"服务业晋升靠经验积累"}
+};
+window.JOBS = JOBS;
+
+/* 专业详情库：做什么 / 学什么 / 未来发展 / 收入参考 */
+const MAJOR_INFO = {
+  "护理":{what:"医院病房/门诊执行医嘱、输液注射、病人观察与健康宣教，也可进养老院、康复中心、月子中心",learn:"基础护理学、内外科护理、药理学、人体解剖、急救技术，最后一年医院顶岗实习",future:"护士执业资格证是硬门槛；路径：护士→护师→主管护师，也可转医美、健康管理、养老行业；男护士稀缺、就业更抢手",income:"应届 4000~5500，拿证晋升后 6000~9000，三甲医院福利好但竞争激烈"},
+  "临床医学":{what:"基层医院、乡镇卫生院的见习医师岗位（专科需升本/规培才能考执业医师）",learn:"解剖、生理、病理、诊断学、内外妇儿，学业压力是专科里最重的",future:"专科只能先考助理医师，几乎必须专升本+规培才能独立执业；路线长但越老越吃香",income:"规培期 3000~5000，取得执业医师后 8000+，基层有编制补贴"},
+  "口腔医学":{what:"口腔常见病诊疗助理岗位，专科毕业走助理医师路径，未来可进民营口腔诊所",learn:"口腔解剖、口腔内科/外科/修复学，实操要求高",future:"民营口腔市场巨大，升本科考执业医师后进诊所，成熟牙医收入很高",income:"助理期 3500~5500，执业后民营诊所 8000~20000+"},
+  "药学":{what:"医院药房调剂、药店执业、药企生产质检与医药销售",learn:"药物化学、药剂学、药理学、药物分析",future:"考执业药师证后值钱；医院药房编制少，药企质检与连锁药店是主力去向",income:"应届 4000~5500，执业药师证后 7000~12000"},
+  "医学检验技术":{what:"医院检验科抽血化验、血常规生化分析，第三方检验公司（金域、迪安）技术岗",learn:"临床检验基础、生物化学检验、微生物检验、血液学检验",future:"工作稳定不直接面对病人纠纷；第三方检验扩张带来岗位；可考检验师职称",income:"应届 4000~6000，职称晋升后 7000+；注意色觉受限专业"},
+  "医学影像技术":{what:"CT、X光、B超设备的操作与影像处理，不接触病人治疗",learn:"医学影像设备学、影像诊断基础、断层解剖",future:"设备操作岗，夜班少辐射防护规范；也可进设备厂商做应用工程师",income:"应届 4500~6500，资深技师 8000+"},
+  "康复治疗技术":{what:"康复中心/医院康复科做运动治疗、理疗、老人儿童康复训练",learn:"运动疗法、作业疗法、物理因子治疗、康复评定",future:"老龄化最受益的专业之一，养老与儿康机构需求爆发；可考康复治疗师",income:"应届 4000~6000，3~5 年 6000~9000"},
+  "大数据与会计":{what:"企业出纳、会计核算、成本税务处理，代账公司、事务所审计助理",learn:"基础会计、财务软件（用友/金蝶）、税法、成本会计，考初级会计职称",future:"万金油专业就业面最宽；路径：出纳→会计→财务主管，考下中级/CPA身价翻倍",income:"应届 3500~5000，初级证+3 年经验 5500~8000，财务经理 10000+"},
+  "市场营销":{what:"企业销售代表、渠道开拓、客户维护，快消/建材/医药行业需求大",learn:"市场营销学、消费者行为、谈判技巧、渠道管理",future:"门槛低上限高，凭业绩吃饭；转管理或自己创业的跳板专业",income:"底薪 3000~4500+提成，做得好月入 8000~20000，两极分化大"},
+  "电子商务":{what:"淘宝/拼多多/抖音店铺运营、客服管理、供应链对接",learn:"网店运营、视觉营销、数据分析、直播电商实操",future:"直播电商风口持续；可就业可创业，西安跨境电商岗位多",income:"应届 4000~6000，运营主管 8000~15000，自己做店上限更高"},
+  "网络营销与直播电商":{what:"短视频账号运营、直播带货、投流投放、私域运营",learn:"短视频策划、直播话术、投流逻辑、数据分析",future:"行业年轻但内卷，吃流量红利；能出业绩的人涨薪极快",income:"应届 4000~6000，带出爆款的运营 10000~20000"},
+  "现代物流管理":{what:"快递/供应链企业仓管、调度、单证，顺丰京东苏宁等校招大户",learn:"仓储管理、运输管理、供应链基础、WMS 系统操作",future:"陕西是物流枢纽（中欧班列），岗位稳定；路径：专员→主管→物流经理",income:"应届 4000~5500，主管级 7000~10000"},
+  "人力资源管理":{what:"企业招聘、薪酬核算、员工关系、培训组织",learn:"人力资源管理六大模块、劳动法、Excel 实操",future:"几乎所有企业都要；考人力资源管理师职称，大公司 HRBP 收入可观",income:"应届 3500~5000，3~5 年 6000~9000"},
+  "学前教育":{what:"幼儿园带班、保教活动设计、家长沟通；早教机构、托育中心",learn:"学前心理学、五大领域教学法、弹唱画跳说技能课，考教师资格证",future:"出生率下降让公办园岗位竞争加剧，但托育、早教是新增量；编制岗需考招教",income:"民办园 3000~4500，公办编制 5000~7000+福利"},
+  "小学教育":{what:"小学各科教学（需考教师编制），或培训机构、托管教育",learn:"教育学、心理学、学科教学法、三笔字普通话",future:"考编是主线，竞争激烈但稳定；乡村教师岗有定向培养机会",income:"民办/机构 3500~5500，编制内 5500~8000+寒暑假"},
+  "计算机应用技术":{what:"企业 IT 运维、办公系统支持、软件测试入门岗",learn:"操作系统、办公自动化进阶、数据库基础、网络基础",future:"IT 门槛岗位，适合专升本衔接软件工程；西安软件园岗位多但竞争大",income:"应届 4000~6000，3 年经验 7000~10000"},
+  "软件技术":{what:"软件开发初级岗：前端页面、后端接口、软件测试",learn:"Java/Python、数据库、Web 开发、软件测试工具",future:"仍是最热工科方向，专科起薪靠项目能力说话；专升本比例高",income:"应届 5000~8000，3 年 10000~15000，外包略低"},
+  "大数据技术":{what:"数据清洗、报表制作、BI 看板搭建、数据标注管理",learn:"Python、SQL、Excel 进阶、Hadoop/数据可视化",future:"各行各业都要懂数据的人；与会计/营销复合发展更值钱",income:"应届 5000~7500，3 年 9000~13000"},
+  "现代通信技术":{what:"运营商（移动/电信/联通）网络维护、通信工程督导、基站运维",learn:"通信原理、移动通信技术、光传输、线路勘测",future:"5G/6G 建设持续要人，经常出差但补贴高；也可转通信设备厂商",income:"应届 4500~6500+出差补贴，3 年 7000~10000"},
+  "电子信息工程技术":{what:"电子产品装配调试、PCB 设计、质检与产线技术岗",learn:"电路分析、模拟/数字电路、单片机、SMT 工艺",future:"陕西电子产业（三星、奕斯伟）需求稳定，军工电子单位也招",income:"应届 4500~6500，3~5 年 7000~10000"},
+  "物联网应用技术":{what:"智能设备联网调试、智能家居/农业传感系统运维",learn:"传感器技术、嵌入式基础、无线组网、云平台对接",future:"万物互联长期赛道，与智能制造结合越来越紧",income:"应届 4500~6500，3 年 7000~10000"},
+  "人工智能技术应用":{what:"AI 数据标注管理、模型调参辅助、智能设备部署运维",learn:"Python、机器学习基础、图像/语音处理入门",future:"行业最热但专科定位是应用层，建议专升本走算法路线",income:"应届 5000~7000，算法方向升本后 12000+"},
+  "动漫制作技术":{what:"动画制作、游戏美术、影视后期、短视频动效",learn:"Photoshop/AE/Blender、原画、分镜、三维建模",future:"游戏与短视频行业需求大，吃作品集不吃学历",income:"应届 4000~6500，资深原画/三维 10000~18000"},
+  "机电一体化技术":{what:"工厂设备安装调试、自动化产线维护、机电设备销售技术支持",learn:"机械制图、电工电子、PLC 编程、液压气动、变频器",future:"制造业万能岗，比亚迪/陕汽/法士特常年校招；懂 PLC 的最值钱",income:"应届 4500~6500，会 PLC+3 年 7500~11000"},
+  "数控技术":{what:"数控机床编程操作、精密零件加工、工艺编制",learn:"机械制图/CAD、数控编程（G 代码）、CAM 软件、公差配合",future:"高端制造刚需，航天军工单位订单班多；技能大赛获奖可免试升学",income:"应届 4500~6500，五轴数控技师 8000~15000"},
+  "工业机器人技术":{what:"机器人工作站的安装编程、调试维护、产线自动化改造",learn:"机器人编程、PLC、传感器、自动化产线认知",future:"机器换人大趋势，陕西工厂改造需求旺盛；与机电一体化互转容易",income:"应届 5000~7000，调试工程师 8000~12000"},
+  "电气自动化技术":{what:"工厂电气设备维护、自动化系统运维、配电管理",learn:"电机与拖动、PLC、供配电技术、传感器",future:"工科就业基本盘，从工厂到物业到新能源都要；注意电学基础要求",income:"应届 4500~7000，持电工证+PLC 3 年 8000~12000"},
+  "汽车检测与维修技术":{what:"4S 店机电维修、故障诊断、二手车评估、新能源售后",learn:"发动机构造、底盘、汽车电气、诊断仪使用",future:"新能源转型期，懂三电维修的技师缺口大；比亚迪/特斯拉售后扩招",income:"应届 4000~6000，新能源技师 7000~12000"},
+  "新能源汽车技术":{what:"新能源整车装调、三电系统（电池电机电控）检测维护",learn:"动力电池管理、驱动电机、整车控制、高压安全",future:"产业爆发期人才缺口最大方向之一，宁德时代/比亚迪订单班多",income:"应届 5000~7000，三电工程师 8000~13000"},
+  "飞机机电设备维修":{what:"航线/定检机务：飞机例行检查、故障排除、部件更换（民航 or 军工厂）",learn:"航空概论、飞机构造、发动机、民航维修法规（CCAR-147）",future:"执照（ME/AV 机型执照）是身价核心；阎良航空城、各航司机务稳定但常夜班",income:"应届 5500~8000，持执照 3 年 9000~15000"},
+  "无人机应用技术":{what:"无人机操控、航测、植保、巡检（电力/石油管线）、航拍",learn:"飞行原理、操控实训、测绘数据处理、空域法规",future:"低空经济政策风口，电力巡检/测绘需求大；考 CAAC 执照加分",income:"应届 4500~7000，持照飞手+行业经验 8000~15000"},
+  "空中乘务":{what:"民航客舱服务、安全演示、应急处置（含地面值机岗）",learn:"客舱服务、应急撤离、化妆礼仪、二外",future:"身高形象门槛硬（女163-165/男173-175 各航司不同）；航司竞争极烈，可转高铁/机场地服",income:"飞行小时费+底薪 7000~13000，地服 4500~6000"},
+  "高速铁路客运服务":{what:"高铁乘务、车站客运服务、安检值机",learn:"高铁客运组织、服务礼仪、应急处置、形体",future:"铁路局劳务派遣为主，转正需时间；身高形象有硬要求",income:"乘务 5000~7000（含补贴），地铁/车站 4500~6000"},
+  "城市轨道交通运营管理":{what:"地铁行车调度、站务管理、票务与乘客服务",learn:"城市轨道交通概论、行车组织、客运服务、票务系统",future:"西安地铁及各地铁公司校招大户，站务员起手，晋升值班站长",income:"站务 4500~6000，值班站长 7000~9000，国企福利全"},
+  "铁道机车运用与维护":{what:"火车/动车组司机方向、机车检修维护（铁路局主招岗）",learn:"机车构造、电力牵引、行车规章、机车操纵",future:"铁路局正式工直招，「铁饭碗」属性最强；体检与辨色要求严格",income:"司机 7000~11000（含安全绩效），检修 5500~8000，国企五险二金"},
+  "铁道工程技术":{what:"铁路线路的施工、养护、检测，中铁/铁建各工程局",learn:"工程测量、轨道施工、线路维修、桥隧基础",future:"中铁中铁建大批量招人，工地流动性强但稳定；升项目工长收入可观",income:"应届 5500~8000（含补贴），工长/技术主管 9000~15000"},
+  "铁道供电技术":{what:"铁路牵引供电系统运维、接触网检修、变电所值班",learn:"电工基础、接触网、变电所、高电压技术",future:"铁路局供电段直招，岗位稳定；高压作业需持证，辨色要求严",income:"5500~8000，国企福利+夜班补贴"},
+  "道路与桥梁工程技术":{what:"公路桥梁施工、测量、试验检测、监理员（交通系统）",learn:"工程测量、路基路面、桥涵施工、试验检测",future:"陕西交通建设持续，中交/陕交建校招；常驻工地但补贴高",income:"应届 5000~7500（含工地补贴），检测工程师 9000+"},
+  "工程造价":{what:"工程预算编制、招投标报价、结算审计（咨询公司/施工方/甲方）",learn:"建筑工程识图、广联达算量计价、清单定额、BIM 基础",future:"越老越值钱的技术岗，考二级建造师/造价工程师后身价大涨",income:"应届 4000~6000，二建+3 年 8000~12000，一级造价师 15000+"},
+  "建筑工程技术":{what:"施工员、质量员、安全员（施工方三大员），现场管理",learn:"建筑识图、施工技术、建筑材料、安全管理",future:"行业下行但刚需仍在；考二建是分水岭，可转造价/甲方",income:"应届 4500~7000（工地补贴），二建+5 年 9000~14000"},
+  "发电厂及电力系统":{what:"火电/新能源电站运行值班、电网变电运维（国家电网对口）",learn:"电机学、电力系统分析、继电保护、高电压",future:"国网校招对口专业，竞争激烈但福利顶配；新能源电站扩张中",income:"应届 5500~8000，国网正式工 8000~12000+福利，夜班多"},
+  "供用电技术":{what:"供电所营业与配电运维、大型企业自备电厂电气岗",learn:"配电技术、用电营业管理、电能计量",future:"县域供电所、企业电工管理岗稳定；与发电厂及电力系统互转容易",income:"5000~7500，国企编制岗更高"},
+  "煤矿智能开采技术":{what:"陕北/关中煤矿智能化开采、综采设备操作、安全巡检",learn:"煤矿开采方法、矿井通风、智能采掘设备、安全法规",future:"能源大省王牌，国有煤矿正式工待遇远超想象，下井补贴高",income:"应届 7000~10000（含下井补贴），国有矿工 10000~15000"},
+  "应用化工技术":{what:"化工厂中控操作、工艺巡检、产品质检（榆林/渭南化工园需求大）",learn:"化工原理、化工工艺、化工设备、分析化学",future:"陕北能源化工基地常年招人，倒班多但国企待遇好；需化学底子",income:"应届 5000~7500（倒班补贴），中控主操 8000~12000"},
+  "石油工程技术":{what:"延长石油/长庆油田钻井、采油、井下作业岗",learn:"钻井工程、采油工程、油藏基础、矿场机械",future:"陕北油田系统直招，野外一线但正式工待遇高",income:"应届 6500~9000（含野外补贴），成熟工 10000~15000"},
+  "水利工程":{what:"水利水电施工、水库泵站运维、水利局基层技术岗",learn:"水力学、水工建筑物、施工技术、测量",future:"水利工程专业群是杨凌（陕农林大）国家级王牌；对口水电央企国企",income:"应届 5000~7500，央企项目岗 8000~12000"},
+  "畜牧兽医":{what:"规模化猪场/牛场技术员、饲料企业服务岗、动物疫病防治",learn:"动物解剖、养殖技术、疫病防治、饲料配方",future:"牧原/新希望等大厂管吃管住晋升快， pet 经济带动宠物方向",income:"应届 4500~6500（包食宿），场长级 9000~15000"},
+  "动物医学":{what:"宠物医院助理→执业兽医路线（需升本考执业兽医师）",learn:"动物病理、药理、临床诊疗、外科手术",future:"宠物医疗爆发期，执业兽医师稀缺，专科建议专升本",income:"助理 4000~6000，执业兽医师 10000~20000"},
+  "烹饪工艺与营养":{what:"酒店/餐厅热菜、面点制作，营养配餐，可走行政总厨路线",learn:"烹调工艺、面点、营养配餐、食品安全",future:"手艺吃饭的天花板专业；星级宾馆、连锁餐饮、自开店三条路",income:"应届 4000~6000，行政总厨 10000~20000，自开店上限更高"},
+  "旅游管理":{what:"旅行社计调/导游、景区运营、文旅项目策划",learn:"导游业务、旅行社运营、陕西导游词、计调实操",future:"考导游证是入场券；文旅复苏+红色旅游（延安）特色需求",income:"导游 4000~8000（含带团补贴），计调/运营 4500~6500"},
+  "酒店管理与数字化运营":{what:"高星级酒店前厅、客房、餐饮部门轮岗管理培训生",learn:"前厅客房服务、酒店数字化系统、收益管理",future:"万豪/希尔顿等国际品牌管培生通道规范，晋升看外语和情商",income:"应届 4000~5500，部门主管 7000~10000"},
+  "戏曲表演/舞蹈表演/音乐表演":{what:"院团演出、少儿艺术培训、文旅演艺（长恨歌/驼铃传奇等驻场）",learn:"基本功训练、剧目排演、艺术理论",future:"吃天赋和坚持；文旅演艺和少儿培训是主要就业出口，自媒体可放大个人价值",income:"院团 4500~7000，少儿培训老师 6000~12000，驻场演出 5000~8000"},
+  "数字媒体艺术设计":{what:"UI 设计、电商美工、品牌视觉、新媒体图文设计",learn:"PS/AI/Figma、版式设计、UI 规范、短视频包装",future:"几乎所有公司都需要设计岗，作品集大于学历",income:"应届 4000~6500，资深 UI/品牌设计 9000~15000"},
+  "陶瓷设计与工艺":{what:"耀州瓷等地方陶瓷产业的设计、制作、文创开发（铜川特色）",learn:"陶瓷造型、釉料工艺、手拉坯、文创产品开发",future:"小众但地方政府重点扶持，文创+直播带货空间大",income:"应届 4000~6000，独立设计师/工作室主理人上限高"},
+  "服装与服饰设计":{what:"服装款式设计、样衣跟进、电商服装视觉",learn:"服装效果图、制版、立体裁剪、面料学",future:"产业集中在大湾区，西安以电商服装为主；可转影视服装造型",income:"应届 4000~6000，主设计师 9000~15000"},
+  "现代物业管理":{what:"物业项目客服/工程/秩序管理、设施设备运维、管家服务",learn:"物业管理法规、设施设备管理、客服沟通",future:"陕西双高特色专业（陕农林大）；写字楼/产业园物业稳定，晋升物业经理快",income:"应届 4000~5500，项目经理 8000~12000"},
+  "智慧健康养老服务与管理":{what:"养老机构运营管理、健康照护计划制定、适老化服务设计",learn:"老年学基础、养老机构运营、康复辅助、智慧养老平台",future:"老龄化确定性最强的赛道，民政系统补贴多、管理层年轻化",income:"应届 4000~5500，养老院院长 9000~15000"},
+  "现代农业技术":{what:"智慧农业园区生产管理、农机与无人机作业、农企技术服务",learn:"作物栽培、植物保护、农业物联网、无人机植保",future:"乡村振兴对口方向，基层农技推广岗有编制机会",income:"应届 4000~6000，农技推广编制岗 5000~7000"},
+  "航空发动机装配调试技术":{what:"航空发动机零部件装配、试车调试、质量检验（航发集团对口）",learn:"航空发动机原理、装配工艺、试车与检测",future:"军工航发单位订单班多，工作稳定、技术壁垒高",income:"应届 5500~8000，成熟技工 9000~13000"},
+  "航空发动机制造技术":{what:"航空发动机零件制造、精密加工与工艺实施",learn:"机械制造工艺、数控加工、航空材料",future:"航发产业链扩产期，技术岗稳定",income:"应届 5500~8000，资深 9000~13000"},
+  "航空材料精密成型技术":{what:"航空零部件精密成型、复合材料构件加工与检测",learn:"材料成型基础、模具技术、数控加工、无损检测",future:"航空制造企业订单班，与数控/模具技能互通",income:"应届 5500~8000，技师级 9000~13000"},
+  "城市轨道交通工程技术":{what:"地铁轨道施工、线路养护、轨行区检测",learn:"工程测量、轨道结构、地下工程施工、地铁养护",future:"西安地铁及各城市轨交建设持续要人",income:"应届 5000~7500（含补贴），工程师 9000+"},
+  "高压输配电线路施工运行与维护":{what:"高压输电线路架设、检修、带电巡线（电力系统对口）",learn:"输配电线路施工、杆塔结构、带电作业、安全规程",future:"供电所/送变电公司岗位，野外作业补贴高",income:"应届 5500~8000，持高压证+经验 9000~12000"},
+  "茶树栽培与茶叶加工":{what:"茶园管理、制茶工艺、茶叶评审与品牌营销（汉中特色）",learn:"茶树栽培、制茶学、茶叶审评、茶艺与营销",future:"汉中茶产业对口，可走茶艺师/评茶员/茶园管理路线",income:"应届 4000~6000，评茶员/茶店长 6000~10000"},
+  "智能交通技术":{what:"交通信号与监控设备调试、ETC 系统运维、智慧交通数据分析",learn:"智能交通系统、传感器与检测、交通大数据",future:"智慧城市新基建方向，与交通设计院/设备商对口",income:"应届 4500~7000，3 年 8000~11000"},
+  "机械设计与制造":{what:"机械产品结构设计、工艺编制、生产技术管理",learn:"机械设计基础、CAD/CAM、公差与技术测量",future:"装备制造通用技术岗，与数控/机电互转容易",income:"应届 4500~7000，工艺工程师 8000~12000"},
+  "广告艺术设计":{what:"广告策划的视觉执行、海报物料设计、品牌插画与包装",learn:"广告设计、品牌视觉系统、AI 辅助设计工具、印刷工艺",future:"电商与品牌方需求量大，AI 工具重塑但设计审美更值钱",income:"应届 4000~6500，资深设计 9000~15000"},
+  "视觉传达设计":{what:"品牌 VI、宣传物料、新媒体图文视觉设计",learn:"版式设计、字体设计、品牌设计、动效基础",future:"与广告艺术设计互通，作品集决定薪资",income:"应届 4000~6500，资深 9000~15000"},
+  "铁道交通运营管理":{what:"铁路车站行车组织、调车指挥、客货运组织（车务段主力岗）",learn:"铁路行车规章、调车作业、货运组织、接发列车",future:"铁路局直招大户，晋升值班员→车站调度",income:"5500~8000，国企五险二金"},
+  "大数据与财务管理":{what:"财务数据分析、预算管理、业财融合系统操作",learn:"财务管理、大数据分析工具、财务共享服务",future:"财务数字化方向新兴，与会计专业互补",income:"应届 4500~7000，3~5 年 8000~12000"},
+  "航海技术":{what:"远洋/内河船舶驾驶与航行管理（需考海员适任证书）",learn:"航海学、船舶值班与操纵、海事法规、航海英语",future:"海员晋升路径清晰：三副→二副→大副→船长，海员证全国通用",income:"水手/三副 8000~15000（含出海补贴），船长 30000+"},
+  "轮机工程技术":{what:"船舶轮机部机械设备运行与维护",learn:"轮机工程基础、船舶电气、机务管理、轮机英语",future:"与航海技术同船配套，海员紧缺岗位",income:"机工/三管轮 8000~14000（含出海补贴）"},
+  "数字媒体技术":{what:"短视频制作、H5 交互内容、直播技术支持、数字内容开发",learn:"剪辑包装、交互设计、Web 前端基础、三维入门",future:"内容产业技术岗，与动漫/电商专业互通",income:"应届 4500~7000，资深 9000~14000"},
+  "园林技术":{what:"园林景观施工养护、绿化工程管理、花木产销",learn:"园林植物、园林规划设计、施工与养护",future:"市政绿化与地产景观需求稳定，可考建造师转工程",income:"应届 4000~6000，项目经理 8000~12000"},
+  "舞蹈表演":{what:"舞台演出、少儿舞蹈培训、文旅驻场演艺",learn:"古典舞/民族舞基训、剧目排演、编导基础",future:"文旅演艺与少儿培训是主出口，自媒体可放大价值",income:"培训老师 6000~12000，院团/驻场 5000~8000"},
+  "音乐表演":{what:"声乐/器乐演出、音乐教育培训、录音制作",learn:"声乐或器乐主科、乐理视唱、舞台实践",future:"教培转型后少儿音乐培训需求稳定，直播翻唱可变现",income:"培训老师 6000~12000，演出 5000~8000"},
+  "戏曲表演":{what:"秦腔等地方戏曲表演、院团剧目演出、戏曲进校园教学",learn:"唱念做打基本功、剧目传承、行当表演",future:"非遗扶持政策多，院团编制机会存在，稀缺行当吃香",income:"院团 4500~8000（含演出补贴）"}
+};
+/* 分类级兜底（未收录详情的专业按大类展示） */
+const CAT_LEARN = {
+  jixie:"机械制图/CAD、公差配合、PLC 编程、设备维护等工科核心课",
+  dianzi:"编程语言、数据库、网络基础、项目实训等 IT 核心课",
+  tielu:"轨道行车组织、供电/信号/工程方向课、铁路规章",
+  hangkong:"航空概论、机型设备、民航法规与实训",
+  nengyuan:"电工电子、能源动力设备、安全生产技术",
+  yiyao:"解剖生理、药理、专业技能实训、医院实习",
+  jiaoyu:"教育学心理学、教学法、弹唱画跳技能课",
+  caijing:"会计基础、营销实务、物流/电商系统操作",
+  jianzhu:"建筑识图、施工技术、测量与造价软件",
+  nonglin:"种植/养殖技术、病害防治、农产品加工",
+  yishu:"基本功训练、软件工具、作品集创作",
+  shenghuo:"服务礼仪、运营管理、实操技能课"
+};
+const CAT_INCOME = {
+  jixie:"应届 4500~6500，3~5 年 7000~11000",
+  dianzi:"应届 4500~7500，3 年 8000~13000",
+  tielu:"应届 5500~8000，国企福利全、晋升稳定",
+  hangkong:"应届 5500~8500，持执照/经验后 10000+",
+  nengyuan:"应届 5000~8000，国企系统待遇好、倒班补贴高",
+  yiyao:"应届 4000~6000，考证晋升后 8000+",
+  jiaoyu:"应届 3500~5500，编制内 5500~8000",
+  caijing:"应届 3500~5500，考证+经验后 8000~12000",
+  jianzhu:"应届 4500~7000（含工地补贴），考证后 9000+",
+  nonglin:"应届 4000~6000（多为包食宿），场长/技师 9000+",
+  yishu:"应届 4000~6500，波动大、作品集决定上限",
+  shenghuo:"应届 4000~6000，管理岗/手艺人 9000+"
+};
+
+/* ============ 首页 ============ */
+function viewHome(){
+  const nAll = COLLEGES.length, nSan = COLLEGES.filter(c=>c.sanXiao!=null).length, nScored = COLLEGES.filter(c=>!c.noLine).length;
+  const nMajors = COLLEGES.reduce((s,c)=>s+collegeCats(c).reduce((t,id)=>t+majorsOf(c,id).length,0),0);
+  return `
+  <div class="hero"><div class="wrap">
+    <div class="badge">🕊️ 陕西三校生 · 公益升学信息服务平台 · 2026 数据</div>
+    <h1>分数够不够、专业适不适合，<br><span>先查参考、再做决定</span></h1>
+    <p>19 道选择题——成绩、性格、爱好、家长行业、理想岗位、想去哪、担心什么——生成一份冲稳保三档、专业匹配和风险提醒的择校<b>参考</b>。免费、不用注册；所有分数为 2026 年各校<b>预录取线（参考）</b>，不构成录取承诺。</p>
+    <div class="cta">
+      <a class="btn primary" href="#/quiz">✨ 开始免费测评</a>
+      <a class="btn line" href="javascript:void(0)" onclick="scrollToLines()">📊 院校分数线</a>
+    </div>
+  </div></div>
+  <div class="home-body wrap">
+    <div class="pledge">🕊️ 本平台是面向陕西三校生的<b>公益升学信息服务</b>：帮你查学校、查专业、查分数、做择校分析。<b>所有录取分数均为 2026 年各校公示的「预录取线」，仅供参考、不代表录取承诺</b>，最终以陕西省教育考试院和院校当年官方发布为准。我们不制造焦虑、不收费、不打包分配。</div>
+    <div class="stats">
+      <div class="stat"><b>${nAll}</b><span>本站收录院校</span></div>
+      <div class="stat"><b>53+3</b><span>官方名单：省内53所 + 省外3所</span></div>
+      <div class="stat"><b>${nSan}</b><span>含三校生分数线</span></div>
+      <div class="stat"><b>${nMajors}+</b><span>代表性专业</span></div>
+    </div>
+    <p class="muted-note" style="margin:-26px 0 34px">口径说明：陕西省教育考试院公布的 2026 年高职分类考试（单招）招生院校共 53 所（含职业本科、公办/民办高职、成人高校），另有 3 所省外院校在陕单招；本站已收录 ${nAll} 所，个别院校名单口径以考试院最终公布为准。</p>
+
+    <div class="ruler">
+      <div class="ruler-l">
+        <div class="ruler-eyebrow"><i></i>分数尺</div>
+        <h2 class="ruler-h">拖动你的分数，<br>看能落在哪一档</h2>
+        <div class="ruler-num"><b id="qcV">410</b><span>分</span></div>
+        <p class="ruler-desc">按语数英模考 + 技能测试估的综合分（满分 600）。可与 ${nSan} 所公布的 2026 预录取线直接比较，结果仅供参考。</p>
+        <input type="range" id="qcRange" min="120" max="600" value="410" step="5">
+        <div class="ruler-scale"><span>120</span><em>综合分</em><span>600</span></div>
+      </div>
+      <div class="ruler-r">
+        <div class="ruler-boxes">
+          <div class="rbox rbox-ok"><b id="qcCan">0</b><span>够得着</span></div>
+          <div class="rbox rbox-mid"><b id="qcNear">0</b><span>差一点</span></div>
+          <div class="rbox rbox-far"><b id="qcNo">0</b><span>够不着</span></div>
+        </div>
+        <div class="ruler-list" id="qcList"></div>
+        <p class="ruler-foot">只统计公布三校生<b>预录取线</b>的 ${nSan} 所（2026 年，参考）。另外 ${nAll-nSan} 所没公布统一线，不代表不能报，<a href="#/list">见院校库</a>的标注。</p>
+        <div class="ruler-cta"><a href="#/quiz">填 19 道题拿完整报告 →</a><a href="#/wish">📋 我的志愿表（${getWish().length}）</a></div>
+      </div>
+    </div>
+
+    <div class="quick-links">
+      <a class="qlink" href="#/sim"><div class="qi">🎬</div><div class="qt">模拟报考流程</div><p>${SIM_STEPS.length} 步走完申请→统考→志愿→校考→录取→注册，提前熟悉不慌张</p></a>
+      <a class="qlink" href="#/guide"><div class="qi">🗓️</div><div class="qt">备考时间轴 & FAQ</div><p>从报名到注册的 ${MILESTONES.length} 个关键节点 + 三校生最关心的 ${FAQS.length} 个问题，还带倒计时</p></a>
+      <a class="qlink" href="#/dict"><div class="qi">🔤</div><div class="qt">专业反查</div><p>想学护理/铁道/数控？一键查哪些学校开这个专业、分数线多少、毕业去哪</p></a>
+      <a class="qlink" href="#/ask"><div class="qi">💬</div><div class="qt">问一问</div><p>色弱/身高/复读/费用…高频问题直接答，还能一键生成咨询话术问招生办</p></a>
+      <a class="qlink" href="#/wish"><div class="qi">📋</div><div class="qt">我的志愿表</div><p>把冲稳保勾成一张可打印的清单，带院校代码，发给爸妈和班主任</p></a>
+    </div>
+
+    <section class="block">
+      <h2 class="sec">报告里有什么 <small>不只是甩给你一个学校名单</small></h2>
+      <div class="steps3">
+        <div class="s3"><div class="num">1</div><div class="t">冲稳保三档清单</div><p>预估分与 ${nSan} 所公布三校生线的院校（另 2 所仅公布普高线）逐一比对，已按「要考到总分的百分比」公平换算、分差可视化，每校附专业契合度、推荐专业与理由。</p></div>
+        <div class="s3"><div class="num">2</div><div class="t">专业方向画像</div><p>结合爱好、性格、就业去向给出 3 个最对口的专业大类，附典型岗位与行业去向。</p></div>
+        <div class="s3"><div class="num">3</div><div class="t">风险与体检提醒</div><p>色觉、身高限制专业自动标 ⚠️；倒班户外类岗位提前打招呼，避免入学才发现不适合。</p></div>
+      </div>
+    </section>
+
+    <section class="block" id="lineTable">
+      <h2 class="sec">2026 三校生预录取线速览 <small>各校招生网/省考试院公示 · 点击院校看专业详情</small></h2>
+      ${viewLineTable()}
+    </section>
+  </div>`;
+}
+function trend(c, isSan){
+  const now = isSan ? c.sanXiao : c.puGao;
+  const old = line25(c, isSan);
+  if(now==null || old==null) return "";
+  const d = Math.round((now-old)*10)/10;
+  if(d > 2) return `<span style="color:var(--risk)">▲涨${d}</span>`;
+  if(d < -2) return `<span style="color:var(--ok)">▼降${Math.abs(d)}</span>`;
+  return `<span style="color:var(--muted)">持平</span>`;
+}
+/* 满分归一化：各校划线满分不同（多数600，工商综评750），统一折百分制再比较 */
+function markOf(c){ return c.mark || 600; }
+function pct(c, isSan){
+  const line = isSan ? c.sanXiao : c.puGao;
+  if(line==null) return null;
+  return Math.round(line / markOf(c) * 1000) / 10; // 百分制，一位小数
+}
+/* 把该校录取线折算到学生通用的 600 分制，便于直接比大小 */
+function line600(c, isSan){
+  const line = isSan ? c.sanXiao : c.puGao;
+  if(line==null) return null;
+  return Math.round(line / markOf(c) * 600);
+}
+/* 录取线分数段（按折 600 分制分档，纯客观区间，不带任何难度/情绪判断） */
+function diffInfo(c, isSan){
+  const l = line600(c, isSan);
+  if(l==null) return null;
+  let t;
+  if(l>=500) t="500分以上";
+  else if(l>=450) t="450~500";
+  else if(l>=400) t="400~450";
+  else if(l>=350) t="350~400";
+  else if(l>=300) t="300~350";
+  else t="300以下";
+  return {t, color:"var(--primary-dark)", bg:"var(--primary-bg)"};
+}
+function viewLineTable(){
+  const sanList = COLLEGES.filter(c=>c.sanXiao!=null);
+  const scored = sanList.slice().sort((a,b)=>pct(b,true)-pct(a,true)); // 按百分制排序
+  const onlyPu = COLLEGES.filter(c=>c.sanXiao==null && c.puGao!=null);
+  return `<div class="tblwrap"><table class="tline">
+    <thead><tr><th>院校</th><th>性质</th><th>城市</th><th>计划</th><th>三校生预录取线</th><th>分数段</th><th>普高生线</th></tr></thead><tbody>
+    ${scored.map((c,i)=>{const d=diffInfo(c,true);return `<tr onclick="openCollege('${c.code}')">
+      <td><b>${i+1}. ${esc(c.name)}</b></td>
+      <td style="color:var(--muted)">${esc(c.nature)}</td>
+      <td>${esc(c.city)}</td>
+      <td>${c.plan??"—"}</td>
+      <td><span class="sx">${line600(c,true)}</span>${markOf(c)!==600?`<span style="color:var(--muted);font-size:11px"> 原${c.sanXiao}/${markOf(c)}</span>`:""}</td>
+      <td><span class="diff-tag" style="color:${d.color};background:${d.bg}">${d.t}</span></td>
+      <td>${c.puGao!=null?line600(c,false):"—"}</td>
+    </tr>`;}).join("")}
+    </tbody></table></div>
+    <p class="muted-note" style="text-align:left">📖 <b>怎么看懂这张表</b>：直接把「三校生预录取线」和你的分数比大小就行——你的分 ≥ 这行的数，就够得着；够不着也不代表差，往往只差技能测试几分，完全能补。「分数段」只是把线归到区间方便你找学校，<b>不代表难度、也不代表录取概率</b>。<br>⚠️ 特例：<b>陕西工商职业学院</b>总分是 750 分（文化 300 + 技能 450），其余学校均为 600 分制；该校已折算成 600 分显示，并在小字标注了原始分（如 441 原551/750）。2026 年是统考改革第一年，分数线不和往年比。</p>
+    ${onlyPu.length?`<p class="muted-note" style="text-align:left">另有 ${onlyPu.length} 所仅公布普高生线（不招或未单列三校生线）：${onlyPu.map(c=>esc(c.name)).join("、")}。</p>`:""}
+    <div class="noline-block">
+      <div class="nb-head">另有 <b>${COLLEGES.length-sanList.length-onlyPu.length}</b> 所院校未收录统一分数线（民办高职、职业本科等），点击查看专业详情</div>
+      <div class="nb-grid">
+        ${COLLEGES.filter(c=>c.sanXiao==null && c.puGao==null).map(c=>`
+          <div class="nb-card" onclick="openCollege('${c.code}')">
+            <div class="nb-name">${esc(c.name)}</div>
+            <div class="nb-meta">${esc(c.city)} · ${esc(c.nature)}</div>
+            <div class="nb-tags">${collegeCats(c).slice(0,3).map(id=>`<span class="tag">${catName(id)}</span>`).join("")}</div>
+          </div>`).join("")}
+      </div>
+    </div>`;
+}
+function bindHome(){
+  window.scrollToLines = ()=>{
+    const el = document.getElementById("lineTable");
+    if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+  };
+  const r = document.getElementById("qcRange"); if(!r) return;
+  const upd = ()=>{
+    const v = +r.value;
+    const set = (id,val)=>{ const e=document.getElementById(id); if(e) e.textContent=val; };
+    set("qcV", v);
+    const scored = COLLEGES.filter(c=>c.sanXiao!=null).map(c=>({c, l:line600(c,true)}));
+    const can  = scored.filter(x => x.l <= v);
+    const near = scored.filter(x => x.l > v && x.l <= v+40);
+    const no   = scored.filter(x => x.l > v+40);
+    set("qcCan", can.length); set("qcNear", near.length); set("qcNo", no.length);
+    const list = document.getElementById("qcList");
+    if(list){
+      const items = [...can].sort((a,b)=>b.l-a.l); // 够得着的，线最高的（离你最近）排前
+      if(items.length){
+        list.innerHTML = items.slice(0,8).map(x=>`<div class="rl-item" onclick="openCollege('${x.c.code}')"><span>${esc(x.c.name)}</span><b>${x.l}</b></div>`).join("")
+          + (items.length>8?`<div class="rl-more">还有 ${items.length-8} 所…</div>`:"");
+      } else {
+        list.innerHTML = `<div class="rl-empty">这个分数暂时没有够得着的公办线，先冲「差一点」那 ${near.length} 所，或看没公布线的院校。</div>`;
+      }
+    }
+  };
+  r.addEventListener("input", upd); upd();
+}
+
+/* ============ 院校库 ============ */
+const listState = { q:"", city:"", tier:"", cat:"" };
+function viewList(){
+  return `<div class="wrap">
+    <section class="block" style="padding-top:28px">
+      <h2 class="sec">院校专业库 <small>${COLLEGES.length} 所 · 点击卡片看专业详情</small></h2>
+      <div class="filters">
+        <input id="fq" placeholder="🔍 搜索院校或专业关键词…（如：护理 / 铁道 / 大数据）" value="${esc(listState.q)}">
+        <select id="fcity"><option value="">全部城市</option>${CITIES.map(c=>`<option ${listState.city===c?"selected":""}>${c}</option>`).join("")}</select>
+        <select id="ftier"><option value="">公办 / 民办</option><option value="公办" ${listState.tier==="公办"?"selected":""}>只要公办</option><option value="民办" ${listState.tier==="民办"?"selected":""}>只要民办</option></select>
+        <select id="fcat"><option value="">全部专业门类</option>${CATS.map(c=>`<option value="${c.id}" ${listState.cat===c.id?"selected":""}>${c.icon} ${c.name}</option>`).join("")}</select>
+      </div>
+      <div id="colGrid" class="grid">${renderColCards()}</div>
+    </section>
+  </div>`;
+}
+function filteredColleges(){
+  const q = listState.q.trim().toLowerCase();
+  return COLLEGES.filter(c=>{
+    if(listState.city && !c.city.startsWith(listState.city)) return false;
+    if(listState.tier && c.tier!==listState.tier) return false;
+    if(listState.cat && !(c.majors||{})[listState.cat]) return false;
+    if(q){
+      const hay = (c.name + " " + Object.values(c.majors||{}).flat().join(" ") + " " + (c.hot||[]).join(" ")).toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+function renderColCards(){
+  const cs = filteredColleges();
+  if(!cs.length) return `<div class="empty" style="grid-column:1/-1">没有符合条件的院校，换个筛选条件试试</div>`;
+  return cs.map(c=>{
+    const cats = collegeCats(c);
+    return `<div class="col-card" onclick="openCollege('${c.code}')">
+      <div class="name">${esc(c.name)}</div>
+      <div class="meta">${esc(c.nature)} · ${esc(c.city)}</div>
+      <div class="tags">${(c.hot||[]).slice(0,3).map(m=>`<span class="tag hot">${esc(m)}</span>`).join("")}</div>
+      <div class="lineinfo">
+        ${c.sanXiao!=null?`三校生预录取线 <span class="sx">${line600(c,true)}</span> · `:""}${c.puGao!=null?`普高生线 <b>${line600(c,false)}</b>`:""}${c.noLine?"分数线以当年简章为准":""}${c.note?` · ⚠️ ${esc(c.note)}`:""}
+      </div>
+      <div class="tags" style="margin-top:10px">${cats.slice(0,5).map(id=>`<span class="tag">${catName(id)}</span>`).join("")}${cats.length>5?`<span class="tag">+${cats.length-5}</span>`:""}</div>
+    </div>`;
+  }).join("");
+}
+function bindList(){
+  const fq=document.getElementById("fq"), fcity=document.getElementById("fcity"), ftier=document.getElementById("ftier"), fcat=document.getElementById("fcat");
+  let t=null;
+  fq.addEventListener("input", ()=>{ clearTimeout(t); t=setTimeout(()=>{ listState.q=fq.value; document.getElementById("colGrid").innerHTML=renderColCards(); },200); });
+  [fcity,ftier,fcat].forEach(el=>el.addEventListener("change", ()=>{ listState.city=fcity.value; listState.tier=ftier.value; listState.cat=fcat.value; document.getElementById("colGrid").innerHTML=renderColCards(); }));
+}
+
+/* ============ 问卷（12 题） ============ */
+const SCORE_OPTS = [
+  {v:220,label:"240 分以下",sub:"先保住有学上"},
+  {v:270,label:"240 ~ 300 分",sub:"接近省控线的区间"},
+  {v:325,label:"300 ~ 350 分",sub:"够到部分地市公办"},
+  {v:375,label:"350 ~ 400 分",sub:"公办主力区间，选择不少"},
+  {v:425,label:"400 ~ 450 分",sub:"省级示范院校有戏"},
+  {v:475,label:"450 ~ 500 分",sub:"可冲国家级示范 / 双高"},
+  {v:515,label:"500 ~ 530 分",sub:"全省头部院校区间"},
+  {v:545,label:"530 分以上",sub:"随便挑，主要看专业"}
+];
+const SUBJECT_OPTS = [
+  {v:"math",t:"数学最有底",sub:"逻辑好——工科、大数据、造价类如鱼得水"},
+  {v:"cn",t:"语文最有底",sub:"表达好——教育、文秘、播音类占优势"},
+  {v:"en",t:"英语最有底",sub:"外语好——航空乘务、跨境电商加分"},
+  {v:"mid",t:"都差不多",sub:"没有明显短板，按兴趣选即可"}
+];
+const PERSONA_OPTS = [
+  {v:"hands",icon:"🔧",t:"动手派",sub:"闲不住，喜欢拆装、实操"},
+  {v:"people",icon:"🤝",t:"社交派",sub:"会来事，喜欢和人打交道"},
+  {v:"quiet",icon:"🤓",t:"钻研派",sub:"坐得住，喜欢安静琢磨"},
+  {v:"arts",icon:"🎨",t:"文艺派",sub:"有才艺，爱表现爱创作"}
+];
+const HOBBY_OPTS = [
+  {id:"jixie",icon:"🔧",t:"动手拆装、研究机械电器"},
+  {id:"dianzi",icon:"🖥️",t:"玩电脑、编程、研究数码"},
+  {id:"tielu",icon:"🚆",t:"火车、地铁、轨道交通"},
+  {id:"hangkong",icon:"🛩️",t:"飞机、无人机、航空"},
+  {id:"nengyuan",icon:"🔌",t:"电力、化工、能源"},
+  {id:"yiyao",icon:"💉",t:"照顾人、对医学感兴趣"},
+  {id:"jiaoyu",icon:"🧸",t:"有耐心、喜欢小朋友"},
+  {id:"caijing",icon:"🧮",t:"算账、做生意、直播带货"},
+  {id:"jianzhu",icon:"📐",t:"画画盖房子、看工地"},
+  {id:"nonglin",icon:"🌿",t:"花花草草、小动物"},
+  {id:"yishu",icon:"🎤",t:"能唱会跳、画画表演"},
+  {id:"shenghuo",icon:"🍳",t:"做菜、旅游、美食"}
+];
+const CAREER_OPTS = [
+  {v:"bianzhi",icon:"🏛️",t:"稳定编制 / 进国企",sub:"铁路、电力、军工系统最对口"},
+  {v:"gongsi",icon:"🏢",t:"进大厂当技术骨干",sub:"制造、IT、航空企业路线"},
+  {v:"shengben",icon:"📚",t:"专升本继续深造",sub:"优先公办校 + 升学率高的专业"},
+  {v:"chuangye",icon:"🚀",t:"自己创业当老板",sub:"电商、商贸、餐饮方向"},
+  {v:"weiding",icon:"🛤️",t:"先就业再说",sub:"哪个方向好找工作选哪个"}
+];
+const BODY_OPTS = [
+  {v:"ok",icon:"✅",t:"没有以上限制",sub:"各类专业均可报"},
+  {v:"color",icon:"🎨",t:"有色盲 / 色弱",sub:"医学、电力、化工类专业受限，需提前避开"},
+  {v:"height",icon:"📏",t:"身高偏矮",sub:"乘务类专业（空乘、高铁乘务）有身高门槛"},
+  {v:"both",icon:"⚠️",t:"色觉 + 身高都有情况",sub:"报告会同时给出两方面的提醒"}
+];
+const SHIFT_OPTS = [
+  {v:"ok",icon:"💪",t:"能接受",sub:"铁路、电力、医护类岗位常有三班倒"},
+  {v:"no",icon:"🏠",t:"接受不了，想规律作息",sub:"报告会标注倒班风险专业"},
+  {v:"any",icon:"🤷",t:"没想过",sub:"先看看再说"}
+];
+const REGION_OPTS = [
+  {v:"西安",icon:"🏙️",t:"优先西安",sub:"院校最多、实习就业机会密集"},
+  {v:"关中",icon:"🌾",t:"关中都行",sub:"咸阳 / 渭南 / 宝鸡 / 杨凌 / 铜川"},
+  {v:"陕北",icon:"⛰️",t:"陕北可以",sub:"延安 / 榆林 / 神木"},
+  {v:"陕南",icon:"🏞️",t:"陕南可以",sub:"汉中 / 安康 / 商洛"},
+  {v:"any",icon:"🧭",t:"无所谓",sub:"哪儿有好学校去哪儿"}
+];
+const TUITION_OPTS = [
+  {v:"gongban",icon:"💰",t:"只考虑公办",sub:"学费约 5500~7150 元/年，家庭负担小"},
+  {v:"any",icon:"🤝",t:"民办也能接受",sub:"学费约 0.8~1.3 万/年，多一条路"}
+];
+
+const PARENT_OPTS = [
+  {id:"jx",icon:"🏭",t:"制造/机械厂",cats:["jixie"]},
+  {id:"dl",icon:"⚡",t:"电力/能源系统",cats:["nengyuan"]},
+  {id:"tl",icon:"🚄",t:"铁路/运输",cats:["tielu"]},
+  {id:"yl",icon:"🏥",t:"医院/医药",cats:["yiyao"]},
+  {id:"jy",icon:"🏫",t:"学校/教育",cats:["jiaoyu"]},
+  {id:"dz",icon:"💻",t:"电脑/IT/电商",cats:["dianzi"]},
+  {id:"jz",icon:"🏗️",t:"建筑/装修",cats:["jianzhu"]},
+  {id:"sy",icon:"🏪",t:"做生意/开店/直播",cats:["caijing","shenghuo"]},
+  {id:"ny",icon:"🌾",t:"种地/养殖/果园",cats:["nonglin"]},
+  {id:"hj",icon:"🚀",t:"军工厂/航空单位",cats:["hangkong","jixie"]},
+  {id:"zz",icon:"🏛️",t:"政府/事业单位",cats:[]},
+  {id:"none",icon:"🤷",t:"帮不上行业资源/不好说",cats:[]}
+];
+const SKILL_OPTS = [
+  {id:"bc",icon:"⌨️",t:"会一点编程/建站",cats:["dianzi"]},
+  {id:"ps",icon:"🖌️",t:"会画画/设计/PS",cats:["yishu"]},
+  {id:"yz",icon:"🎵",t:"会乐器/舞蹈/表演",cats:["yishu"]},
+  {id:"wx",icon:"🔧",t:"动手强/会修东西",cats:["jixie"]},
+  {id:"zh",icon:"🤲",t:"照顾过病人/老人",cats:["yiyao"]},
+  {id:"zj",icon:"🎬",t:"拍视频/剪视频/直播",cats:["dianzi"]},
+  {id:"zz",icon:"🏅",t:"中职技能比赛拿过奖",cats:[]},
+  {id:"none",icon:"🤷",t:"没有特别底子",cats:[]}
+];
+const WORRY_OPTS = [
+  {v:"fail",icon:"😰",t:"怕考不上",sub:"成绩没底，怕连保底都悬"},
+  {v:"major",icon:"🔀",t:"怕选错专业入错行",sub:"三年后才发现不适合"},
+  {v:"job",icon:"💼",t:"怕毕业找不到好工作",sub:"担心就业质量和收入"},
+  {v:"fee",icon:"💸",t:"怕学费/生活费压力",sub:"家庭预算有限"},
+  {v:"ok",icon:"😌",t:"都还好，顺其自然",sub:"按节奏走就行"}
+];
+const WORRY_TIP = {
+  fail:"怕考不上 → 你最该抓的是职业技能测试（占总分不低于 50%）：面试表达、专业认知都能短期突击；另外务必盯紧 4 月的递补补录，那是第二次机会。",
+  major:"怕选错专业 → 先去「专业反查」看真实开课院校和就业去向，再用「性格+家长行业」交叉验证；宁可选普通校的王牌专业，也别选名校的边缘专业。",
+  job:"怕就业 → 优先挑有校企合作/订单班的专业，入学就盯校招节奏；电力、铁路、护理这类刚需行业就业最稳。",
+  fee:"怕学费 → 公办 6500 元/年，加上国家奖助学金、助学贷款、勤工俭学能覆盖大头；选「只要公办」再看一次测评方案。",
+  ok:"心态稳是好事——按冲稳保执行就行，唯一别忘的是 4 月初的报到注册，错过视为放弃。"
+};
+const SCENE_OPTS = [
+  {id:"cj",icon:"🏭",t:"车间/实训车间里跟设备打交道",cats:["jixie","hangkong"]},
+  {id:"bg",icon:"🖥️",t:"办公室里对着电脑",cats:["dianzi","caijing"]},
+  {id:"yy",icon:"🩺",t:"医院/病房/实验室",cats:["yiyao"]},
+  {id:"jr",icon:"🧸",t:"教室/幼儿园",cats:["jiaoyu"]},
+  {id:"sd",icon:"🏪",t:"店铺/市场/直播间",cats:["caijing","shenghuo"]},
+  {id:"hw",icon:"🌞",t:"户外：工地/线路/田间",cats:["jianzhu","tielu","nengyuan","nonglin"]},
+  {id:"wt",icon:"🎤",t:"舞台/镜头前",cats:["yishu"]}
+];
+const JOB_OPTS = [
+  {id:"js",t:"数控/机电维修技师",cats:["jixie"]},
+  {id:"dw",t:"电站/电网运维员",cats:["nengyuan"]},
+  {id:"gd",t:"高铁/地铁检修或司机",cats:["tielu"]},
+  {id:"wj",t:"飞机维修/无人机飞手",cats:["hangkong"]},
+  {id:"hs",t:"护士/药师/检验师",cats:["yiyao"]},
+  {id:"js2",t:"幼师/小学教师",cats:["jiaoyu"]},
+  {id:"ds",t:"电商运营/自己开店",cats:["caijing"]},
+  {id:"sj",t:"设计师/剪辑师",cats:["yishu"]},
+  {id:"cs",t:"厨师/烘焙师",cats:["shenghuo"]},
+  {id:"cw",t:"宠物医生/农技员",cats:["nonglin"]},
+  {id:"ky",t:"会计/行政文员",cats:["caijing"]}
+];
+const SUBJ_OPTS = [
+  {id:"wl",t:"物理还行（电学能听懂）"},
+  {id:"hx",t:"化学还行"},
+  {id:"sw",t:"生物还行"},
+  {id:"none",t:"理化生基本还给老师了"}
+];
+const DRIVE_OPTS = [
+  {v:"zg",t:"自驱力强，能自己刷题考证",sub:"适合有证书路径的专业（会计初证、护士执业证、电工证）"},
+  {v:"sy",t:"需要有人管着才学得动",sub:"适合管理严格、学徒制、军事化风格的院校"},
+  {v:"kl",t:"快乐就好，别太逼我",sub:"适合实操为主、理论课少的专业方向"}
+];
+
+const quizState = { step: 0, answers: defaultAnswers() };
+function defaultAnswers(){
+  return { identity:"sanxiao", score:null, bestSubject:"mid", personality:"", hobbies:[], prefCats:[], parentField:[], skills:[], worry:"", career:"", bodyCheck:"ok", shiftWork:"any", dreams:[], region:"any", tuition:"any", scene:"", job:"", subj:[], drive:"" };
+}
+const TOTAL_STEPS = 19;
+
+const QUESTIONS = [
+  {title:"你是哪类考生？", sub:"陕西高职单招对普高生和三校生分别划线，这题决定后面用哪条线", emoji:"🎓",
+    canNext:()=>true},
+  {title:"预估一下你的单招综合成绩", sub:"文化素质 + 职业技能综合分，满分 600。没把握就选最接近的一档，测完随时可以重来", emoji:"📈",
+    canNext:a=>a.score!=null},
+  {title:"文化课里哪科最有底？", sub:"这会影响专业方向提示——数学好走工科，语文好走教育文秘，英语好走航空外贸", emoji:"📚",
+    canNext:a=>!!a.bestSubject},
+  {title:"你更像哪种性格？", sub:"动手派适合工科实操，社交派适合医护商贸，钻研派适合计算机，文艺派适合艺术类", emoji:"🧠",
+    canNext:a=>!!a.personality},
+  {title:"平时的兴趣爱好是？", sub:"多选，选 2~4 个最像你的", emoji:"💡",
+    canNext:a=>a.hobbies.length>0},
+  {title:"想学哪类专业方向？", sub:"多选；选了会优先匹配这些方向的专业，没想好可以只选 1 个大方向", emoji:"🎯",
+    canNext:a=>a.prefCats.length>0},
+  {title:"毕业后最想要什么样的出路？", sub:"这个很关键：求稳定和求赚钱，推荐的学校类型完全不同", emoji:"🛤️",
+    canNext:a=>!!a.career},
+  {title:"体检有需要避开的专业限制吗？", sub:"很多同学栽在这里：色弱报了医学、身高不够报了空乘，入学体检才发现", emoji:"🩺",
+    canNext:a=>!!a.bodyCheck},
+  {title:"能接受倒班和户外工作吗？", sub:"铁路、电力、化工、护理类岗位常有三班倒和户外作业，提前想清楚", emoji:"⏰",
+    canNext:a=>!!a.shiftWork},
+  {title:"有没有特别向往的学校？", sub:"多选（最多 3 所），会重点加权；没想法就直接下一步", emoji:"💖",
+    canNext:()=>true},
+  {title:"想在哪片区域上学？", sub:"离家远近、实习就业都要考虑", emoji:"📍",
+    canNext:a=>!!a.region},
+  {title:"学费方面怎么考虑？", sub:"公办民办学费一年差好几千，三年差好几万，想清楚再选", emoji:"💰",
+    canNext:a=>!!a.tuition},
+  {title:"家里人在哪些领域工作？", sub:"多选（最多 2 项）。家长的行业资源对对口就业有实际帮助，系统会作为参考加权", emoji:"👨‍👩‍👧",
+    canNext:a=>(a.parentField||[]).length>0},
+  {title:"中职这几年攒下了什么底子？", sub:"多选。有底子的方向推荐会更靠前；技能大赛获奖还有免试入学政策", emoji:"🛠️",
+    canNext:a=>(a.skills||[]).length>0},
+  {title:"报单招你最担心的是什么？", sub:"报告会针对你的顾虑给专门建议", emoji:"🫂",
+    canNext:a=>!!a.worry},
+  {title:"三年后上班，你想在什么环境里？", sub:"工作场景决定每天的状态，选一个你待得住的", emoji:"🏢",
+    canNext:a=>!!a.scene},
+  {title:"脑子里有没有一个理想岗位？", sub:"单选，没有就选最接近的——这是最强的专业信号", emoji:"🎯",
+    canNext:a=>!!a.job},
+  {title:"物理/化学/生物，还有底子的有哪些？", sub:"多选。电力、化工、医药类专业都吃理化生基础，没底子会提前提醒你", emoji:"🔬",
+    canNext:a=>(a.subj||[]).length>0},
+  {title:"你的学习自驱力怎么样？", sub:"影响选校风格：有的校管得严，有的靠自觉", emoji:"🚀",
+    canNext:a=>!!a.drive}
+];
+
+function viewQuiz(){
+  const st = quizState.step, a = quizState.answers, Q = QUESTIONS[st];
+  const pct = Math.round((st+1)/TOTAL_STEPS*100);
+  let body="";
+  if(st===0){
+    body = `<div class="opts">
+      <div class="opt ${a.identity==="sanxiao"?"sel":""}" onclick="pick('identity','sanxiao')"><span class="ic">🎓</span><div><b>三校生</b>（中专 / 职高 / 技校应届、往届）<div style="font-size:12.5px;color:var(--muted)">本站重点关注人群，单独划线</div></div><span class="side">✓</span></div>
+      <div class="opt ${a.identity==="pugao"?"sel":""}" onclick="pick('identity','pugao')"><span class="ic">📖</span><div><b>普高生</b>（普通高中应往届毕业生）</div><span class="side">✓</span></div>
+    </div>`;
+  } else if(st===1){
+    body = `<div class="opts">${SCORE_OPTS.map(o=>`<div class="opt ${a.score===o.v?"sel":""}" onclick="pick('score',${o.v})"><span class="ic">📊</span><div>${o.label}<div style="font-size:12.5px;color:var(--muted)">${o.sub}</div></div><span class="side">✓</span></div>`).join("")}</div>
+    <div class="calc">
+      <div class="calc-t">🧮 不确定档位？用换算器精算</div>
+      <div class="calc-hint">综合分 = 文化素质统考（语数英合卷 300 分）+ 职业技能/适应性测试（多为 300 分，部分校如工商为 450 分）。三校生技能测试以机测/实操为主，认真准备一般能拿 200~260 分（按 300 制）。</div>
+      <div class="calc-row">
+        <label>文化课三科总分（0~300）<input type="number" id="calcCw" min="0" max="300" placeholder="如 165"></label>
+        <label>技能测试预估（0~300）<input type="number" id="calcJn" min="0" max="300" placeholder="如 210"></label>
+      </div>
+      <button class="btn ghost small" onclick="calcScore()">算出综合分并填入 ↑</button><span class="calc-out" id="calcOut"></span>
+      <div style="margin-top:14px">
+        <button class="btn ghost small" onclick="toggleCalcTest()" id="calcTestBtn">📝 完全没底？做 6 道三校生样题估文化课</button>
+        <div id="calcTest"></div>
+      </div>
+    </div>`;
+  } else if(st===2){
+    body = `<div class="opts">${SUBJECT_OPTS.map(o=>`<div class="opt ${a.bestSubject===o.v?"sel":""}" onclick="pick('bestSubject','${o.v}')"><span class="ic">✏️</span><div>${o.t}<div style="font-size:12.5px;color:var(--muted)">${o.sub}</div></div><span class="side">✓</span></div>`).join("")}</div>`;
+  } else if(st===3){
+    body = `<div class="opts">${PERSONA_OPTS.map(o=>`<div class="opt ${a.personality===o.v?"sel":""}" onclick="pick('personality','${o.v}')"><span class="ic">${o.icon}</span><div><b>${o.t}</b> · ${o.sub}</div><span class="side">✓</span></div>`).join("")}</div>`;
+  } else if(st===4){
+    body = `<div class="chips">${HOBBY_OPTS.map(o=>`<div class="chip ${a.hobbies.includes(o.id)?"sel":""}" onclick="toggleArr('hobbies','${o.id}')">${o.icon} ${o.t}</div>`).join("")}</div>`;
+  } else if(st===5){
+    body = `<div class="chips">${CATS.map(c=>`<div class="chip ${a.prefCats.includes(c.id)?"sel":""}" onclick="toggleArr('prefCats','${c.id}')">${c.icon} ${c.name}<span class="cd">${c.desc}</span></div>`).join("")}</div>`;
+  } else if(st===6){
+    body = `<div class="opts">${CAREER_OPTS.map(o=>`<div class="opt ${a.career===o.v?"sel":""}" onclick="pick('career','${o.v}')"><span class="ic">${o.icon}</span><div><b>${o.t}</b><div style="font-size:12.5px;color:var(--muted)">${o.sub}</div></div><span class="side">✓</span></div>`).join("")}</div>`;
+  } else if(st===7){
+    body = `<div class="opts">${BODY_OPTS.map(o=>`<div class="opt ${a.bodyCheck===o.v?"sel":""}" onclick="pick('bodyCheck','${o.v}')"><span class="ic">${o.icon}</span><div><b>${o.t}</b><div style="font-size:12.5px;color:var(--muted)">${o.sub}</div></div><span class="side">✓</span></div>`).join("")}</div>`;
+  } else if(st===8){
+    body = `<div class="opts">${SHIFT_OPTS.map(o=>`<div class="opt ${a.shiftWork===o.v?"sel":""}" onclick="pick('shiftWork','${o.v}')"><span class="ic">${o.icon}</span><div><b>${o.t}</b><div style="font-size:12.5px;color:var(--muted)">${o.sub}</div></div><span class="side">✓</span></div>`).join("")}</div>`;
+  } else if(st===9){
+    const pool = COLLEGES.filter(c=>a.identity==="sanxiao"? (c.sanXiao!=null||c.noLine) : (c.puGao!=null||c.noLine));
+    body = `<div class="chips" style="max-height:320px;overflow:auto;padding:4px">${pool.map(c=>`<div class="chip ${a.dreams.includes(c.code)?"sel":""}" onclick="toggleArr('dreams','${c.code}')">${esc(c.name)}</div>`).join("")}</div>
+    <div class="muted-note" style="text-align:left">最多选 3 所${a.dreams.length?`，已选 ${a.dreams.length} 所`:""}</div>`;
+  } else if(st===10){
+    body = `<div class="opts">${REGION_OPTS.map(o=>`<div class="opt ${a.region===o.v?"sel":""}" onclick="pick('region','${o.v}')"><span class="ic">${o.icon}</span><div><b>${o.t}</b><div style="font-size:12.5px;color:var(--muted)">${o.sub}</div></div><span class="side">✓</span></div>`).join("")}</div>`;
+  } else if(st===11){
+    body = `<div class="opts">${TUITION_OPTS.map(o=>`<div class="opt ${a.tuition===o.v?"sel":""}" onclick="pick('tuition','${o.v}')"><span class="ic">${o.icon}</span><div><b>${o.t}</b><div style="font-size:12.5px;color:var(--muted)">${o.sub}</div></div><span class="side">✓</span></div>`).join("")}</div>`;
+  } else if(st===12){
+    body = `<div class="chips" style="max-height:320px;overflow:auto;padding:4px">${PARENT_OPTS.map(o=>`<div class="chip ${(a.parentField||[]).includes(o.id)?"sel":""}" onclick="toggleArr('parentField','${o.id}')">${o.icon} ${o.t}</div>`).join("")}</div>
+    <div class="muted-note" style="text-align:left">最多选 2 项${(a.parentField||[]).length?`，已选 ${a.parentField.length} 项`:""}</div>`;
+  } else if(st===13){
+    body = `<div class="chips">${SKILL_OPTS.map(o=>`<div class="chip ${(a.skills||[]).includes(o.id)?"sel":""}" onclick="toggleArr('skills','${o.id}')">${o.icon} ${o.t}</div>`).join("")}</div>`;
+  } else if(st===14){
+    body = `<div class="opts">${WORRY_OPTS.map(o=>`<div class="opt ${a.worry===o.v?"sel":""}" onclick="pick('worry','${o.v}')"><span class="ic">${o.icon}</span><div><b>${o.t}</b><div style="font-size:12.5px;color:var(--muted)">${o.sub}</div></div><span class="side">✓</span></div>`).join("")}</div>`;
+  } else if(st===15){
+    body = `<div class="opts">${SCENE_OPTS.map(o=>`<div class="opt ${a.scene===o.id?"sel":""}" onclick="pick('scene','${o.id}')"><span class="ic">${o.icon}</span><div>${o.t}</div><span class="side">✓</span></div>`).join("")}</div>`;
+  } else if(st===16){
+    body = `<div class="opts" style="max-height:340px;overflow:auto">${JOB_OPTS.map(o=>`<div class="opt ${a.job===o.id?"sel":""}" onclick="pick('job','${o.id}')"><span class="ic">🧑‍🔧</span><div>${o.t}</div><span class="side">✓</span></div>`).join("")}</div>`;
+  } else if(st===17){
+    body = `<div class="chips">${SUBJ_OPTS.map(o=>`<div class="chip ${(a.subj||[]).includes(o.id)?"sel":""}" onclick="toggleArr('subj','${o.id}')">${o.t}</div>`).join("")}</div>`;
+  } else if(st===18){
+    body = `<div class="opts">${DRIVE_OPTS.map(o=>`<div class="opt ${a.drive===o.v?"sel":""}" onclick="pick('drive','${o.v}')"><span class="ic">🚀</span><div><b>${o.t}</b><div style="font-size:12.5px;color:var(--muted)">${o.sub}</div></div><span class="side">✓</span></div>`).join("")}</div>`;
+  }
+  const dots = Array.from({length:TOTAL_STEPS},(_,i)=>`<i class="${i<st?"done":i===st?"on":""}"></i>`).join("");
+  return `<div class="wrap"><div class="quiz-shell fade">
+    <div class="quiz-top"><div class="quiz-dots">${dots}</div><span class="quiz-step">${st+1} / ${TOTAL_STEPS}</span></div>
+    <div class="progress"><i style="width:${pct}%"></i></div>
+    <div class="quiz-box fade">
+      <span class="q-emoji">${Q.emoji}</span>
+      <div class="q-title">${Q.title}</div>
+      <div class="q-sub">${Q.sub}</div>
+      ${body}
+      <div class="q-actions">
+        <button class="btn ghost small" ${st===0?"disabled":""} onclick="quizPrev()">← 上一题</button>
+        ${st<TOTAL_STEPS-1
+          ? `<button class="btn primary small" ${Q.canNext(a)?"":"disabled"} onclick="quizNext()">下一题 →</button>`
+          : `<button class="btn primary small" onclick="quizFinish()">✨ 生成择校报告</button>`}
+      </div>
+    </div>
+    <div class="muted-note">${Q.canNext(a)?"":"先选一个再继续吧"}</div>
+  </div></div>`;
+}
+/* 选中后只更新选项高亮/进度/按钮状态，不整页重渲染（避免闪烁） */
+function refreshQuizSelection(){
+  const a = quizState.answers, st = quizState.step;
+  document.querySelectorAll("#app .opt, #app .chip").forEach(el=>{
+    const oc = el.getAttribute("onclick")||"";
+    const m1 = oc.match(/pick\('(\w+)',\s*'?([\w.]+)'?\)/);
+    if(m1){
+      const k = m1[1], raw = m1[2];
+      const v = (/^-?\d+(\.\d+)?$/.test(raw)) ? +raw : raw;
+      el.classList.toggle("sel", a[k]==v);
+      return;
+    }
+    const m2 = oc.match(/toggleArr\('(\w+)','([\w.]+)'\)/);
+    if(m2){
+      const arr = a[m2[1]]||[];
+      el.classList.toggle("sel", arr.includes(m2[2]));
+    }
+  });
+  document.querySelectorAll(".quiz-dots i").forEach((d,i)=>{ d.className = i<st?"done":i===st?"on":""; });
+  const prog = document.querySelector(".progress i"); if(prog) prog.style.width = Math.round((st+1)/TOTAL_STEPS*100)+"%";
+  const stepEl = document.querySelector(".quiz-step"); if(stepEl) stepEl.textContent = st+1+" / "+TOTAL_STEPS;
+  const Q = QUESTIONS[st];
+  const btns = document.querySelectorAll(".q-actions .btn");
+  btns.forEach(b=>{ if(b.textContent.includes("下一题")) b.disabled = !Q.canNext(a); });
+}
+window.pick = (k,v)=>{
+  quizState.answers[k]=v;
+  if(quizState.step===0 || quizState.step===10){ // 类别/地域变化影响第10题院校池，翻页时自然重渲染
+    refreshQuizSelection();
+  } else refreshQuizSelection();
+};
+window.toggleArr = (k,v)=>{
+  const arr = quizState.answers[k];
+  const i = arr.indexOf(v);
+  if(i>=0) arr.splice(i,1);
+  else {
+    if(k==="dreams" && arr.length>=3) return;
+    arr.push(v);
+  }
+  refreshQuizSelection();
+};
+window.quizPrev = ()=>{ if(quizState.step>0){ quizState.step--; render(); } };
+/* 文化课样题估分（三校生难度，语数英各 2 题） */
+const CULTURE_TEST = [
+  {s:"语文",q:"下列加点字读音完全正确的一项是",opts:["酝酿（niàng）","粗犷（kuàng）","静谧（mì）","咄咄逼人（duo）"],a:2},
+  {s:"语文",q:"「春风又绿江南岸」的「绿」在这里用作",opts:["形容词","名词","动词","量词"],a:2},
+  {s:"数学",q:"已知 3x − 6 = 0，则 x =",opts:["1","2","3","6"],a:2},
+  {s:"数学",q:"一个书包原价 200 元，打八折后是",opts:["160 元","120 元","180 元","40 元"],a:0},
+  {s:"英语",q:"There ___ many students in the classroom.",opts:["is","are","be","am"],a:1},
+  {s:"英语",q:"I usually get up ___ seven o'clock.",opts:["in","on","at","to"],a:2}
+];
+const calcTestState = { open:false, answers:{} };
+window.toggleCalcTest = ()=>{
+  calcTestState.open = !calcTestState.open;
+  const box = document.getElementById("calcTest");
+  const btn = document.getElementById("calcTestBtn");
+  if(!box) return;
+  if(!calcTestState.open){ box.innerHTML=""; btn.textContent="📝 完全没底？做 6 道三校生样题估文化课"; return; }
+  btn.textContent="收起样题";
+  renderCalcTest();
+};
+function renderCalcTest(){
+  const box = document.getElementById("calcTest"); if(!box) return;
+  box.innerHTML = `<div class="calc-hint" style="margin-top:12px">真实统考 150 分钟、语数英各约 100 分。这里每科抽 2 题，答对按比例折算（每题 ≈ 25 分 × 系数）。</div>` +
+    CULTURE_TEST.map((t,i)=>`<div style="margin:12px 0">
+      <div style="font-weight:700;font-size:13.5px;margin-bottom:6px"><span class="tag">${t.s}</span> ${t.q}</div>
+      <div class="opts" style="gap:6px">${t.opts.map((o,j)=>`<div class="opt ${calcTestState.answers[i]===j?"sel":""}" style="padding:8px 12px;font-size:14px" onclick="ansCalcTest(${i},${j})">${String.fromCharCode(65+j)}. ${esc(o)}</div>`).join("")}</div>
+    </div>`).join("") + `<div id="calcTestRes"></div>`;
+}
+window.ansCalcTest = (i,opt)=>{
+  calcTestState.answers[i]=opt;
+  renderCalcTest();
+  if(Object.keys(calcTestState.answers).length>=CULTURE_TEST.length){
+    const correct = CULTURE_TEST.filter((t,idx)=>calcTestState.answers[idx]===t.a).length;
+    // 6 题代表 300 分：每题 50，但样题偏易，做温和折算避免高估
+    const est = Math.round((correct*50*0.85)/10)*10;
+    const cw = document.getElementById("calcCw"); if(cw) cw.value = est;
+    const res = document.getElementById("calcTestRes");
+    if(res) res.innerHTML = `<div class="reason" style="display:block;margin-top:10px">答对 ${correct}/6 → 估你的文化课约 <b>${est}</b> 分，已填入上方输入框（样题偏易，实际以模考为准）</div>`;
+  }
+};
+window.calcScore = ()=>{
+  const cw = +((document.getElementById("calcCw")||{}).value||0);
+  const jn = +((document.getElementById("calcJn")||{}).value||0);
+  const out = document.getElementById("calcOut");
+  if(!(cw>0) || !(jn>0)){ out.textContent = "两项都填一下（0 以上）"; return; }
+  const total = Math.min(600, cw + jn);
+  quizState.answers.score = Math.round(total/5)*5;
+  out.textContent = `综合分 ≈ ${total} → 已按最接近档位填入，点「下一题」继续`;
+  const el2 = document.querySelector(".opt.sel");
+  document.querySelectorAll(".opt").forEach(o=>o.classList.remove("sel"));
+  const match = [...document.querySelectorAll(".opt")].find(o=>o.getAttribute("onclick")===`pick('score',${quizState.answers.score})`);
+  if(match) match.classList.add("sel");
+};
+window.quizNext = ()=>{ if(quizState.step<TOTAL_STEPS-1){ quizState.step++; render(); window.scrollTo(0,0);} };
+window.quizFinish = ()=>{ go("#/result"); };
+function go(h){ location.hash = h; }
+
+/* ============ 推荐引擎 ============ */
+const PERSONA_CATS = {
+  hands:["jixie","dianzi","jianzhu","nengyuan","tielu","hangkong"],
+  people:["yiyao","jiaoyu","shenghuo","caijing"],
+  quiet:["dianzi","caijing","jianzhu","nonglin"],
+  arts:["yishu"]
+};
+const SUBJECT_TIP = {
+  math:"数学有底 → 机械、电气、大数据、工程造价这类「要算」的专业上手快，注意补语文常识应对机测里的通用素养题。",
+  cn:"语文有底 → 学前教育、播音主持、旅游管理这类「要会说、要写作」的专业，在通用素养与表达类题上占优势。",
+  en:"英语有底 → 空中乘务、跨境电商加分明显，入学后考级也轻松。",
+  mid:"没有明显短板 → 按兴趣和就业方向选就行，职业技能测试（机测/实操）提前刷题准备。"
+};
+const CAREER_TIP = {
+  bianzhi:"求稳编制/国企 → 优先铁路、电力、军工背景院校的订单班，入学就开始盯校招。",
+  gongsi:"进大厂当技术骨干 → 选有国家级实训基地的工科双高校，技能大赛拿奖是敲门砖。",
+  shengben:"专升本深造 → 优先公办院校（学费低、学风正），大一就开始准备文化课。",
+  chuangye:"创业当老板 → 商贸、电商、烹饪餐饮方向，在校多参加直播电商实训和创业大赛。",
+  weiding:"先就业再说 → 选就业面宽的万金油专业（机电、护理、会计），进可攻退可守。"
+};
+
+function computeResult(){
+  const a = quizState.answers;
+  const isSan = a.identity==="sanxiao";
+  const lineOf = c => isSan ? c.sanXiao : c.puGao;
+  const studentCats = {};
+  a.hobbies.forEach(id=> studentCats[id]=(studentCats[id]||0)+1);
+  a.prefCats.forEach(id=> studentCats[id]=(studentCats[id]||0)+2);
+  (PERSONA_CATS[a.personality]||[]).forEach(id=> studentCats[id]=(studentCats[id]||0)+1);
+  (a.parentField||[]).forEach(pid=>{
+    (PARENT_OPTS.find(o=>o.id===pid)||{cats:[]}).cats.forEach(cid=> studentCats[cid]=(studentCats[cid]||0)+1);
+  });
+  (a.skills||[]).forEach(sid=>{
+    (SKILL_OPTS.find(o=>o.id===sid)||{cats:[]}).cats.forEach(cid=> studentCats[cid]=(studentCats[cid]||0)+1);
+  });
+  // 工作场景 +2；理想岗位 +3（最强信号）
+  ((SCENE_OPTS.find(o=>o.id===a.scene)||{cats:[]}).cats).forEach(cid=> studentCats[cid]=(studentCats[cid]||0)+2);
+  ((JOB_OPTS.find(o=>o.id===a.job)||{cats:[]}).cats).forEach(cid=> studentCats[cid]=(studentCats[cid]||0)+3);
+
+  const tiers = { chong:[], wen:[], bao:[], far:[] };
+  const colorBlind = a.bodyCheck==="color"||a.bodyCheck==="both";
+  const shortHeight = a.bodyCheck==="height"||a.bodyCheck==="both";
+  const noShift = a.shiftWork==="no";
+
+  COLLEGES.forEach(c=>{
+    const line = lineOf(c);
+    const lineN = line!=null ? Math.round(line / markOf(c) * 600) : null; // 折算到600分制再比较
+    if(c.tier==="民办" && a.tuition==="gongban") return;
+    if(line==null){
+      if(c.noLine && a.tuition!=="gongban") return;
+      return;
+    }
+    if(isSan && c.sanXiao==null) return;
+
+    const diff = a.score - lineN;
+    const cats = collegeCats(c);
+    let interW = 0; const matchedCats = [];
+    cats.forEach(id=>{ if(studentCats[id]){ interW += studentCats[id]; matchedCats.push(id); } });
+    const interScore = matchedCats.length ? Math.round(40 + Math.min(interW,6)/6*40 + (interW>=4?20:matchedCats.length>=2?10:0)) : 30;
+
+    let matchedMajors = [];
+    matchedCats.forEach(id=> matchedMajors.push(...majorsOf(c,id)));
+    matchedMajors = matchedMajors.filter(m => !(c.hot||[]).includes(m));
+    const hotMatch = (c.hot||[]).filter(m=> matchedCats.some(id=>majorsOf(c,id).includes(m)));
+
+    const isDream = a.dreams.includes(c.code);
+    const dreamB = isDream ? 22 : 0;
+
+    let regB = 0, regTxt = "";
+    if(a.region!=="any"){
+      const cReg = regionOf(c.city);
+      if(a.region==="西安" && c.city.startsWith("西安")){ regB=14; regTxt="在西安"; }
+      else if(a.region==="西安" && cReg==="关中"){ regB=5; }
+      else if(a.region===cReg){ regB=10; regTxt=(cReg==="关中"?"关中":cReg); }
+      else if(a.region==="关中" && cReg==="西安"){ regB=8; }
+    }
+    const qB = /国家示范|双高A/.test(c.nature) ? 10 : /双高|省级示范/.test(c.nature) ? 6 : 2;
+    const feeB = (a.tuition==="any" && c.tier==="公办") ? 4 : 0;
+    let fitB = (diff>=15 && diff<60) ? 8 : 0;
+
+    // 就业去向加权
+    let careerB = 0;
+    const careerTxt = a.career;
+    if(careerTxt==="bianzhi" && matchedCats.some(id=>["tielu","nengyuan","hangkong"].includes(id))) careerB = 8;
+    if(careerTxt==="shengben" && c.tier==="公办" && /示范|双高/.test(c.nature)) careerB = 6;
+    if(careerTxt==="chuangye" && matchedCats.some(id=>["caijing","shenghuo"].includes(id))) careerB = 6;
+    if(careerTxt==="gongsi" && /示范|双高/.test(c.nature) && matchedCats.some(id=>["jixie","dianzi","hangkong","nengyuan"].includes(id))) careerB = 6;
+
+    const total = Math.min(100, Math.round(interScore*0.45 + dreamB + regB + qB + feeB + fitB + careerB));
+
+    const reasons = [];
+    if(matchedCats.length) reasons.push(`专业方向匹配：${matchedCats.map(catName).join("、")}`);
+    else reasons.push("综合类院校，专业覆盖面广");
+    if(isDream) reasons.push("你向往的学校");
+    if(regTxt) reasons.push(`位于${regTxt}`);
+    if(/国家示范/.test(c.nature)) reasons.push("国家示范/双高院校");
+    else if(/双高/.test(c.nature)) reasons.push("双高计划院校");
+    else if(/省级示范/.test(c.nature)) reasons.push("省级示范院校");
+    if(careerTxt==="bianzhi" && careerB) reasons.push("行业背景强，面向国企/系统就业");
+    if(careerTxt==="shengben" && careerB) reasons.push("公办+示范，专升本氛围好");
+    if(hotMatch.length) reasons.push(`王牌专业对口：${hotMatch.slice(0,2).join("、")}`);
+
+    // 家长行业资源 + 技能底子
+    const parentHits = (a.parentField||[])
+      .map(pid=>({ pid, cats:(PARENT_OPTS.find(o=>o.id===pid)||{cats:[]}).cats }))
+      .filter(p=>p.cats.some(cid=>matchedCats.includes(cid)));
+    if(parentHits.length){
+      const names = parentHits.map(p=>(PARENT_OPTS.find(o=>o.id===p.pid)||{}).t).filter(Boolean);
+      if(names.length) reasons.push(`家里${names.join("、")}行业资源，对口就业有优势`);
+    }
+    const parentB = parentHits.length ? 5 : 0;
+    if((a.skills||[]).includes("zz")) reasons.push("技能大赛获奖可关注免试入学政策");
+    const skillHits = (a.skills||[]).filter(sid=>{
+      const cats=(SKILL_OPTS.find(o=>o.id===sid)||{cats:[]}).cats;
+      return cats.some(cid=>matchedCats.includes(cid)) && sid!=="zz";
+    });
+    if(skillHits.length){
+      const names = skillHits.map(sid=>(SKILL_OPTS.find(o=>o.id===sid)||{}).t).filter(Boolean);
+      if(names.length) reasons.push(`你有${names.join("、")}的底子，上手快`);
+    }
+
+    // 理想岗位
+    const jobOpt = JOB_OPTS.find(o=>o.id===a.job);
+    if(jobOpt && jobOpt.cats.some(cid=>matchedCats.includes(cid))) reasons.push(`对口理想岗位：${jobOpt.t}`);
+
+    const totalFinal = Math.min(100, total + parentB);
+
+    // 多维分项（推荐卡可视化）
+    const fitPct = diff<-40 ? 15 : diff<0 ? 55 : diff<15 ? 70 : diff<60 ? 90 : 75;
+    const locPct = a.region==="any" ? 60 : Math.min(95, 30 + regB*5);
+    const resPct = (isDream?70:0) + (parentB?25:0) || 30;
+    const parts = { interest: interScore, fit: fitPct, loc: locPct, res: Math.min(95,resPct) };
+
+    // 风险提醒
+    const warns = [];
+    if(colorBlind && matchedCats.some(id=>["yiyao","nengyuan"].includes(id)))
+      warns.push("色觉受限：医学检验、化学、电气类部分专业慎报，详查院校体检要求");
+    if(shortHeight){
+      const svcMajors = [...matchedMajors, ...hotMatch, ...(c.hot||[])].filter(m=>/乘务|客运|空中/.test(m));
+      if(svcMajors.length) warns.push(`身高受限：${svcMajors.slice(0,2).join("、")} 有身高门槛`);
+    }
+    if(noShift && matchedCats.some(id=>["tielu","nengyuan","yiyao"].includes(id)))
+      warns.push("多为倒班/夜班岗位，报考前想清楚");
+
+    // 学科基础预警
+    const hasWl=(a.subj||[]).includes("wl"), hasHx=(a.subj||[]).includes("hx"), hasSw=(a.subj||[]).includes("sw");
+    if(matchedCats.includes("nengyuan") && !hasWl && !hasHx) warns.push("物理/化学基础弱，电气与化工类课程会吃力");
+    if(matchedCats.includes("yiyao") && !hasHx && !hasSw) warns.push("化学/生物基础弱，医药类专业学习会吃力");
+    if(matchedCats.includes("dianzi") && !hasWl) warns.push("电学基础弱，电子信息类需要多花功夫");
+    if(matchedCats.includes("jianzhu") && !hasWl) warns.push("力学基础弱，建筑类制图与力学课会吃力");
+    if(hasWl && matchedCats.some(id=>["dianzi","nengyuan","tielu"].includes(id))) reasons.push("物理电学有底子，专业课上手快");
+
+    const item = { c, line, diff, total: totalFinal, matchedCats, matchedMajors, hotMatch, reasons, warns, isDream, isSan, careerB, parts };
+
+    item.needScore = diff < 0; // 低于线，需补分
+    if(diff < -20){ if(isDream) tiers.far.push(item); }
+    else if(diff < 15) tiers.chong.push(item);   // 含 高于线0~15 与 低于线0~20(需补分)
+    else if(diff < 45) tiers.wen.push(item);
+    else tiers.bao.push(item);
+  });
+
+  ["chong","wen","bao","far"].forEach(k=> tiers[k].sort((x,y)=> (y.isDream-x.isDream)*1000 + y.total-x.total));
+
+  let fallbacks = [];
+  if(a.tuition!=="gongban"){
+    fallbacks = COLLEGES.filter(c=>c.noLine).map(c=>{
+      const matchedCats = collegeCats(c).filter(id=>studentCats[id]);
+      return { c, matchedCats };
+    }).filter(x=>x.matchedCats.length>0)
+      .sort((x,y)=> y.matchedCats.length - x.matchedCats.length)
+      .slice(0,4);
+  }
+
+  const dirRank = Object.entries(studentCats).sort((x,y)=>y[1]-x[1]).slice(0,3)
+    .map(([id,w])=>({ id, w, n: COLLEGES.filter(c=>(c.majors||{})[id]).length }));
+
+  return { a, isSan, tiers, fallbacks, dirRank, colorBlind, shortHeight, noShift };
+}
+
+function fmtDiff(d){
+  const a = Math.abs(Math.round(d));
+  if(d>=0) return `高于线 <b style="color:var(--ok)">${a}</b> 分`;
+  return `低于线 <b style="color:var(--risk)">${a}</b> 分`;
+}
+// 分数条：0~600 轴，同时标出你的分与校线（校线已折 600 分制）
+function sbBar(score600, line, mark){
+  mark = mark || 600;
+  const lineN = Math.round(line/mark*600);
+  const you = Math.max(0, Math.min(100, score600/600*100));
+  const sch = Math.max(0, Math.min(100, lineN/600*100));
+  return `<div class="scorebar">
+    <div class="sb-scale"><i class="sb-you" style="left:${you}%" data-v="你 ${Math.round(score600)}"></i><i class="sb-line" style="left:${sch}%"></i></div>
+    <div class="sb-cap"><span>0</span><span>校线 ${lineN}</span><span>600</span></div>
+  </div>`;
+}
+function matchLevel(v){
+  if(v>=80) return "很对口";
+  if(v>=65) return "较对口";
+  if(v>=50) return "有一定关联";
+  return "综合类";
+}
+function levelWord(v, hi, mid, a, b, cc){ return v>=hi?a:v>=mid?b:cc; }
+function recCard(item, tierKey){
+  const { c, line, diff, total, matchedMajors, hotMatch, reasons, warns, isDream, parts } = item;
+  const majors = [...hotMatch.slice(0,2), ...matchedMajors].slice(0,6);
+  const mLevel = parts ? matchLevel(parts.interest) : "综合类";
+  const locWord = parts ? levelWord(parts.loc, 70, 50, "合适", "一般", "较远") : "";
+  const resWord = parts ? levelWord(parts.res, 60, 40, "有行业/梦校加成", "有一点", "无特别") : "";
+  return `<div class="rec ${tierKey}">
+    <div class="rec-top">
+      <span class="name" onclick="openCollege('${c.code}')">${esc(c.name)} ${isDream?"💖":""}</span>
+      <span class="nat">${c.tier}</span>
+      ${item.needScore?`<span class="nat" style="color:var(--risk);border-color:var(--risk)">需补分</span>`:""}
+      <span class="match" title="专业方向匹配程度，与录取概率无关">专业匹配：${mLevel}</span>
+    </div>
+    <div class="rec-meta">${esc(c.nature)} · ${esc(c.city)}${c.plan?` · 计划 ${c.plan} 人`:""} · <b>2026 ${item.isSan?"三校生预录取线":"普高生预录取线"} ${line600(c,item.isSan)}</b> · ${fmtDiff(diff)}</div>
+    ${sbBar(quizState.answers.score, line, markOf(c))}
+    ${parts?`<div class="qual-row">
+      <span class="qtag">专业匹配 · ${mLevel}</span>
+      <span class="qtag">地域 · ${locWord}</span>
+      <span class="qtag">家庭/梦校 · ${resWord}</span>
+    </div>`:""}
+    <div class="match-note">以上为匹配程度参考，<b>不代表录取概率</b>；能否录取只看上方「高于/低于线」的分差。分数为 2026 年各校预录取线。</div>
+    ${majors.length?`<div class="majors">${majors.map(m=>`<span class="tag">${esc(m)}</span>`).join("")}</div>`:""}
+    <div><span class="reason">${reasons.slice(0,3).map(esc).join(" · ")}</span>${warns.map(w=>`<span class="warn">⚠️ ${esc(w)}</span>`).join("")}</div>
+    <div><button class="wish-btn ${inWish(c.code)?"added":""}" onclick="addWish('${c.code}',this,${JSON.stringify([...hotMatch.slice(0,2),...matchedMajors].slice(0,3)).replace(/"/g,'&quot;')})">${inWish(c.code)?"✓ 已在志愿表":"＋ 加入志愿表"}</button>
+    <button class="wish-btn" style="background:var(--bg);color:var(--muted);border-color:var(--border)" onclick="openCollege('${c.code}')">看专业详情</button></div>
+  </div>`;
+}
+function tierHead(cls, t, d, n){
+  const col = cls==="chong"?"var(--risk)":cls==="wen"?"var(--warm)":"var(--ok)";
+  return `<div class="tier-head"><span class="t" style="color:${col}">${t}</span><span class="d">${d}</span><span class="cnt" style="color:${col};background:${cls==="chong"?"var(--risk-bg)":cls==="wen"?"var(--warm-bg)":"var(--ok-bg)"}">${n} 所</span></div>`;
+}
+
+function viewResult(){
+  const r = computeResult(), a = r.a;
+  const scoreLabel = (SCORE_OPTS.find(o=>o.v===a.score)||{}).label || a.score;
+  const nC = r.tiers.chong.length, nW = r.tiers.wen.length, nB = r.tiers.bao.length;
+  let html = `<div class="wrap">
+    <div class="result-head fade">
+      <div class="rpt">
+        <h2>🎓 你的择校报告</h2>
+        <div class="r-meta">${a.identity==="sanxiao"?"三校生":"普高生"} · 预估 ${esc(scoreLabel)} · ${a.prefCats.map(catName).join(" / ")||"未指定方向"} · ${a.career?esc((CAREER_OPTS.find(o=>o.v===a.career)||{}).t):""}</div>
+        <div class="r-chips">
+          <div class="r-chip">🔥 可冲 <b>${nC}</b> 所</div>
+          <div class="r-chip">✅ 稳妥 <b>${nW}</b> 所</div>
+          <div class="r-chip">🛟 保底 <b>${nB}</b> 所</div>
+        </div>
+      </div>
+    </div>`;
+
+  // 你的画像解读
+  html += `<div class="tier"><div class="guide">
+      <h3>🧭 先看给你的几句解读</h3>
+      <ol>
+        <li><b>${SUBJECT_TIP[a.bestSubject]||SUBJECT_TIP.mid}</b></li>
+        <li><b>${CAREER_TIP[a.career]||"选好方向比选学校更影响三年后的路。"}</b></li>
+        ${a.worry&&WORRY_TIP[a.worry]?`<li><b>${WORRY_TIP[a.worry]}</b></li>`:""}
+        ${r.noShift?`<li><b>你不想倒班——</b>报告已在铁路/电力/医护类推荐上标了 ⚠️，选专业时优先看日班岗位方向（教育、商贸、设计）。</li>`:`<li>铁路、电力、医护类就业稳但多为倒班，你已表示能接受，这会扩大可选面。</li>`}
+      </ol>
+    </div></div>`;
+
+  // 专业方向
+  if(r.dirRank.length){
+    html += `<div class="tier"><div class="tier-head"><span class="t">🎯 适合你的专业方向</span></div>
+      <div class="dirgrid">
+      ${r.dirRank.map((d,i)=>{
+        const j = JOBS[d.id]||{};
+        return `<div class="dircard"><div class="dh"><span class="rk">${i+1}</span>${catName(d.id)}${d.w>=3?' <span class="tag hot">强匹配</span>':""}</div>
+          <p><b>典型岗位：</b>${esc(j.posts||"—")}<br><b>行业去向：</b>${esc(j.note||"—")}<br><b>全省 ${d.n} 所院校</b>开设该方向</p></div>`;
+      }).join("")}
+      </div></div>`;
+  }
+
+  const sec = (cls, title, desc, arr, emptyTxt)=>{
+    html += `<div class="tier">${tierHead(cls,title,desc,arr.length)}
+      ${arr.length?arr.slice(0,5).map(it=>recCard(it,cls)).join(""):`<div class="empty">${emptyTxt}</div>`}
+    </div>`;
+  };
+  sec("chong","冲一冲","高于线 0~15 分，或低于线 20 分内（标「需补分」，拼一把校考拉分）", r.tiers.chong, "这个分数段没有合适的冲刺院校——你已经站在高处了，把重点放在「稳」和「保」");
+  sec("wen","稳一稳","高于线 15~45 分，相对更稳", r.tiers.wen, "预估分与多数院校线有距离，建议重测一次分数，或看看下方保底选项");
+  sec("bao","保一保","高于线 45 分以上，稳稳兜住", r.tiers.bao, "保底档空了？把预估分填得再实际一点，保底校会更清楚");
+
+  if(r.tiers.far.length){
+    html += `<div class="tier">${tierHead("chong","💖 念念不忘","你选了向往的学校，但低于线 20 分以上——够不着，想上得重点补分或走递补", r.tiers.far.length)}${r.tiers.far.map(it=>recCard(it,"chong")).join("")}</div>`;
+  }
+
+  // 现实提醒：没有任何稳妥/保底选项时的诚实引导
+  const noSafe = !r.tiers.wen.length && !r.tiers.bao.length && !r.fallbacks.length;
+  if (noSafe){
+    html += `<div class="tier"><div class="guide" style="border-left:4px solid var(--risk)">
+      <h3>⚠️ 说句实话</h3>
+      <ol>
+        <li>以这个预估分，<b>公办院校的「稳」和「保」都是空的</b>——2026 年分数线最低的公办校（陕西艺术职业学院 226.7 / 陕西省建筑职工大学 228.1）也在你分数之上。上面「冲」档里的学校需要拼一把。</li>
+        <li><b>最拉分的是职业技能测试</b>（占总分不低于 50%）：面试表达、专业认知、实操都能短期突击，认真准备完全可能反超 50~100 分。</li>
+        <li>公办校每年都有<b>递补补录</b>（第二轮、第三轮预录取），分数会降，捡漏机会别错过。</li>
+        <li>如果学费能松动，<b>民办院校是保住「今年有学上」的底线</b>，建议重新测评时选「民办也能接受」再看一次方案。</li>
+      </ol>
+    </div></div>`;
+  }
+  if(r.fallbacks.length){
+    html += `<div class="tier">${tierHead("bao","🛟 备选兜底","未公布统一分数线的院校，门槛通常较低，可作保底备选", r.fallbacks.length)}
+      ${r.fallbacks.map(({c,matchedCats})=>`<div class="rec bao">
+        <div class="rec-top"><span class="name" onclick="openCollege('${c.code}')">${esc(c.name)}</span><span class="match" style="background:var(--bg);color:var(--muted)">${c.tier}</span></div>
+        <div class="rec-meta">${esc(c.nature)} · ${esc(c.city)} · 学费以简章为准（民办高职约 0.8~1.3 万/年，民办本科专科专业更高） · 方向匹配：${matchedCats.map(catName).join("、")}</div>
+      </div>`).join("")}
+      <div class="muted-note" style="text-align:left">兜底院校不参与冲稳保排序，具体分数线以招生简章为准。</div></div>`;
+  }
+
+  // 体检总提醒
+  if(r.colorBlind || r.shortHeight){
+    html += `<div class="tier"><div class="guide" style="border-left:4px solid var(--gold)">
+      <h3>🩺 体检情况要上心</h3>
+      <ol>
+        ${r.colorBlind?"<li><b>色觉异常：</b>医学类（护理、检验、药学）、电力电气、化工类专业录取与从业都受限，报前务必核对院校招生章程的体检要求。</li>":""}
+        ${r.shortHeight?"<li><b>身高偏矮：</b>空中乘务、高速铁路客运服务等乘务类专业有身高门槛（一般女 160cm+/男 170cm+），建议绕开，选地勤、检修类方向。</li>":""}
+        <li>拿不准就直接打学校招生办电话问，别不好意思——这比入学后退学强一百倍。</li>
+      </ol>
+    </div></div>`;
+  }
+
+  html += `<div style="text-align:center;margin:36px 0">
+    <a class="btn ghost" href="#/quiz" onclick="resetQuiz()">🔄 重新测一遍</a>
+    &nbsp;<a class="btn primary" href="#/list">去院校库继续研究</a>
+  </div>
+  <div class="tier"><div class="guide">
+    <h3>📌 下一步照这个来</h3>
+    <ol>
+      <li>从「稳」档挑 1~2 所，去<b>学校官网</b>核对 2027 年招生简章和专业计划（每年的线会浮动）。</li>
+      <li>「冲」档确认<b>职业技能测试</b>的形式（面试/笔试/实操），针对性准备——这块占比不低于 50%。</li>
+      <li>「保」档至少留 1 所，确保有学上。</li>
+      <li>${a.career==="shengben"?"想专升本：大一就抓文化课，选专升本率高的公办院校。":"关注校企合作订单班，入学即锁定就业方向。"}</li>
+      <li>单招录取后<b>不能再参加当年高考</b>，注册报到（一般 4 月初刷身份证）前想清楚。</li>
+    </ol>
+  </div></div></div>`;
+  return html;
+}
+window.resetQuiz = ()=>{ quizState.step=0; quizState.answers = defaultAnswers(); };
+
+/* ============ 路由 ============ */
+function render(){
+  const route = (location.hash||"#/home").replace("#/","");
+  document.querySelectorAll(".nav-links a").forEach(el=> el.classList.toggle("active", el.dataset.r===route));
+  const nw = document.getElementById("navWishN");
+  if(nw){ const n = getWish().length; nw.textContent = n; nw.classList.toggle("on", n>0); }
+  if(route==="list"){ $app.innerHTML = viewList(); bindList(); }
+  else if(route==="guide"){ $app.innerHTML = viewGuide(); }
+  else if(route==="ask"){ $app.innerHTML = viewAsk(); }
+  else if(route==="sim"){ renderSim(); }
+  else if(route==="dict"){ $app.innerHTML = viewDict(); bindDict(); }
+  else if(route==="wish"){ $app.innerHTML = viewWish(); bindWish(); }
+  else if(route==="quiz"){ $app.innerHTML = viewQuiz(); }
+  else if(route==="result"){
+    if(quizState.answers.score==null){ location.hash = "#/quiz"; return; }
+    $app.innerHTML = viewResult(); window.scrollTo(0,0);
+  }
+  else { $app.innerHTML = viewHome(); bindHome(); }
+}
+
+/* ============ 主题系统 ============ */
+const THEMES = [
+  { id:"tech",   name:"科技蓝",   s1:"#0ea5e9", s2:"#2563eb" },
+  { id:"aurora", name:"极光紫",   s1:"#7c3aed", s2:"#c026d3" },
+  { id:"cloud",  name:"云端白",   s1:"#4f46e5", s2:"#a855f7" },
+  { id:"sunset", name:"暖阳橙",   s1:"#f97316", s2:"#f59e0b" },
+  { id:"forest", name:"深林绿",   s1:"#059669", s2:"#2dd4bf" },
+  { id:"neon",   name:"星空霓虹", s1:"#db2777", s2:"#8b5cf6" }
+];
+function applyTheme(id){
+  const t = THEMES.find(t=>t.id===id) || THEMES[2];
+  document.documentElement.dataset.theme = t.id;
+  try { localStorage.setItem("sxTheme", t.id); } catch(e){}
+  document.querySelectorAll(".t-opt").forEach(el=> el.classList.toggle("sel", el.dataset.t===t.id));
+  const sw = document.getElementById("themeBtnSw"), nm = document.getElementById("themeBtnName");
+  if (sw){ sw.style.background = `linear-gradient(135deg,${t.s1},${t.s2})`; }
+  if (nm){ nm.textContent = t.name; }
+}
+function initThemeSwitcher(){
+  let saved = null;
+  try { saved = localStorage.getItem("sxTheme"); } catch(e){}
+  applyTheme(saved || "cloud");
+  const fab = document.getElementById("themeNavBtn");
+  const panel = document.getElementById("themePanelNav");
+  panel.innerHTML = `<div class="t-title">选择主题</div>` + THEMES.map(t=>
+    `<div class="t-opt" data-t="${t.id}"><span class="t-sw" style="--s1:${t.s1};--s2:${t.s2}"></span>${t.name}<span class="t-check">✓</span></div>`).join("");
+  fab.addEventListener("click", e=>{ e.stopPropagation(); panel.classList.toggle("show"); });
+  document.addEventListener("click", e=>{ if(!panel.contains(e.target) && e.target!==fab) panel.classList.remove("show"); });
+  panel.addEventListener("click", e=>{
+    const opt = e.target.closest(".t-opt"); if(!opt) return;
+    applyTheme(opt.dataset.t);
+  });
+}
+if (document.body) initThemeSwitcher();
+
+/* ============ 自动移除平台注入的「千问办公」右下角标 ============ */
+if (typeof MutationObserver === "function"){
+  const rmBadge = () => { const el = document.getElementById("mulepage-footer"); if (el) el.remove(); };
+  rmBadge();
+  new MutationObserver(rmBadge).observe(document.documentElement, { childList: true, subtree: true });
+}
+
+/* ============ 志愿表 ============ */
+function getWish(){
+  try { return JSON.parse(localStorage.getItem("sxWish")||"[]"); } catch(e){ return []; }
+}
+function inWish(code){ return getWish().some(w=>w.code===code); }
+window.addWish = (code, btn, majors)=>{
+  const list = getWish();
+  let added;
+  const exist = list.find(w=>w.code===code);
+  if(exist){
+    list.splice(list.findIndex(w=>w.code===code),1);
+    added = false;
+  } else {
+    list.push({ code, id: quizState.answers.identity, majors: majors||[], ts: Date.now() });
+    added = true;
+  }
+  try { localStorage.setItem("sxWish", JSON.stringify(list)); } catch(e){}
+  if(btn){
+    btn.classList.toggle("added", added);
+    btn.textContent = added ? "✓ 已在志愿表" : "＋ 加入志愿表";
+  } else {
+    render();
+  }
+};
+window.rmWish = (code)=>{
+  const list = getWish().filter(w=>w.code!==code);
+  try { localStorage.setItem("sxWish", JSON.stringify(list)); } catch(e){}
+  render();
+};
+window.clearWish = ()=>{
+  if(!getWish().length) return;
+  if(!confirm("确定清空志愿表里的所有院校吗？此操作不可撤销。")) return;
+  try { localStorage.setItem("sxWish","[]"); } catch(e){}
+  render();
+};
+function bindWish(){
+  const inp = document.getElementById("wishScore"); if(!inp) return;
+  // 输入分数时只原地更新各行的分差，绝不重建输入框（避免打断输入）
+  inp.addEventListener("input", ()=>{
+    const v = inp.value.trim();
+    quizState.answers.score = v==="" ? null : Math.max(0, Math.min(600, +v));
+    const hint = document.getElementById("wishHint");
+    if(hint) hint.textContent = quizState.answers.score!=null ? "已按此分计算分差" : "填了分就能看每所差多少分";
+    getWish().forEach(w=>{
+      const c = COLLEGES.find(c=>c.code===w.code); if(!c) return;
+      const isSan = w.id==="sanxiao";
+      const lineN = (isSan?c.sanXiao:c.puGao)!=null ? line600(c,isSan) : null;
+      const cell = document.querySelector(`.df[data-diff="${w.code}"]`);
+      if(!cell) return;
+      if(lineN==null || quizState.answers.score==null){ cell.textContent="—"; cell.style.color=""; return; }
+      const diff = Math.round(quizState.answers.score - lineN);
+      cell.textContent = (diff>=0?"+":"")+diff;
+      cell.style.color = diff>=0 ? "var(--ok)" : "var(--risk)";
+    });
+  });
+}
+
+/* ============ 备考指南（时间轴 + FAQ） ============ */
+const MILESTONES = [
+  { m:11, d:1,  t:"高考/职教单招报名", d2:"没有高考报名号，分类考试报不了。复读生以社会考生身份报名。2026 年已于 11 月 7 日 17:00 截止，此节点通常「已结束」。", key:"bm" },
+  { m:2,  d:9,  t:"向院校提出入学申请", d2:"登录省考试院官网/陕西招生考试信息网向院校申请，成功=同步完成文化统考报名。窗口只有约 3 天（2026 为 2 月 9~11 日），可同时申请多所，错过无法补。", key:"sq" },
+  { m:3,  d:15, t:"文化素质省级统考", d2:"语数英合卷 300 分，全省统一命题，只有一次机会。三校生卷与普高生卷分开、难度低于普高卷。", key:"tk" },
+  { m:3,  d:18, t:"校内系统注册·选专业·打印准考证", d2:"统考后到<b>报考院校招生系统</b>注册、填报考信息、打印报名表与准考证——这一步在考试之前，很多学生不知道。各校时间不同（如 2026 陕西工商为 3 月 16~18 日注册、21~23 日打印）。", key:"zc2" },
+  { m:3,  d:25, t:"职业技能/适应性校考", d2:"各校自行组织，占综合分不低于 50%。<b>三校生</b>＝职业技能测试（专业能力机测/笔试 + 技术技能机测/实操）；<b>普高生</b>＝职业适应性测试（多为面试或机测）。形式分值以各校章程为准。", key:"xk" },
+  { m:3,  d:31, t:"成绩公布", d2:"校考成绩、综合分及各专业线陆续公布，对分数有异议尽快申请复核。", key:"cj" },
+  { m:4,  d:1,  t:"填专业志愿（成绩公布后约 30 小时）", d2:"⚠️ 时间极短！成绩出来后往往只有 1~2 天填专业志愿。<b>各校顺序不同</b>：有的考后填志愿（如西安航空 2026 为 3 月 24 日 12:00~25 日 18:00，最多 6 个专业志愿），有的考前注册时就选专业（如工商）。别混成一套，务必看清本校安排。", key:"zy" },
+  { m:4,  d:8,  t:"预录取公示与报到注册（关键！）", d2:"综合分达专业线即被预录取，公示可在招生网查。4 月上旬持身份证到校刷证注册，同时被多校预录取只能选 1 所，刷证后不可更改，也不能再参加当年高考。", key:"yq" },
+  { m:4,  d:12, t:"首轮递补与二轮预录取（捡漏窗口）", d2:"首轮放弃的名额会递补，分数线通常下降 20~60 分。未被首轮录取务必盯紧各校递补公告（如 2026 工商首轮递补 4 月 11~12 日、二轮 14~15 日）。", key:"db" }
+];
+const FAQS = [
+  ["单招录取后还能参加高考吗？","正式报到注册并录取备案后，不能再参加当年高考统考。如果只是被预录取但没去注册，资格自动取消，仍可参加高考。所以注册前想清楚。"],
+  ["能同时报几所学校？","申请阶段不限院校数量（可以全申请），但最终同时被多所预录取时只能刷身份证注册 1 所。策略：按冲稳保多申请几所，最后选一所注册。"],
+  ["三校生和普高生考的卷子一样吗？","文化统考都考语数英合卷 300 分，但三校生用单独的试卷，难度低于普高卷；职业技能测试三校生考专业能力笔试+技能实操，普高生考职业适应性面试。"],
+  ["单招毕业证和高考录取的有区别吗？","完全没有区别。分类考试录取的新生，招生性质、在校培养、毕业文凭与高考统考录取完全相同，学信网可查。"],
+  ["什么是递补预录取？","首轮预录取有考生放弃注册，名额会按成绩递补给候补考生，分数线通常比首轮低。成绩在边缘的同学，4 月中旬盯紧目标校的递补公告，这是重要的第二次机会。"],
+  ["「订单班」等于包分配吗？","不等于。订单班是入学后根据企业需求组建，还要经过笔试、测评、体检、政审、实习等环节。校招进国企多为合同制岗位，不是事业编，更不是包分配。"],
+  ["有免试入学政策吗？","有：退役士兵可免文化素质测试；世界职业院校技能大赛铜奖以上、省级金奖的中职应届生，以及县级以上劳模可申请技能拔尖人才免试录取。具体按当年简章申请。"],
+  ["轨道、电力类专业有什么身体要求？","轨道交通类普遍有辨色力、身高要求（乘务类女160cm/男170cm 左右），色盲色弱限报铁道、电力、化工、医学检验类专业。报前查章程体检条款，或直接打招生办电话确认。"]
+];
+function nextMilestone(){
+  const now = new Date();
+  const y = now.getFullYear();
+  const cands = MILESTONES.map(m=>{
+    let dt = new Date(y, m.m-1, m.d);
+    if(dt < now) dt = new Date(y+1, m.m-1, m.d);
+    return { ...m, dt };
+  }).sort((a,b)=>a.dt-b.dt);
+  return cands[0];
+}
+function viewGuide(){
+  const nm = nextMilestone();
+  const days = Math.ceil((nm.dt - new Date())/86400000);
+  const passed = (id)=> MILESTONES.findIndex(m=>m.key===id) < MILESTONES.findIndex(m=>m.key===nm.key);
+  return `<div class="wrap">
+    <section class="block" style="padding-top:28px">
+      <h2 class="sec">备考时间轴 <small>按 2026 年节奏整理，2027 届以省考试院通知为准</small></h2>
+      <div class="cd-hero">
+        <div class="cd-num">${days}<span class="cd-unit">天</span></div>
+        <div class="cd-label">距离「${nm.t}」</div>
+        <div class="cd-sub">预估 ${nm.dt.getFullYear()} 年 ${nm.dt.getMonth()+1} 月 ${nm.dt.getDate()} 日 · 按 2026 年节奏推算，以省考试院官方通知为准</div>
+      </div>
+      <a class="btn primary" style="width:100%;justify-content:center" href="#/sim">🎬 模拟报考流程（${SIM_STEPS.length} 步走一遍，动手就懂）</a>
+      <a class="btn ghost" style="width:100%;justify-content:center;margin-top:10px" href="#/ask">💬 问一问 · 生成咨询话术 + 高频答疑</a>
+      <div class="tl">
+        ${MILESTONES.map(m=>`<div class="tl-item ${passed(m.key)?"done":""}">
+          <span class="dot">${passed(m.key)?"✓":"●"}</span>
+          <div class="t-date">${m.m} 月 ${m.d} 日前后</div>
+          <div class="t-title">${m.t}</div>
+          <p>${m.d2}</p>
+        </div>`).join("")}
+      </div>
+      <h2 class="sec" style="margin-top:20px">三校生最关心的问题</h2>
+      <div class="faq">
+        ${FAQS.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")}
+      </div>
+    </section>
+  </div>`;
+}
+
+/* ============ 专业反查 ============ */
+const dictState = { q:"", type:"sanxiao" };
+function buildMajorIndex(){
+  const idx = {};
+  COLLEGES.forEach(c=>{
+    Object.entries(c.majors||{}).forEach(([catId,ms])=>{
+      ms.forEach(m=>{ (idx[m] = idx[m]||[]).push({ c, catId }); });
+    });
+  });
+  return idx;
+}
+let _majorIdx = null;
+function viewDict(){
+  if(!_majorIdx) _majorIdx = buildMajorIndex();
+  const q = dictState.q.trim().toLowerCase();
+  let rows = [];
+  if(q){
+    const hits = Object.keys(_majorIdx).filter(m=>m.toLowerCase().includes(q)).sort((a,b)=>a.localeCompare(b,"zh"));
+    rows = hits.flatMap(m => _majorIdx[m].map(({c,catId})=>({ major:m, c, catId })));
+    rows.sort((a,b)=>{
+      const la = pct(a.c, dictState.type==="sanxiao");
+      const lb = pct(b.c, dictState.type==="sanxiao");
+      if(la==null && lb==null) return 0;
+      if(la==null) return 1; if(lb==null) return -1;
+      return la - lb;
+    });
+  }
+  return `<div class="wrap">
+    <section class="block" style="padding-top:28px">
+      <h2 class="sec">专业反查 <small>想学什么专业，看全省谁在开、线多少</small></h2>
+      <div class="dict-row">
+        <input id="dq" placeholder="🔍 输入专业关键词，如：护理 / 铁道 / 数控 / 学前" value="${esc(dictState.q)}" style="flex:1;min-width:220px;padding:10px 14px;border:1.5px solid var(--border);border-radius:12px;font-size:14px;background:var(--card);color:var(--text)">
+        <div class="dict-type">
+          <button class="${dictState.type==="sanxiao"?"on":""}" onclick="dictType('sanxiao')">按三校生线排</button>
+          <button class="${dictState.type==="pugao"?"on":""}" onclick="dictType('pugao')">按普高生线排</button>
+        </div>
+      </div>
+      <div id="dictRes">${q?renderDictRows(rows):`<div class="empty">输入专业关键词开始查询，支持模糊搜索</div>`}</div>
+      <div class="guide" style="margin-top:16px;border-left:4px solid var(--gold)">
+        <h3>📌 看懂这个表之前，先记住一件事</h3>
+        <p style="font-size:14px;color:var(--muted)">这里的「三校生线/普高生线」是<strong style="color:var(--text)">学校录取分数线（全校最低专业线）</strong>。各专业实际录取线与校线存在差异——热门专业往往比校线高出 20~50 分，冷门专业可能就是校线本身。<strong style="color:var(--text)">择校时以学校分数线为主、专业线为辅</strong>：先用校线锁定「能不能上这所学校」，再看目标专业历年专业线判断「能不能上这个专业」，两者都要查，以学校公示的最新数据为准。</p>
+      </div>
+    </section>
+  </div>`;
+}
+function renderDictRows(rows){
+  if(!rows.length) return `<div class="empty">没查到开设该专业方向的院校，换个关键词试试</div>`;
+  return `<div class="tblwrap"><table class="tline"><thead><tr>
+      <th>专业</th><th>院校</th><th>城市</th><th>三校生线</th><th>分数段</th></tr></thead><tbody>
+      ${rows.slice(0,80).map(r=>{
+        const isSan = dictState.type==="sanxiao";
+        const line = isSan ? r.c.sanXiao : r.c.puGao;
+        const d = diffInfo(r.c, isSan);
+        return `<tr onclick="openCollege('${r.c.code}')">
+          <td><b>${esc(r.major)}</b></td>
+          <td><b>${esc(r.c.name)}</b></td>
+          <td>${esc(r.c.city)}</td>
+          <td><span class="sx">${line!=null?line600(r.c,isSan):"未公布"}</span></td>
+          <td>${d?`<span class="diff-tag" style="color:${d.color};background:${d.bg}">${d.t}</span>`:"—"}</td>
+        </tr>`;
+      }).join("")}
+    </tbody></table></div>
+    ${rows.length>80?`<p class="muted-note" style="text-align:left">共 ${rows.length} 条结果，仅显示前 80 条，请细化关键词。已按难度排序。</p>`:""}`;
+}
+window.dictType = (t)=>{ dictState.type=t; render(); };
+function bindDict(){
+  const dq = document.getElementById("dq"); if(!dq) return;
+  let timer=null;
+  // 只更新结果区，绝不动输入框本身（重画会打断中文输入法）
+  dq.addEventListener("input", ()=>{ clearTimeout(timer); timer=setTimeout(()=>{
+    dictState.q = dq.value;
+    if(!_majorIdx) _majorIdx = buildMajorIndex();
+    const q = dictState.q.trim().toLowerCase();
+    const res = document.getElementById("dictRes"); if(!res) return;
+    if(!q){ res.innerHTML = `<div class="empty">输入专业关键词开始查询，支持模糊搜索</div>`; return; }
+    const hits = Object.keys(_majorIdx).filter(m=>m.toLowerCase().includes(q)).sort((a,b)=>a.localeCompare(b,"zh"));
+    let rows = hits.flatMap(m => _majorIdx[m].map(({c,catId})=>({ major:m, c, catId })));
+    rows.sort((a,b)=>{
+      const la = pct(a.c, dictState.type==="sanxiao");
+      const lb = pct(b.c, dictState.type==="sanxiao");
+      if(la==null && lb==null) return 0;
+      if(la==null) return 1; if(lb==null) return -1;
+      return la - lb;
+    });
+    res.innerHTML = renderDictRows(rows);
+  },300); });
+}
+
+/* ============ 我的志愿表 ============ */
+function viewWish(){
+  const list = getWish();
+  const score = quizState.answers.score;
+  const rows = list.map(w=>{
+    const c = COLLEGES.find(c=>c.code===w.code); if(!c) return null;
+    const isSan = w.id==="sanxiao";
+    const line = isSan ? c.sanXiao : c.puGao;
+    const lineN = line!=null ? line600(c,isSan) : null;
+    const diff = (lineN!=null && score!=null) ? Math.round(score-lineN) : null;
+    return { w, c, lineN, diff, isSan };
+  }).filter(Boolean);
+  return `<div class="wrap">
+    <section class="block" style="padding-top:28px">
+      <h2 class="sec">📋 我的志愿表 <small>选自冲稳保推荐，报名时照着填</small></h2>
+      ${rows.length?`
+      <div class="wish-bar no-print">
+        <div class="wish-score">
+          <label>输入你的${quizState.answers.identity==="pugao"?"普高生":"三校生"}综合分（满分600）算分差</label>
+          <input type="number" id="wishScore" min="0" max="600" placeholder="如 430" value="${score!=null?score:''}">
+          <span class="wish-hint" id="wishHint">${score!=null?"已按此分计算分差":"填了分就能看每所差多少分"}</span>
+        </div>
+        <div class="wish-total">共 <b>${rows.length}</b> 所</div>
+      </div>
+      <div class="tblwrap"><table class="tline"><thead><tr>
+        <th>#</th><th>院校</th><th>代码</th><th>城市</th><th>${quizState.answers.identity==="pugao"?"普高生线":"三校生线"}</th><th>分数段</th><th>你的分差</th><th>意向专业（点击编辑）</th><th class="no-print">操作</th></tr></thead><tbody>
+        ${rows.map((r,i)=>{
+          const mj = (r.w.majors&&r.w.majors.length) ? r.w.majors : (r.c.hot||[]).slice(0,3);
+          const d = diffInfo(r.c, r.isSan);
+          return `<tr>
+          <td>${i+1}</td>
+          <td><b style="cursor:pointer" onclick="openCollege('${r.c.code}')">${esc(r.c.name)}</b></td>
+          <td>${esc(r.c.code)}</td>
+          <td>${esc(r.c.city)}</td>
+          <td><span class="df">${r.lineN!=null?r.lineN:"未公布"}</span></td>
+          <td>${d?`<span class="diff-tag" style="color:${d.color};background:${d.bg}">${d.t}</span>`:"—"}</td>
+          <td><span class="df" data-diff="${r.c.code}" style="text-decoration:underline;text-underline-offset:4px">${r.diff==null?"—":(r.diff>=0?`+${r.diff}`:r.diff)}</span></td>
+          <td class="maj-cell" data-code="${r.c.code}" style="cursor:pointer" onclick="editWishMajors('${r.c.code}')"><span style="color:var(--text)">${mj.length?esc(mj.join("、")):'<span style="color:var(--primary)">＋ 点这里选专业</span>'}</span><span class="no-print" style="color:var(--primary);margin-left:6px">✎</span></td>
+          <td class="no-print"><button class="wish-btn" style="border-color:var(--risk);color:var(--risk);background:var(--risk-bg)" onclick="rmWish('${r.c.code}')">移除</button></td>
+        </tr>`;}).join("")}
+        </tbody></table></div>
+        <div style="margin:20px 0;display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn primary small no-print" onclick="window.print()">🖨️ 打印 / 存 PDF</button>
+          <button class="btn ghost small no-print" onclick="copyWishText()">📋 复制文字版</button>
+          <button class="btn ghost small no-print" onclick="wishToImage()">🖼️ 存为图片</button>
+          <a class="btn ghost small no-print" href="#/quiz">重新测评调整</a>
+          <a class="btn ghost small no-print" href="#/list">继续逛院校库</a>
+          <button class="btn ghost small no-print" style="color:var(--risk);border-color:var(--risk)" onclick="clearWish()">🗑️ 清空全部</button>
+        </div>
+        <p class="muted-note" style="text-align:left">分差为正=分数高于该校线（稳妥），为负=需冲一冲。院校代码为在陕招生代码，正式填报以省考试院系统为准。志愿表存在你自己的浏览器里。</p>
+      `:`<div class="empty">
+        <p>志愿表还是空的——去 <a href="#/quiz">做个测评</a> 或在 <a href="#/list">院校库</a> 里把心动的学校「＋ 加入志愿表」</p>
+        <div class="guide" style="margin-top:16px;text-align:left">
+          <h3>📝 正式填报时长这样（示例）</h3>
+          <p style="font-size:13.5px;color:var(--muted)">分类考试录取后，你在院校系统里要填的是<b>同一所学校的专业志愿顺序</b>——最多 6 个专业，<b>顺序影响录取，第一志愿最关键</b>（分数优先、遵循志愿）：</p>
+          <div style="font-size:13px;margin-top:8px;color:var(--text)">院校代码 <b>8128</b>（陕西铁路工程职业技术学院）<br>专业志愿① 铁道工程技术　② 高速铁路施工与维护　③ 城市轨道交通工程技术　④ 铁道供电技术　⑤ 工程造价　⑥ 服从调剂</div>
+        </div>
+      </div>`}
+    </section>
+  </div>`;
+}
+function wishRows(){
+  const score = quizState.answers.score;
+  return getWish().map(w=>{
+    const c = COLLEGES.find(c=>c.code===w.code); if(!c) return null;
+    const line = w.id==="sanxiao" ? c.sanXiao : c.puGao;
+    const lineN = line!=null ? Math.round(line/markOf(c)*600) : null;
+    const diff = (lineN!=null && score!=null) ? Math.round(score-lineN) : null;
+    const majors = (w.majors&&w.majors.length) ? w.majors : (c.hot||[]).slice(0,3);
+    return { c, line, lineN, diff, isSan:w.id==="sanxiao", majors };
+  }).filter(Boolean);
+}
+/* 编辑某所志愿院校的专业 */
+window.editWishMajors = (code)=>{
+  const c = COLLEGES.find(c=>c.code===code); if(!c) return;
+  const list = getWish(); const w = list.find(x=>x.code===code); if(!w) return;
+  // 首次打开：把默认专业落盘，避免和后续读取不一致
+  if(!w.majors || !w.majors.length){ w.majors = (c.hot||[]).slice(0,3); try{ localStorage.setItem("sxWish", JSON.stringify(list)); }catch(e){} }
+  const all = [...new Set(Object.values(c.majors||{}).flat())];
+  const render = ()=>{
+    // 每次都从存储重新读当前选中，杜绝闭包旧引用
+    const cur = (getWish().find(x=>x.code===code)||{}).majors || [];
+    $modal.innerHTML = `<span class="close" onclick="closeModal()">✕</span>
+      <h3>${esc(c.name)}</h3>
+      <div class="m-meta">选择你的意向专业（最多 6 个，已选 ${cur.length}）· 选完点「完成」保存</div>
+      <div class="chips" style="max-height:360px;overflow:auto;padding:4px">
+        ${all.map(m=>`<div class="chip ${cur.includes(m)?"sel":""}" onclick="toggleWishMajor('${code}','${esc(m)}')">${esc(m)}${c.hot&&c.hot.includes(m)?' <span class="cd">王牌</span>':""}</div>`).join("")}
+      </div>
+      <div style="margin-top:16px;text-align:right"><button class="btn primary small" onclick="closeModal()">完成</button></div>`;
+    $mask.classList.add("show");
+  };
+  window._wishMajorsRender = render;
+  render();
+};
+window.toggleWishMajor = (code,m)=>{
+  const list = getWish(); const w = list.find(x=>x.code===code); if(!w) return;
+  if(!w.majors) w.majors=[];
+  const i = w.majors.indexOf(m);
+  if(i>=0) w.majors.splice(i,1);
+  else { if(w.majors.length>=6) return; w.majors.push(m); }
+  try { localStorage.setItem("sxWish", JSON.stringify(list)); } catch(e){}
+  if(window._wishMajorsRender) window._wishMajorsRender();
+  const cell = document.querySelector(`.maj-cell[data-code="${code}"]`);
+  if(cell){ cell.innerHTML = (w.majors.length?esc(w.majors.join("、")):'<span style="color:var(--primary)">＋ 点这里选专业</span>')+'<span class="no-print" style="color:var(--primary);margin-left:6px">✎</span>'; }
+};
+window.copyWishText = ()=>{
+  const rows = wishRows(); if(!rows.length) return;
+  const score = quizState.answers.score;
+  let txt = `我的单招志愿表（${quizState.answers.identity==="sanxiao"?"三校生":"普高生"}${score!=null?"，预估"+score+"分":""}）\n`;
+  rows.forEach((r,i)=>{
+    txt += `${i+1}. ${r.c.name}（代码${r.c.code}·${r.c.city}）`;
+    txt += r.lineN!=null?` ${r.isSan?"三校生线":"普高生线"}${r.lineN}`:"";
+    txt += r.diff!=null?` 分差${r.diff>=0?"+":""}${r.diff}`:"";
+    txt += (r.majors&&r.majors.length)?` 意向:${r.majors.join("/")}`:"";
+    txt += "\n";
+  });
+  txt += `\n—— 由「陕西高职单招择校通」生成，分数线为2026参考，以官方为准`;
+  const done = ()=>{ const b=document.querySelector('[onclick="copyWishText()"]'); if(b){const t=b.textContent;b.textContent="✓ 已复制";setTimeout(()=>b.textContent=t,1500);} };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done)); }
+  else fallbackCopy(txt,done);
+};
+function fallbackCopy(txt,cb){
+  const ta=document.createElement("textarea"); ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); cb&&cb(); }catch(e){ alert("复制失败，请长按手动复制"); }
+  document.body.removeChild(ta);
+}
+window.wishToImage = ()=>{
+  const rows = wishRows(); if(!rows.length) return;
+  const score = quizState.answers.score;
+  const W = 720, rowH = 82, top = 132, H = top + rows.length*rowH + 60;
+  const cv = document.createElement("canvas"); cv.width=W*2; cv.height=H*2;
+  const x = cv.getContext("2d"); x.scale(2,2);
+  const g = x.createLinearGradient(0,0,W,0); g.addColorStop(0,"#4f46e5"); g.addColorStop(1,"#7c3aed");
+  x.fillStyle="#f4f5fb"; x.fillRect(0,0,W,H);
+  x.fillStyle=g; x.fillRect(0,0,W,104);
+  x.fillStyle="#fff"; x.font="bold 24px sans-serif"; x.fillText("我的单招志愿表", 24, 46);
+  x.font="14px sans-serif"; x.fillStyle="rgba(255,255,255,.9)";
+  x.fillText(`${quizState.answers.identity==="sanxiao"?"三校生":"普高生"}${score!=null?" · 预估 "+score+" 分":""} · 共 ${rows.length} 所`, 24, 74);
+  rows.forEach((r,i)=>{
+    const y = top + i*rowH;
+    x.fillStyle="#fff"; x.fillRect(16,y,W-32,rowH-8);
+    x.strokeStyle="#e7eaf2"; x.strokeRect(16,y,W-32,rowH-8);
+    x.fillStyle="#4f46e5"; x.font="bold 20px sans-serif"; x.fillText(String(i+1), 30, y+34);
+    x.fillStyle="#141828"; x.font="bold 17px sans-serif"; x.fillText(r.c.name, 60, y+28);
+    x.fillStyle="#5d6577"; x.font="13px sans-serif"; x.fillText(`${r.c.city} · 代码${r.c.code}`, 60, y+48);
+    if(r.majors&&r.majors.length){
+      let mj = r.majors.join("、"); if(mj.length>26) mj = mj.slice(0,25)+"…";
+      x.fillStyle="#4f46e5"; x.font="12px sans-serif"; x.fillText("意向专业："+mj, 60, y+68);
+    }
+    x.textAlign="right";
+    if(r.lineN!=null){ x.fillStyle="#141828"; x.font="bold 18px sans-serif"; x.fillText(String(r.lineN), W-120, y+30); x.fillStyle="#5d6577"; x.font="11px sans-serif"; x.fillText(r.isSan?"三校生线(600)":"普高生线(600)", W-120, y+48); }
+    if(r.diff!=null){ x.fillStyle=r.diff>=0?"#0d9e5c":"#dc3d43"; x.font="bold 20px sans-serif"; x.fillText((r.diff>=0?"+":"")+r.diff, W-32, y+30); x.fillStyle="#5d6577"; x.font="11px sans-serif"; x.fillText("分差", W-32, y+48); }
+    x.textAlign="left";
+  });
+  x.fillStyle="#9aa3b2"; x.font="12px sans-serif"; x.fillText("陕西高职单招择校通 · 2026参考线，以官方为准", 24, H-24);
+  cv.toBlob(blob=>{
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href=url; a.download="我的志愿表.png"; a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+  });
+};
+
+/* ============ 问一问 ============ */
+const ASK_QA = [
+  ["我色弱，能报护理/电气吗？","大概率受限。医学类、电气/电力、化工、轨道交通类对色觉有硬性要求（不能准确识别导线颜色、指针等）。稳妥做法：报前打该校招生办电话确认体检条款，或直接避开这些方向，转商贸、教育、设计、计算机（软件方向对色觉要求相对松）。"],
+  ["我身高不够，乘务类是不是没戏？","空中乘务、高铁乘务有明确身高门槛（一般女 160~165、男 170~175 起，各校不同）。够不着就别硬报，可转地勤、值机、检修、运营管理等不卡身高的轨道类岗位，就业同样对口。"],
+  ["我是复读生/社会考生，能报吗？","能。以社会考生身份先完成 2026 年高考报名（一般前一年 10~11 月），拿到高考报名号后才能申请分类考试。没有报名号一切免谈。"],
+  ["我当过兵，有优惠吗？","有。具有高中学历的退役士兵参加分类考试可免文化素质测试，只需参加职业技能考试；提交退役证+学历证明+身份证，3 月 10 日前向学校申请资格审查。"],
+  ["我中职学的专业和高职对不上，能报吗？","陕西分类考试多数专业不强制对口，但部分院校/专业要求中职专业相近（尤其医学、教育类）。填报前务必看目标校招生章程的报考专业范围；相近专业在技能测试中也更有优势。"],
+  ["单招和高考能一起报吗？","报名和考试阶段可以并行准备，但一旦被单招正式录取并注册，就不能再参加当年高考统考。没被录取或放弃注册，仍可正常高考。"],
+  ["能同时被几所学校录取？","申请和校考阶段不限数量，但预录取后只能选 1 所刷身份证注册，刷证即锁定、不可更改。所以冲稳保都要申请，最后择优注册。"],
+  ["学费贵不贵？家里困难怎么办？","公办高职一般 6500 元/年（双高专业 7150），民办 0.8~1.3 万甚至更高。家庭困难有国家助学金（平均 3300/年）、生源地助学贷款、校内奖助学金和勤工助学，入学可走「绿色通道」。"],
+  ["上了高职还能升本科吗？","能。陕西普通专升本（大三应届报考）是最主流路径，专业需对口或相近；另外中职生也可直接走职教高考本科（全省约 15 所本科院校招生）。想升学就选专升本氛围好的公办校，大一就抓文化课。"],
+  ["校考要不要去外地？有额外费用吗？","职业技能测试由报考院校组织，一般到该校考点参加，多数不额外收考试费（文化统考报名费约每科 27.5 元）。跨市要算交通住宿成本，所以「地域」这一栏很实际。"]
+];
+function genAskScript(){
+  const a = quizState.answers;
+  const score = a.score!=null?`预估综合分 ${a.score} 分`:"还没测综合分";
+  const parts = [
+    `老师您好，我是${a.identity==="sanxiao"?"三校生（中职/技校）":"普高生"}，${score}。`,
+    a.prefCats.length?`想学的专业方向：${a.prefCats.map(catName).join("、")}。`:"",
+    a.region!=="any"?`希望去${a.region}的学校。`:"",
+    a.bodyCheck!=="ok"?`身体情况：${({color:"色弱/色盲",height:"身高偏矮",both:"色觉和身高都有限制"})[a.bodyCheck]}，想确认能否报相关专业。`:"",
+    a.career?`毕业后倾向：${(CAREER_OPTS.find(o=>o.v===a.career)||{}).t}。`:"",
+    `想请教：我这个分数报贵校哪些专业比较稳？相关专业有没有体检或对口限制？`
+  ].filter(Boolean);
+  return parts.join("\n");
+}
+function viewAsk(){
+  return `<div class="wrap">
+    <section class="block" style="padding-top:28px">
+      <h2 class="sec">问一问 <small>三校生报单招最常卡住的问题</small></h2>
+      <div class="guide" style="margin-bottom:20px;border-left:4px solid var(--primary)">
+        <h3>💬 把你的情况打包成一段话，直接问招生办/班主任</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px">系统根据你测评填的信息自动生成咨询话术，复制后发给学校招生办电话/微信或班主任，比自己干问清楚得多。</p>
+        <textarea id="askScript" readonly style="width:100%;min-height:120px;border:1.5px solid var(--border);border-radius:12px;padding:12px;font-size:14px;background:var(--bg);color:var(--text);font-family:inherit">${esc(genAskScript())}</textarea>
+        <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn primary small" onclick="copyAskScript()">📋 复制这段话术</button>
+          <a class="btn ghost small" href="#/quiz">先去做测评（填得更准）</a>
+        </div>
+      </div>
+      <div class="faq">
+        ${ASK_QA.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")}
+      </div>
+      <p class="muted-note" style="text-align:left;margin-top:16px">以上为政策通用解读，具体以陕西省教育考试院和目标院校当年招生章程为准。拿不准的一律打招生办电话确认，别自己猜。</p>
+    </section>
+  </div>`;
+}
+window.copyAskScript = ()=>{
+  const ta = document.getElementById("askScript"); if(!ta) return;
+  const done = ()=>{ const b=document.querySelector('[onclick="copyAskScript()"]'); if(b){const t=b.textContent;b.textContent="✓ 已复制";setTimeout(()=>b.textContent=t,1500);} };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(ta.value).then(done).catch(()=>fallbackCopy(ta.value,done)); }
+  else fallbackCopy(ta.value,done);
+};
+
+/* ============ 模拟报考流程 ============ */
+const SIM_CULTURE = [
+  {q:"【语文】下列句子中，没有语病的一项是：", opts:["通过这次活动，使同学们增强了环保意识。","这次活动使同学们增强了环保意识。","同学们通过这次活动，被增强了环保意识。","通过这次活动让同学们增强了环保意识。"], a:1},
+  {q:"【数学】函数 f(x) = 2x + 1，则 f(3) 的值是：", opts:["5","6","7","8"], a:2},
+  {q:"【英语】He ___ to school by bike every day.", opts:["go","goes","going","gone"], a:1}
+];
+const SIM_SKILL = [
+  {q:"【职业素养】实习时发现设备运转有异响，正确的做法是：", opts:["继续使用，不影响生产","立即停机并报告带教师傅","自己动手拆开检查","等下班再说"], a:1},
+  {q:"【服务情景】假如你未来在护理岗位，病人情绪激动大声抱怨，你会：", opts:["跟病人讲道理争辩","先安抚情绪，再了解诉求解决","装作没听见走开","直接找领导处理"], a:1},
+  {q:"【专业认知】如果你报考数控技术专业，最核心的能力是：", opts:["图纸识读与精密操作","死记硬背公式","绘画能力","英语写作"], a:0}
+];
+const SIM_STEPS_INTRO = SIM_STEPS;
+const simState = { step:0, applied:[], culture:{}, skill:{}, wishCollege:null, wishMajors:[], regCode:null };
+function simCultureScore(){ return SIM_CULTURE.filter((q,i)=>simState.culture[i]===q.a).length*100; }
+function simSkillScore(){ return SIM_SKILL.filter((q,i)=>simState.skill[i]===q.a).length*100; }
+function refreshSimSelection(){
+  const st = simState.step;
+  document.querySelectorAll("#app .opt, #app .chip").forEach(el=>{
+    const oc = el.getAttribute("onclick")||"";
+    let m = oc.match(/simPick\('(\w+)',\s*(\d+),\s*(\d+)\)/);
+    if(m){ el.classList.toggle("sel", simState[m[1]][+m[2]]===+m[3]); return; }
+    m = oc.match(/simToggleApply\('([\w.]+)'\)/);
+    if(m){ el.classList.toggle("sel", simState.applied.includes(m[1])); return; }
+    m = oc.match(/simSetCollege\('([\w.]+)'\)/);
+    if(m){ el.classList.toggle("sel", simState.wishCollege===m[1]); return; }
+    m = oc.match(/simToggleMajor\('(.+?)'\)/);
+    if(m){ el.classList.toggle("sel", simState.wishMajors.includes(m[1])); return; }
+    m = oc.match(/simReg\('([\w.]+)'\)/);
+    if(m){ el.classList.toggle("sel", simState.regCode===m[1]); return; }
+  });
+  const prog = document.querySelector(".progress i"); if(prog) prog.style.width = (st===0?0:Math.min(100,Math.round(st/SIM_STEPS.length*100)))+"%";
+  const stepEl = document.querySelector(".quiz-step");
+  if(stepEl){
+    const label = st===0 ? "流程预览" : st>=SIM_STEPS.length+1 ? "完成" : `第 ${st} 步 / ${SIM_STEPS.length} · ${SIM_STEPS[st-1]}`;
+    stepEl.textContent = "模拟报考 · "+label;
+  }
+  // 按当前步骤重算「下一步」按钮可用性
+  const can = (
+    st===1 ? simState.applied.length>0 :
+    st===2 ? Object.keys(simState.culture).length>=SIM_CULTURE.length :
+    st===3 ? (!!simState.wishCollege && simState.wishMajors.length>0) :
+    st===4 ? Object.keys(simState.skill).length>=SIM_SKILL.length :
+    true
+  );
+  document.querySelectorAll(".q-actions .btn.primary").forEach(b=>{ b.disabled = !can; });
+}
+function simMajorsHtml(){
+  const wc = COLLEGES.find(c=>c.code===simState.wishCollege);
+  if(!wc) return `<div class="empty">先在上面选择一所院校</div>`;
+  return `<div class="q-sub">从 ${esc(wc.name)} 的招生专业中选 1~3 个（已选 ${simState.wishMajors.length}）：</div>
+  <div class="chips" style="max-height:260px;overflow:auto;padding:4px">
+    ${Object.values(wc.majors||{}).flat().map(m=>`<div class="chip ${simState.wishMajors.includes(m)?"sel":""}" onclick="simToggleMajor('${m}')">${esc(m)}${wc.hot&&wc.hot.includes(m)?' <span class="cd">王牌</span>':""}</div>`).join("")}
+  </div>`;
+}
+window.simPick = (kind,i,opt)=>{ simState[kind][i]=opt; refreshSimSelection(); };
+window.simToggleApply = (code)=>{
+  const i = simState.applied.indexOf(code);
+  if(i>=0) simState.applied.splice(i,1); else simState.applied.push(code);
+  refreshSimSelection();
+  const n = document.querySelector(".quiz-box .muted-note");
+  if(n && n.textContent.startsWith("已申请")) n.textContent = `已申请 ${simState.applied.length} 所`;
+};
+window.simSetCollege = (code)=>{
+  simState.wishCollege=code; simState.wishMajors=[];
+  refreshSimSelection();
+  const box = document.getElementById("simMajors"); if(box) box.innerHTML = simMajorsHtml();
+};
+window.simToggleMajor = (m)=>{
+  const i = simState.wishMajors.indexOf(m);
+  if(i>=0) simState.wishMajors.splice(i,1);
+  else { if(simState.wishMajors.length>=3) return; simState.wishMajors.push(m); }
+  const box = document.getElementById("simMajors"); if(box) box.innerHTML = simMajorsHtml();
+  refreshSimSelection();
+};
+window.simGo = (s)=>{ simState.step=s; renderSim(); };
+window.simReg = (code)=>{ simState.regCode=code; refreshSimSelection(); };
+window.simRestart = ()=>{ Object.assign(simState,{step:0,applied:[],culture:{},skill:{},wishCollege:null,wishMajors:[],regCode:null}); renderSim(); };
+
+function viewSim(){
+  const st = simState.step;
+  const label = st===0 ? "流程预览" : st>=SIM_STEPS.length+1 ? "完成" : `第 ${st} 步 / ${SIM_STEPS.length} · ${SIM_STEPS[st-1]}`;
+  const prog = st===0 ? 0 : Math.min(100, Math.round(st/SIM_STEPS.length*100));
+  const head = `<div class="quiz-top"><div class="quiz-step">模拟报考 · ${label}</div><span class="quiz-step"><a href="#/guide" style="color:var(--muted)">← 返回指南</a></span></div>
+  <div class="progress"><i style="width:${prog}%"></i></div>`;
+  let body = "";
+  if(st===0){
+    body = `<div class="quiz-box">
+      <span class="q-emoji">🎬</span>
+      <div class="q-title">模拟报考流程</div>
+      <div class="q-sub">照着真实分类考试的节奏走一遍：申请 → 统考 → 志愿 → 校考 → 预录取 → 注册。全程模拟、不影响真实报考。</div>
+      <div class="opts">
+        ${SIM_STEPS.map((t,i)=>`<div class="opt" style="cursor:default"><span class="ic">${i+1}</span><div>${t}</div></div>`).join("")}
+      </div>
+      <div class="q-actions"><button class="btn primary" onclick="simGo(1)">开始模拟 →</button></div>
+    </div>`;
+  } else if(st===1){
+    body = `<div class="quiz-box">
+      <div class="q-title">向院校提出入学申请</div>
+      <div class="q-sub">真实流程：2 月上旬登录省考试院官网（sneac.cn / sneac.com）向院校提出申请，成功=同步完成统考报名。<b>不限申请数量</b>，建议冲稳保都申请。勾选你想申请的院校：</div>
+      <div class="chips" style="max-height:320px;overflow:auto;padding:4px">
+        ${COLLEGES.filter(c=>!c.noLine && (quizState.answers.identity==="pugao" ? c.puGao!=null : c.sanXiao!=null)).map(c=>`<div class="chip ${simState.applied.includes(c.code)?"sel":""}" onclick="simToggleApply('${c.code}')">${esc(c.name)}${quizState.answers.score!=null?` <span class="cd">${(quizState.answers.identity==="pugao"?c.puGao:c.sanXiao)}分</span>`:""}</div>`).join("")}
+      </div>
+      <div class="muted-note" style="text-align:left">已申请 ${simState.applied.length} 所 · 列表已按你的身份过滤（西安电力高专不招三校生、陕西青年职院按专业划线，未列入）</div>
+      <div class="q-actions">
+        <button class="btn ghost small" onclick="simGo(0)">← 上一步</button>
+        <button class="btn primary small" ${simState.applied.length?"":"disabled"} onclick="simGo(2)">提交申请，进入统考 →</button>
+      </div>
+    </div>`;
+  } else if(st===2){
+    body = `<div class="quiz-box">
+      <div class="q-title">文化素质省级统考（模拟）</div>
+      <div class="q-sub">语数英合卷 300 分，三校生单独命题。这里每科只放 1 道示意题（答对 1 题 = 100 分），让你感受题型——<b>真实试卷完整得多、难度更高</b>。</div>
+      ${SIM_CULTURE.map((q,i)=>`<div style="margin-bottom:16px">
+        <div style="font-weight:700;font-size:14.5px;margin-bottom:8px">${q.q}</div>
+        <div class="opts">${q.opts.map((o,j)=>`<div class="opt ${simState.culture[i]===j?"sel":""}" style="padding:9px 14px" onclick="simPick('culture',${i},${j})">${String.fromCharCode(65+j)}. ${esc(o)}</div>`).join("")}</div>
+      </div>`).join("")}
+      <div class="q-actions">
+        <button class="btn ghost small" onclick="simGo(1)">← 上一步</button>
+        <button class="btn primary small" ${Object.keys(simState.culture).length>=3?"":"disabled"} onclick="simGo(3)">交卷，填专业志愿 →</button>
+      </div>
+    </div>`;
+  } else if(st===3){
+    const wc = COLLEGES.find(c=>c.code===simState.wishCollege);
+    body = `<div class="quiz-box">
+      <div class="q-title">填报专业志愿（校考前）</div>
+      <div class="q-sub">真实流程：统考成绩公布后，登录<b>报考院校的招生网</b>选报 1~3 个专业并确认——注意这一步是在学校官网操作，不是省考试院。先选一所你申请了的学校：</div>
+      <div class="chips" style="margin-bottom:14px">
+        ${simState.applied.map(code=>{const c=COLLEGES.find(c=>c.code===code);return `<div class="chip ${simState.wishCollege===code?"sel":""}" onclick="simSetCollege('${code}')">${esc(c.name)}</div>`;}).join("")}
+      </div>
+      <div id="simMajors">${simMajorsHtml()}</div>
+      <div class="q-actions">
+        <button class="btn ghost small" onclick="simGo(2)">← 上一步</button>
+        <button class="btn primary small" ${wc&&simState.wishMajors.length?"":"disabled"} onclick="simGo(4)">确认志愿，参加校考 →</button>
+      </div>
+    </div>`;
+  } else if(st===4){
+    body = `<div class="quiz-box">
+      <div class="q-title">职业技能测试（模拟）</div>
+      <div class="q-sub">三校生到校参加：专业能力笔试 + 技术技能面试，共 300 分、占总分一半。这里放 3 道情景示意题（答对 1 题 = 100 分）——<b>真实考试还有实操和面试环节</b>。</div>
+      ${SIM_SKILL.map((q,i)=>`<div style="margin-bottom:16px">
+        <div style="font-weight:700;font-size:14.5px;margin-bottom:8px">${q.q}</div>
+        <div class="opts">${q.opts.map((o,j)=>`<div class="opt ${simState.skill[i]===j?"sel":""}" style="padding:9px 14px" onclick="simPick('skill',${i},${j})">${String.fromCharCode(65+j)}. ${esc(o)}</div>`).join("")}</div>
+      </div>`).join("")}
+      <div class="q-actions">
+        <button class="btn ghost small" onclick="simGo(3)">← 上一步</button>
+        <button class="btn primary small" ${Object.keys(simState.skill).length>=3?"":"disabled"} onclick="simGo(5)">交卷，等成绩 →</button>
+      </div>
+    </div>`;
+  } else if(st===5){
+    const cs = simCultureScore(), ss = simSkillScore(), total = cs+ss;
+    const results = simState.applied.map(code=>{
+      const c = COLLEGES.find(c=>c.code===code);
+      const line = quizState.answers.identity==="sanxiao" ? c.sanXiao : c.puGao;
+      const lineN = line!=null ? Math.round(line/markOf(c)*600) : null; // 折600制判定
+      let verdict, cls;
+      if(line==null){ verdict="无统一线，基本可上"; cls="bao"; }
+      else if(total >= lineN){ verdict="✅ 达到预录取线"; cls="bao"; }
+      else if(total >= lineN-40){ verdict="⚠️ 差一点，等递补"; cls="wen"; }
+      else { verdict="✗ 分差较大，未录取"; cls="chong"; }
+      return { c, line, lineN, verdict, cls };
+    });
+    body = `<div class="quiz-box">
+      <div class="q-title">成绩公布与预录取判定</div>
+      <div class="q-sub">真实流程：4 月上旬各校公布综合成绩与预录取名单，综合分 = 文化 300 + 职业技能 300。</div>
+      <div class="calc" style="margin-bottom:16px">
+        <div class="calc-t">你的模拟综合分</div>
+        <div style="font-size:34px;font-weight:800;color:var(--primary)">${total}<span style="font-size:14px;color:var(--muted)"> / 600</span></div>
+        <div class="calc-hint">文化模拟 ${cs} + 技能模拟 ${ss}。真实考试的题量难度远高于此，这里只演示判定逻辑。</div>
+      </div>
+      <div class="tblwrap"><table class="tline"><thead><tr><th>申请院校</th><th>录取线</th><th>判定</th></tr></thead><tbody>
+        ${results.map(r=>`<tr><td><b>${esc(r.c.name)}</b></td><td>${r.line!=null?r.line:"—"}</td><td style="color:${r.cls==="bao"?"var(--ok)":r.cls==="wen"?"var(--warm)":"var(--risk)"}"><b>${r.verdict}</b></td></tr>`).join("")}
+      </tbody></table></div>
+      <div class="q-actions">
+        <button class="btn ghost small" onclick="simGo(4)">← 上一步</button>
+        <button class="btn primary small" onclick="simGo(6)">下一步：报到注册 →</button>
+      </div>
+    </div>`;
+  } else if(st===6){
+    const admitted = simState.applied.map(code=>{ const c=COLLEGES.find(c=>c.code===code); const line=quizState.answers.identity==="sanxiao"?c.sanXiao:c.puGao; const lineN=line!=null?Math.round(line/markOf(c)*600):null; const t=simCultureScore()+simSkillScore(); return {c, line, ok: line==null || t>=lineN}; }).filter(x=>x.ok);
+    body = `<div class="quiz-box">
+      <div class="q-title">报到注册（最关键的一步！）</div>
+      <div class="q-sub">4 月上旬持<b>身份证原件</b>到校刷证注册。同时被多所预录取只能选 1 所，刷证后不可更改；注册后不能再参加当年高考。</div>
+      ${admitted.length?`
+        <div class="opts">${admitted.map(({c})=>`<div class="opt ${simState.regCode===c.code?"sel":""}" onclick="simReg('${c.code}')"><span class="ic">🏫</span><div><b>${esc(c.name)}</b><div style="font-size:12.5px;color:var(--muted)">选择此校并模拟「刷身份证注册」</div></div><span class="side">✓</span></div>`).join("")}</div>
+        ${simState.regCode?`<div class="reason" style="margin-top:16px;display:block">🎉 模拟注册成功！你将在 4 月 20 日前完成正式录取备案，档案锁定，不再参加当年高考。恭喜毕业 from 模拟器～</div>`:`<div class="muted-note" style="text-align:left">选一所学校完成模拟注册</div>`}
+      `:`<div class="guide" style="border-left:4px solid var(--warm)"><h3>⚠️ 模拟结果：全部未达预录取线</h3><p style="font-size:14px;color:var(--muted)">这正是要提前知道的结局——真实场景下你有三条路：① 拼职业技能测试拉分；② 等 4 月中旬递补补录（分数线会降）；③ 申请保底民办校确保有学上。</p></div>`}
+      <div class="q-actions">
+        <button class="btn ghost small" onclick="simGo(5)">← 上一步</button>
+        ${admitted.length&&simState.regCode?`<button class="btn primary small" onclick="simGo(7)">完成模拟 →</button>`:`<button class="btn ghost small" onclick="simRestart()">🔄 重新模拟</button>`}
+      </div>
+    </div>`;
+  } else {
+    body = `<div class="quiz-box">
+      <span class="q-emoji">🎓</span>
+      <div class="q-title">模拟完成！这些要点请带走</div>
+      <div class="opts" style="text-align:left">
+        <div class="opt" style="cursor:default"><span class="ic">1</span><div>2 月上旬<b>提出入学申请</b>是第一步，错过就没有资格参加统考</div></div>
+        <div class="opt" style="cursor:default"><span class="ic">2</span><div>3 月中旬<b>文化统考只有一次机会</b>，语数英合卷 300 分</div></div>
+        <div class="opt" style="cursor:default"><span class="ic">3</span><div><b>填专业志愿在学校官网</b>，选 1~3 个，王牌专业分差 20~50 分</div></div>
+        <div class="opt" style="cursor:default"><span class="ic">4</span><div><b>职业技能测试占一半</b>，面试表达和实操是拉分关键</div></div>
+        <div class="opt" style="cursor:default"><span class="ic">5</span><div><b>注册只能选 1 所</b>，注册后不能再高考；放弃可等递补</div></div>
+      </div>
+      <div class="q-actions">
+        <button class="btn ghost small" onclick="simRestart()">🔄 再走一遍</button>
+        <a class="btn primary small" href="#/guide">回到备考指南</a>
+      </div>
+    </div>`;
+  }
+  return `<div class="wrap"><div class="quiz-shell">${head}${body}</div></div>`;
+}
+function renderSim(){
+  $app.innerHTML = viewSim();
+  // 只在用户已滚过卡片顶部时平滑回到卡片顶部，避免整屏跳动
+  const shell = document.querySelector(".quiz-shell");
+  if(shell){
+    const top = shell.getBoundingClientRect().top + window.scrollY - 74;
+    if(window.scrollY > top + 10) window.scrollTo({top, behavior:"smooth"});
+  }
+}
+
+/* ============ 开场动画：专业从四面八方汇聚成圆 ============ */
+function initIntro(){
+  const DUR_IN = 3.2, ABSORB_START = 4.6, ABSORB_DUR = 1.0, EXIT_DUR = 0.6;
+  const COLORS = ["#a5b4fc","#c4b5fd","#f9a8d4","#8fd3ff","#ffd86b","#e9d5ff"];
+  let tokens = [];
+  COLLEGES.forEach(c => Object.values(c.majors || {}).forEach(arr => arr.forEach(m => tokens.push(m))));
+  const N = tokens.length;
+  if (N < 50) return;
+
+  const ov = document.createElement("div");
+  ov.id = "intro";
+  ov.innerHTML = `<canvas></canvas>
+    <div class="intro-cta" id="introCta" role="button" tabindex="0" aria-label="进入陕西高职单招择校通">
+      <div class="ic-emoji">🎓</div><div class="ic-t1">陕西高职单招择校通</div>
+      <div class="ic-t2"><b id="icCount">0</b> 个专业方向已就位</div>
+      <div class="ic-click">点击进入 ››</div>
+    </div>
+    <span class="intro-skip">跳过 ›</span>`;
+  document.body.appendChild(ov);
+  document.body.style.overflow = "hidden";
+  const cv = ov.querySelector("canvas"), ctx = cv.getContext("2d");
+  const cta = ov.querySelector(".intro-cta"), cntEl = ov.querySelector("#icCount"), skip = ov.querySelector(".intro-skip");
+  let W, H, CX, CY, RING, ORBIT, DPR;
+  function size(){
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    W = window.innerWidth; H = window.innerHeight;
+    CX = W/2; CY = H/2;
+    RING = Math.min(W,H) * (W < 600 ? 0.34 : 0.30);
+    ORBIT = Math.min(W,H) * (W < 600 ? 0.42 : 0.36); // 统一环绕轨道半径
+    cv.width = W*DPR; cv.height = H*DPR;
+    cv.style.width = W+"px"; cv.style.height = H+"px";
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+  }
+  size();
+  window.addEventListener("resize", size);
+
+  // 粒子：从屏幕边缘出发 → 绕中心环绕（螺旋）→ 汇入圆心
+  const parts = tokens.map((text,i) => {
+    return {
+      text, color: COLORS[i % COLORS.length],
+      ang0: Math.random()*Math.PI*2,            // 起始角，决定从哪片屏幕边缘进入
+      w: 0.22 + Math.random()*0.16,             // 角速度：缓慢环绕，文字可读
+      rF: 0.88 + Math.random()*0.36,            // 环绕半径贴近统一轨道（ORBIT 的 0.88~1.24 倍）
+      delay: Math.random()*1.0, dur: 1.8 + Math.random()*0.8,
+      size: 11.5 + Math.random()*4, alpha: 0.75 + Math.random()*0.25,
+      exitAng: Math.random()*Math.PI*2, exitV: 0.4 + Math.random()*0.6
+    };
+  });
+
+  let t0 = performance.now(), exited = false, raf = 0;
+  const easeOut = p => 1 - Math.pow(1-p, 3);
+  const easeIn = p => p*p*p;
+  const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+
+  function draw(){
+    const t = (performance.now() - t0) / 1000;
+    ctx.clearRect(0,0,W,H);
+    if (!exited){
+      const R0 = Math.hypot(W, H) * 0.58;   // 起点：屏幕对角线之外
+      // 盘旋飞入 + 汇聚
+      parts.forEach(pt => {
+        const p = clamp((t - pt.delay) / pt.dur, 0, 1);
+        const Rb = ORBIT * pt.rF;
+        const q = clamp((t - ABSORB_START - pt.delay*0.35) / ABSORB_DUR, 0, 1);
+        let r = R0 + (Rb - R0) * easeOut(p);
+        if (q > 0) r *= (1 - easeIn(q));          // 螺旋收进圆心
+        const theta = pt.ang0 + pt.w * t;         // 全程持续环绕
+        const x = CX + Math.cos(theta) * r;
+        const y = CY + Math.sin(theta) * r;
+        let a = pt.alpha * clamp(p*1.2, 0, 1) * (1 - q);
+        let fs = pt.size * (0.65 + 0.35*easeOut(p)) * (1 - 0.5*q);
+        if (a <= 0.01) return;
+        ctx.globalAlpha = a;
+        ctx.fillStyle = pt.color;
+        ctx.font = fs + "px sans-serif";
+        ctx.fillText(pt.text, x, y);
+      });
+      // 计数
+      cntEl.textContent = Math.round(N * clamp(t / DUR_IN, 0, 1));
+      // 轨道光环：与文字盘旋轨道同心
+      const glow = clamp((t - 1.5) / 1.5, 0, 1);
+      const fade = 1 - clamp((t - ABSORB_START)/ABSORB_DUR, 0, 1);
+      if (glow > 0 && fade > 0){
+        ctx.strokeStyle = "#a78bfa"; ctx.lineWidth = 1.5;
+        ctx.globalAlpha = 0.30 * glow * fade;
+        ctx.beginPath(); ctx.arc(CX, CY, ORBIT, 0, Math.PI*2); ctx.stroke();
+        ctx.globalAlpha = 0.15 * glow * fade;
+        ctx.beginPath(); ctx.arc(CX, CY, ORBIT*1.24, 0, Math.PI*2); ctx.stroke();
+        ctx.globalAlpha = 0.15 * glow * fade;
+        ctx.beginPath(); ctx.arc(CX, CY, ORBIT*0.88, 0, Math.PI*2); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      if (t > ABSORB_START + ABSORB_DUR){
+        if (!cta.classList.contains("show")) cta.classList.add("show");
+        // 汇聚完成后自动进入，无需手动点击
+        if (!exited){ setTimeout(exit, 900); }
+        // 轨道微光点缀
+        for (let i = 0; i < 36; i++){
+          const a = t*0.35 + i/36*Math.PI*2;
+          const r = ORBIT * 1.02;
+          ctx.globalAlpha = 0.25;
+          ctx.fillStyle = "#c4b5fd";
+          ctx.beginPath(); ctx.arc(CX+Math.cos(a)*r, CY+Math.sin(a)*r, 1.6, 0, Math.PI*2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+      raf = requestAnimationFrame(draw);
+    } else {
+      // 出场爆散
+      const e = (performance.now() - tExit) / 1000;
+      const ep = clamp(e / EXIT_DUR, 0, 1);
+      parts.forEach(pt => {
+        if (ep >= 1) return;
+        const d = easeOut(ep) * pt.exitV * Math.max(W,H) * 0.5;
+        const x = CX + Math.cos(pt.exitAng) * d;
+        const y = CY + Math.sin(pt.exitAng) * d;
+        ctx.globalAlpha = (1 - ep) * 0.7;
+        ctx.fillStyle = pt.color;
+        ctx.font = pt.size + "px sans-serif";
+        ctx.fillText(pt.text, x, y);
+      });
+      ctx.globalAlpha = 1;
+      if (ep < 1) raf = requestAnimationFrame(draw);
+    }
+  }
+
+  let tExit = 0;
+  // 点击任意位置 → 直接进入页面
+  ov.addEventListener("click", e => {
+    if (e.target.closest(".intro-skip")) return;
+    exit();
+  });
+  function exit(){
+    if (exited) return;
+    exited = true;
+    tExit = performance.now();
+    ov.classList.add("gone");
+    document.body.style.overflow = "";
+    try { sessionStorage.setItem("sxIntroDone", "1"); } catch(e){}
+    setTimeout(() => { ov.remove(); cancelAnimationFrame(raf); window.removeEventListener("resize", size); }, 650);
+    raf = requestAnimationFrame(draw);
+  }
+  cta.addEventListener("click", e => { e.stopPropagation(); exit(); });
+  cta.addEventListener("keydown", e => { if (e.key==="Enter" || e.key===" "){ e.preventDefault(); exit(); } });
+  skip.addEventListener("click", e => { e.stopPropagation(); exit(); });
+  raf = requestAnimationFrame(draw);
+}
+// 仅真实浏览器环境执行（测试 vm 沙箱中 document.body 不存在）
+if (document.body && typeof requestAnimationFrame === "function" && typeof performance !== "undefined"){
+  let introDone = false;
+  try { introDone = sessionStorage.getItem("sxIntroDone") === "1"; } catch(e){}
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!introDone && !reduceMotion) initIntro();
+}
+render();
+</script>
+</body>
+</html>
