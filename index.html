@@ -217,6 +217,8 @@ table.tline td b{cursor:pointer}
 .q-actions .btn:disabled{opacity:.35;cursor:not-allowed}
 .btn.ghost.small,.q-actions .btn{padding:10px 26px;font-size:15px}
 .muted-note{font-size:12.5px;color:var(--muted);margin-top:16px;text-align:center}
+.verify-note{font-size:13px;color:var(--warm);background:var(--warm-bg);border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin:10px 0;text-align:left;line-height:1.6}
+.vbadge{display:inline-block;font-size:11px;font-weight:700;color:var(--warm);background:var(--warm-bg);border:1px solid var(--border);border-radius:6px;padding:1px 6px;vertical-align:middle;margin-left:6px}
 /* 结果 */
 .result-head{max-width:880px;margin:34px auto 0;text-align:center}
 .rpt{position:relative;overflow:hidden;background-image:repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 46px),linear-gradient(135deg,var(--g1),var(--g2) 55%,var(--g3));border-radius:24px;padding:38px 30px;color:#fff;box-shadow:var(--shadow-lg)}
@@ -357,6 +359,8 @@ footer{margin-top:60px;padding:30px 0 44px;border-top:1px solid var(--border);co
 .calc-row label{font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px;flex:1;min-width:140px}
 .calc-row input{padding:8px 12px;border:1.5px solid var(--border);border-radius:9px;font-size:15px;background:var(--card);color:var(--text);width:100%}
 .calc-hint{font-size:12px;color:var(--muted);margin-bottom:10px}
+.calc-err{font-size:13px;color:var(--risk);font-weight:700;margin:-4px 0 8px;min-height:0}
+.calc-err:empty{display:none}
 .calc-out{font-size:14px;color:var(--primary-dark);font-weight:700;margin-left:10px}
 .tl{position:relative;padding-left:34px;margin:20px 0}
 .tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--g1),var(--g3))}
@@ -484,7 +488,8 @@ function openCollege(code){
   const cats = collegeCats(c);
   let html = `<span class="close" onclick="closeModal()">✕</span>
     <h3>${esc(c.name)}</h3>
-    <div class="m-meta">${esc(c.nature)} · ${esc(c.city)} · ${c.tier} · 代码 ${esc(c.code)}${c.plan?` · 2026 计划 ${c.plan} 人`:""}</div>
+    <div class="m-meta">${esc(c.nature)} · ${esc(c.city)} · ${c.tier} · ${/^BX/.test(c.code)?"代码待核实":"代码 "+esc(c.code)}${c.plan?` · 2026 计划 ${c.plan} 人`:""}</div>
+    ${c.verify?`<div class="verify-note">⚠️ ${esc(c.verify)}</div>`:""}
     <div class="m-lines">
       ${c.sanXiao!=null?`<div class="pill">三校生预录取线 <b>${line600(c,true)}</b>${markOf(c)!==600?`<span style="font-size:12px;color:var(--muted)">（原${c.sanXiao}/总分${markOf(c)}）</span>`:""}</div>`:""}
       ${c.puGao!=null?`<div class="pill">普高生预录取线 <b>${line600(c,false)}</b>${markOf(c)!==600?`<span style="font-size:12px;color:var(--muted)">（原${c.puGao}/总分${markOf(c)}）</span>`:""}</div>`:""}
@@ -510,6 +515,7 @@ function openCollege(code){
     <b>三校生：</b>职业技能测试＝专业能力测试（多为机测/笔试）+ 技术技能测试（机测或实操），形式与分值按各校章程（如陕西工商 2026 为机测 450 分，考政治素养、通用专业基础、通用岗位技能、心理素质、沟通协调）；<b>普高生：</b>职业适应性测试（多为面试或机测，300 分）。校考占综合分<b>不低于 50%</b>，是文化课弱同学的最大翻盘点——专业认知、通用素养、实操都能短期突击。</p></div>`;
   html += `<div class="muted-note" style="text-align:left">⭐ 校线是全校最低专业线，王牌/热门专业实际录取一般要高出 20~50 分${c.hot&&c.hot.length?`（该校热门：${esc(c.hot.join("、"))}）`:""}。专业名称可点击查看详情。</div>
     <div class="muted-note" style="text-align:left">🔗 数据来源：学校官网 / 招生章程 / 陕西省教育考试院公示（2026 年 4 月整理）；专业为代表性方向、非全量名单，以当年招生简章为准。信息如有出入，欢迎<a href="#/ask">纠错反馈</a>。</div>
+    ${c.verify?`<div class="verify-note">⚠️ ${esc(c.verify)}</div>`:""}
     <div class="muted-note" style="text-align:left">💰 学费参考：${c.tier==="公办"?"公办一般 6500 元/学年（双高专业 7150）":"民办高职约 0.8~1.3 万/学年"}${c.nature.includes("本科")?"，民办本科专科专业更高":""}。三年总花费（学费+住宿+基本生活费）估算：${c.tier==="公办"?"约 5.5~7 万":"约 8~11 万"}，具体看所在城市消费。宿舍与校区以院校公布为准。<button class="wish-btn" onclick="addWish('${c.code}',null,${JSON.stringify(c.hot||[]).replace(/"/g,'&quot;')});closeModal()">＋ 加入我的志愿表</button></div>`;
   $modal.innerHTML = html; $mask.classList.add("show");
 }
@@ -820,7 +826,7 @@ function viewLineTable(){
       <div class="nb-grid">
         ${COLLEGES.filter(c=>c.sanXiao==null && c.puGao==null).map(c=>`
           <div class="nb-card" onclick="openCollege('${c.code}')">
-            <div class="nb-name">${esc(c.name)}</div>
+            <div class="nb-name">${esc(c.name)}${c.verify?' <span class="vbadge">待核实</span>':""}</div>
             <div class="nb-meta">${esc(c.city)} · ${esc(c.nature)}</div>
             <div class="nb-tags">${collegeCats(c).slice(0,3).map(id=>`<span class="tag">${catName(id)}</span>`).join("")}</div>
           </div>`).join("")}
@@ -891,7 +897,7 @@ function renderColCards(){
   return cs.map(c=>{
     const cats = collegeCats(c);
     return `<div class="col-card" onclick="openCollege('${c.code}')">
-      <div class="name">${esc(c.name)}</div>
+      <div class="name">${esc(c.name)}${c.verify?' <span class="vbadge">待核实</span>':""}</div>
       <div class="meta">${esc(c.nature)} · ${esc(c.city)}</div>
       <div class="tags">${(c.hot||[]).slice(0,3).map(m=>`<span class="tag hot">${esc(m)}</span>`).join("")}</div>
       <div class="lineinfo">
@@ -1048,6 +1054,19 @@ const DRIVE_OPTS = [
 ];
 
 const quizState = { step: 0, answers: defaultAnswers() };
+/* 测评进度存本地：刷新/重开不丢答案，报告可恢复 */
+function saveQuiz(){ try{ localStorage.setItem("sxQuiz", JSON.stringify(quizState)); }catch(e){} }
+function loadQuiz(){
+  try{
+    const s = JSON.parse(localStorage.getItem("sxQuiz")||"null");
+    if(!s || typeof s!=="object" || !s.answers || typeof s.answers!=="object") return;
+    quizState.answers = Object.assign(defaultAnswers(), s.answers);
+    ["hobbies","prefCats","parentField","skills","dreams","subj"].forEach(k=>{ if(!Array.isArray(quizState.answers[k])) quizState.answers[k]=[]; });
+    if(quizState.answers.score!=null && !(quizState.answers.score>0)) quizState.answers.score = null;
+    const st = Number(s.step);
+    quizState.step = (isFinite(st) && st>=0 && st<TOTAL_STEPS) ? Math.floor(st) : 0;
+  }catch(e){}
+}
 function defaultAnswers(){
   return { identity:"sanxiao", score:null, bestSubject:"mid", personality:"", hobbies:[], prefCats:[], parentField:[], skills:[], worry:"", career:"", bodyCheck:"ok", shiftWork:"any", dreams:[], region:"any", tuition:"any", scene:"", job:"", subj:[], drive:"" };
 }
@@ -1112,6 +1131,7 @@ function viewQuiz(){
         <label>文化课三科总分（0~300）<input type="number" id="calcCw" min="0" max="300" placeholder="如 165"></label>
         <label>技能测试预估（0~300）<input type="number" id="calcJn" min="0" max="300" placeholder="如 210"></label>
       </div>
+      <div class="calc-err" id="calcErr"></div>
       <button class="btn ghost small" onclick="calcScore()">算出综合分并填入 ↑</button><span class="calc-out" id="calcOut"></span>
       <div style="margin-top:14px">
         <button class="btn ghost small" onclick="toggleCalcTest()" id="calcTestBtn">📝 完全没底？做 6 道三校生样题估文化课</button>
@@ -1199,6 +1219,7 @@ function refreshQuizSelection(){
   const Q = QUESTIONS[st];
   const btns = document.querySelectorAll(".q-actions .btn");
   btns.forEach(b=>{ if(b.textContent.includes("下一题")) b.disabled = !Q.canNext(a); });
+  saveQuiz();
 }
 window.pick = (k,v)=>{
   quizState.answers[k]=v;
@@ -1216,12 +1237,12 @@ window.toggleArr = (k,v)=>{
   }
   refreshQuizSelection();
 };
-window.quizPrev = ()=>{ if(quizState.step>0){ quizState.step--; render(); } };
+window.quizPrev = ()=>{ if(quizState.step>0){ quizState.step--; saveQuiz(); render(); } };
 /* 文化课样题估分（三校生难度，语数英各 2 题） */
 const CULTURE_TEST = [
-  {s:"语文",q:"下列加点字读音完全正确的一项是",opts:["酝酿（niàng）","粗犷（kuàng）","静谧（mì）","咄咄逼人（duo）"],a:2},
+  {s:"语文",q:"下列加点字读音正确的一项是（错误项已故意读错）",opts:["酝酿（niàng）","粗犷（kuàng）","咄咄逼人（duó）","静谧（yì）"],a:0},
   {s:"语文",q:"「春风又绿江南岸」的「绿」在这里用作",opts:["形容词","名词","动词","量词"],a:2},
-  {s:"数学",q:"已知 3x − 6 = 0，则 x =",opts:["1","2","3","6"],a:2},
+  {s:"数学",q:"已知 3x − 6 = 0，则 x =",opts:["1","2","3","6"],a:1},
   {s:"数学",q:"一个书包原价 200 元，打八折后是",opts:["160 元","120 元","180 元","40 元"],a:0},
   {s:"英语",q:"There ___ many students in the classroom.",opts:["is","are","be","am"],a:1},
   {s:"英语",q:"I usually get up ___ seven o'clock.",opts:["in","on","at","to"],a:2}
@@ -1238,38 +1259,61 @@ window.toggleCalcTest = ()=>{
 };
 function renderCalcTest(){
   const box = document.getElementById("calcTest"); if(!box) return;
+  const done = Object.keys(calcTestState.answers).length>=CULTURE_TEST.length;
   box.innerHTML = `<div class="calc-hint" style="margin-top:12px">真实统考 150 分钟、语数英各约 100 分。这里每科抽 2 题，答对按比例折算（每题 ≈ 25 分 × 系数）。</div>` +
     CULTURE_TEST.map((t,i)=>`<div style="margin:12px 0">
       <div style="font-weight:700;font-size:13.5px;margin-bottom:6px"><span class="tag">${t.s}</span> ${t.q}</div>
       <div class="opts" style="gap:6px">${t.opts.map((o,j)=>`<div class="opt ${calcTestState.answers[i]===j?"sel":""}" style="padding:8px 12px;font-size:14px" onclick="ansCalcTest(${i},${j})">${String.fromCharCode(65+j)}. ${esc(o)}</div>`).join("")}</div>
+      ${done?(()=>{ const ok = calcTestState.answers[i]===t.a; return `<div style="font-size:12.5px;margin-top:4px;color:${ok?"var(--ok)":"var(--risk)"}">${ok?"✓ 答对":"✗ 答错，正确项是 "+String.fromCharCode(65+t.a)}</div>`; })():""}
     </div>`).join("") + `<div id="calcTestRes"></div>`;
 }
 window.ansCalcTest = (i,opt)=>{
   calcTestState.answers[i]=opt;
+  const done = Object.keys(calcTestState.answers).length>=CULTURE_TEST.length;
   renderCalcTest();
-  if(Object.keys(calcTestState.answers).length>=CULTURE_TEST.length){
+  if(done){
     const correct = CULTURE_TEST.filter((t,idx)=>calcTestState.answers[idx]===t.a).length;
     // 6 题代表 300 分：每题 50，但样题偏易，做温和折算避免高估
     const est = Math.round((correct*50*0.85)/10)*10;
     const cw = document.getElementById("calcCw"); if(cw) cw.value = est;
+    const jn = document.getElementById("calcJn");
+    let autoNote = "";
+    if(jn && !String(jn.value).trim()){
+      jn.value = 210;
+      autoNote = "；技能暂按多数三校生的中位水平 210 分预估（你知道大概分数的话改一下再点「算出综合分并填入」）";
+    }
+    const jnV = jn ? Math.min(300, Math.max(0, Number(jn.value)||0)) : 0;
+    const total = Math.min(600, est + jnV);
+    quizState.answers.score = scoreToBucket(total);
+    refreshQuizSelection();
+    const errEl = document.getElementById("calcErr"); if(errEl) errEl.textContent = "";
     const res = document.getElementById("calcTestRes");
-    if(res) res.innerHTML = `<div class="reason" style="display:block;margin-top:10px">答对 ${correct}/6 → 估你的文化课约 <b>${est}</b> 分，已填入上方输入框（样题偏易，实际以模考为准）</div>`;
+    if(res) res.innerHTML = `<div class="reason" style="display:block;margin-top:10px">答对 ${correct}/6 → 估你的文化课约 <b>${est}</b> 分，已填入上方输入框${autoNote}。综合分按 ${est} + ${jnV} = <b>${total}</b>，已自动选中对应档位（样题偏易，实际以模考为准）</div>`;
   }
 };
+/* 综合分 → 档位中点值（与 SCORE_OPTS 区间一致） */
+function scoreToBucket(t){
+  if(t<240) return 220; if(t<300) return 270; if(t<350) return 325; if(t<400) return 375;
+  if(t<450) return 425; if(t<500) return 475; if(t<530) return 515; return 545;
+}
 window.calcScore = ()=>{
-  const cw = +((document.getElementById("calcCw")||{}).value||0);
-  const jn = +((document.getElementById("calcJn")||{}).value||0);
   const out = document.getElementById("calcOut");
-  if(!(cw>0) || !(jn>0)){ out.textContent = "两项都填一下（0 以上）"; return; }
-  const total = Math.min(600, cw + jn);
-  quizState.answers.score = Math.round(total/5)*5;
-  out.textContent = `综合分 ≈ ${total} → 已按最接近档位填入，点「下一题」继续`;
-  const el2 = document.querySelector(".opt.sel");
-  document.querySelectorAll(".opt").forEach(o=>o.classList.remove("sel"));
-  const match = [...document.querySelectorAll(".opt")].find(o=>o.getAttribute("onclick")===`pick('score',${quizState.answers.score})`);
-  if(match) match.classList.add("sel");
+  const errEl = document.getElementById("calcErr");
+  const setErr = (m)=>{ if(errEl) errEl.textContent = m; if(out) out.textContent=""; };
+  const cwRaw = String(((document.getElementById("calcCw")||{}).value||"")).trim();
+  const jnRaw = String(((document.getElementById("calcJn")||{}).value||"")).trim();
+  const cw = Number(cwRaw), jn = Number(jnRaw);
+  if(cwRaw==="" || jnRaw==="" || isNaN(cw) || isNaN(jn)){ setErr("两项都要填写数字后才能换算"); return; }
+  if(cw<0 || jn<0){ setErr("分数不能为负数"); return; }
+  if(cw>300 || jn>300){ setErr("单项最高 300 分（文化统考合卷 300、技能测试 300），请检查输入"); return; }
+  const total = cw + jn;
+  if(total>600){ setErr("两项合计不能超过 600 分"); return; }
+  if(errEl) errEl.textContent = "";
+  quizState.answers.score = scoreToBucket(total);
+  if(out) out.textContent = `综合分 ${total} → 已选中「${(SCORE_OPTS.find(o=>o.v===quizState.answers.score)||{}).label}」档，点「下一题」继续`;
+  refreshQuizSelection();
 };
-window.quizNext = ()=>{ if(quizState.step<TOTAL_STEPS-1){ quizState.step++; render(); window.scrollTo(0,0);} };
+window.quizNext = ()=>{ if(quizState.step<TOTAL_STEPS-1){ quizState.step++; saveQuiz(); render(); window.scrollTo(0,0);} };
 window.quizFinish = ()=>{ go("#/result"); };
 function go(h){ location.hash = h; }
 
@@ -1502,6 +1546,13 @@ function recCard(item, tierKey){
     <button class="wish-btn" style="background:var(--bg);color:var(--muted);border-color:var(--border)" onclick="openCollege('${c.code}')">看专业详情</button></div>
   </div>`;
 }
+window.expandTier = (cls)=>{
+  const rest = document.getElementById("rest-"+cls); if(!rest) return;
+  const btn = document.getElementById("exp-"+cls);
+  const show = rest.style.display === "none";
+  rest.style.display = show ? "" : "none";
+  if(btn) btn.textContent = show ? btn.dataset.part : btn.dataset.full;
+};
 function tierHead(cls, t, d, n){
   const col = cls==="chong"?"var(--risk)":cls==="wen"?"var(--warm)":"var(--ok)";
   return `<div class="tier-head"><span class="t" style="color:${col}">${t}</span><span class="d">${d}</span><span class="cnt" style="color:${col};background:${cls==="chong"?"var(--risk-bg)":cls==="wen"?"var(--warm-bg)":"var(--ok-bg)"}">${n} 所</span></div>`;
@@ -1548,9 +1599,17 @@ function viewResult(){
   }
 
   const sec = (cls, title, desc, arr, emptyTxt)=>{
-    html += `<div class="tier">${tierHead(cls,title,desc,arr.length)}
-      ${arr.length?arr.slice(0,5).map(it=>recCard(it,cls)).join(""):`<div class="empty">${emptyTxt}</div>`}
-    </div>`;
+    let inner;
+    if(!arr.length) inner = `<div class="empty">${emptyTxt}</div>`;
+    else {
+      const first = arr.slice(0,5), rest = arr.slice(5);
+      inner = first.map(it=>recCard(it,cls)).join("")
+        + (rest.length
+          ? `<div id="rest-${cls}" style="display:none">${rest.map(it=>recCard(it,cls)).join("")}</div>
+             <div style="text-align:center;margin-top:12px"><button class="btn ghost small" id="exp-${cls}" data-full="▾ 展开全部 ${arr.length} 所（当前显示前 5 所）" data-part="▴ 收起，只看前 5 所" onclick="expandTier('${cls}')">▾ 展开全部 ${arr.length} 所（当前显示前 5 所）</button></div>`
+          : "");
+    }
+    html += `<div class="tier">${tierHead(cls,title,desc,arr.length)}${inner}</div>`;
   };
   sec("chong","冲一冲","高于线 0~15 分，或低于线 20 分内（标「需补分」，拼一把校考拉分）", r.tiers.chong, "这个分数段没有合适的冲刺院校——你已经站在高处了，把重点放在「稳」和「保」");
   sec("wen","稳一稳","高于线 15~45 分，相对更稳", r.tiers.wen, "预估分与多数院校线有距离，建议重测一次分数，或看看下方保底选项");
@@ -1610,7 +1669,7 @@ function viewResult(){
   </div></div></div>`;
   return html;
 }
-window.resetQuiz = ()=>{ quizState.step=0; quizState.answers = defaultAnswers(); };
+window.resetQuiz = ()=>{ quizState.step=0; quizState.answers = defaultAnswers(); try{ localStorage.removeItem("sxQuiz"); }catch(e){} };
 
 /* ============ 路由 ============ */
 function render(){
@@ -1626,7 +1685,7 @@ function render(){
   else if(route==="wish"){ $app.innerHTML = viewWish(); bindWish(); }
   else if(route==="quiz"){ $app.innerHTML = viewQuiz(); }
   else if(route==="result"){
-    if(quizState.answers.score==null){ location.hash = "#/quiz"; return; }
+    if(quizState.answers.score==null || quizState.answers.score<=0){ location.hash = "#/quiz"; return; }
     $app.innerHTML = viewResult(); window.scrollTo(0,0);
   }
   else { $app.innerHTML = viewHome(); bindHome(); }
@@ -1840,22 +1899,22 @@ function viewDict(){
 }
 function renderDictRows(rows){
   if(!rows.length) return `<div class="empty">没查到开设该专业方向的院校，换个关键词试试</div>`;
+  const isSan = dictState.type==="sanxiao";
   return `<div class="tblwrap"><table class="tline"><thead><tr>
-      <th>专业</th><th>院校</th><th>城市</th><th>三校生线</th><th>分数段</th></tr></thead><tbody>
+      <th>专业</th><th>院校</th><th>城市</th><th>${isSan?"三校生线":"普高生线"}</th><th>分数段</th></tr></thead><tbody>
       ${rows.slice(0,80).map(r=>{
-        const isSan = dictState.type==="sanxiao";
         const line = isSan ? r.c.sanXiao : r.c.puGao;
         const d = diffInfo(r.c, isSan);
         return `<tr onclick="openCollege('${r.c.code}')">
           <td><b>${esc(r.major)}</b></td>
           <td><b>${esc(r.c.name)}</b></td>
           <td>${esc(r.c.city)}</td>
-          <td><span class="sx">${line!=null?line600(r.c,isSan):"未公布"}</span></td>
+          <td>${line!=null?`<span class="sx">${line600(r.c,isSan)}</span>${markOf(r.c)!==600?` <span style="color:var(--muted);font-size:11px">原${line}/${markOf(r.c)}</span>`:""}`:`<span style="color:var(--muted)">未公布</span>`}</td>
           <td>${d?`<span class="diff-tag" style="color:${d.color};background:${d.bg}">${d.t}</span>`:"—"}</td>
         </tr>`;
       }).join("")}
     </tbody></table></div>
-    ${rows.length>80?`<p class="muted-note" style="text-align:left">共 ${rows.length} 条结果，仅显示前 80 条，请细化关键词。已按难度排序。</p>`:""}`;
+    <p class="muted-note" style="text-align:left">当前按<b>${isSan?"三校生":"普高生"}</b>预录取线（折600分制）从低到高排序，未公布该校线的排在最后。${rows.length>80?`共 ${rows.length} 条结果，仅显示前 80 条，请细化关键词。`:""}</p>`;
 }
 window.dictType = (t)=>{ dictState.type=t; render(); };
 function bindDict(){
@@ -1913,7 +1972,7 @@ function viewWish(){
           return `<tr>
           <td>${i+1}</td>
           <td><b style="cursor:pointer" onclick="openCollege('${r.c.code}')">${esc(r.c.name)}</b></td>
-          <td>${esc(r.c.code)}</td>
+          <td>${/^BX/.test(r.c.code)?"待核实":esc(r.c.code)}</td>
           <td>${esc(r.c.city)}</td>
           <td><span class="df">${r.lineN!=null?r.lineN:"未公布"}</span></td>
           <td>${d?`<span class="diff-tag" style="color:${d.color};background:${d.bg}">${d.t}</span>`:"—"}</td>
@@ -1989,9 +2048,9 @@ window.toggleWishMajor = (code,m)=>{
 window.copyWishText = ()=>{
   const rows = wishRows(); if(!rows.length) return;
   const score = quizState.answers.score;
-  let txt = `我的单招志愿表（${quizState.answers.identity==="sanxiao"?"三校生":"普高生"}${score!=null?"，预估"+score+"分":""}）\n`;
+  let txt = `我的单招志愿表（${quizState.answers.identity==="sanxiao"?"三校生":"普高生"}${score!=null&&score>0?"，预估"+score+"分":""}）\n`;
   rows.forEach((r,i)=>{
-    txt += `${i+1}. ${r.c.name}（代码${r.c.code}·${r.c.city}）`;
+    txt += `${i+1}. ${r.c.name}（代码${/^BX/.test(r.c.code)?"待核实":r.c.code}·${r.c.city}）`;
     txt += r.lineN!=null?` ${r.isSan?"三校生线":"普高生线"}${r.lineN}`:"";
     txt += r.diff!=null?` 分差${r.diff>=0?"+":""}${r.diff}`:"";
     txt += (r.majors&&r.majors.length)?` 意向:${r.majors.join("/")}`:"";
@@ -2026,7 +2085,7 @@ window.wishToImage = ()=>{
     x.strokeStyle="#e7eaf2"; x.strokeRect(16,y,W-32,rowH-8);
     x.fillStyle="#4f46e5"; x.font="bold 20px sans-serif"; x.fillText(String(i+1), 30, y+34);
     x.fillStyle="#141828"; x.font="bold 17px sans-serif"; x.fillText(r.c.name, 60, y+28);
-    x.fillStyle="#5d6577"; x.font="13px sans-serif"; x.fillText(`${r.c.city} · 代码${r.c.code}`, 60, y+48);
+    x.fillStyle="#5d6577"; x.font="13px sans-serif"; x.fillText(`${r.c.city} · 代码${/^BX/.test(r.c.code)?"待核实":r.c.code}`, 60, y+48);
     if(r.majors&&r.majors.length){
       let mj = r.majors.join("、"); if(mj.length>26) mj = mj.slice(0,25)+"…";
       x.fillStyle="#4f46e5"; x.font="12px sans-serif"; x.fillText("意向专业："+mj, 60, y+68);
@@ -2059,7 +2118,7 @@ const ASK_QA = [
 ];
 function genAskScript(){
   const a = quizState.answers;
-  const score = a.score!=null?`预估综合分 ${a.score} 分`:"还没测综合分";
+  const score = (a.score!=null && a.score>0)?`预估综合分 ${a.score} 分`:"我还没做综合分测评（建议先做测评再问）";
   const parts = [
     `老师您好，我是${a.identity==="sanxiao"?"三校生（中职/技校）":"普高生"}，${score}。`,
     a.prefCats.length?`想学的专业方向：${a.prefCats.map(catName).join("、")}。`:"",
@@ -2197,7 +2256,7 @@ function viewSim(){
       <div class="q-title">向院校提出入学申请</div>
       <div class="q-sub">真实流程：2 月上旬登录省考试院官网（sneac.cn / sneac.com）向院校提出申请，成功=同步完成统考报名。<b>不限申请数量</b>，建议冲稳保都申请。勾选你想申请的院校：</div>
       <div class="chips" style="max-height:320px;overflow:auto;padding:4px">
-        ${COLLEGES.filter(c=>!c.noLine && (quizState.answers.identity==="pugao" ? c.puGao!=null : c.sanXiao!=null)).map(c=>`<div class="chip ${simState.applied.includes(c.code)?"sel":""}" onclick="simToggleApply('${c.code}')">${esc(c.name)}${quizState.answers.score!=null?` <span class="cd">${(quizState.answers.identity==="pugao"?c.puGao:c.sanXiao)}分</span>`:""}</div>`).join("")}
+        ${COLLEGES.filter(c=>!c.noLine && (quizState.answers.identity==="pugao" ? c.puGao!=null : c.sanXiao!=null)).map(c=>{ const isSanP = quizState.answers.identity!=="pugao"; const raw = isSanP?c.sanXiao:c.puGao; return `<div class="chip ${simState.applied.includes(c.code)?"sel":""}" onclick="simToggleApply('${c.code}')">${esc(c.name)}${quizState.answers.score!=null?` <span class="cd">${line600(c,isSanP)}分${markOf(c)!==600?`（原${raw}/${markOf(c)}）`:""}</span>`:""}</div>`; }).join("")}
       </div>
       <div class="muted-note" style="text-align:left">已申请 ${simState.applied.length} 所 · 列表已按你的身份过滤（西安电力高专不招三校生、陕西青年职院按专业划线，未列入）</div>
       <div class="q-actions">
@@ -2267,7 +2326,7 @@ function viewSim(){
         <div class="calc-hint">文化模拟 ${cs} + 技能模拟 ${ss}。真实考试的题量难度远高于此，这里只演示判定逻辑。</div>
       </div>
       <div class="tblwrap"><table class="tline"><thead><tr><th>申请院校</th><th>录取线</th><th>判定</th></tr></thead><tbody>
-        ${results.map(r=>`<tr><td><b>${esc(r.c.name)}</b></td><td>${r.line!=null?r.line:"—"}</td><td style="color:${r.cls==="bao"?"var(--ok)":r.cls==="wen"?"var(--warm)":"var(--risk)"}"><b>${r.verdict}</b></td></tr>`).join("")}
+        ${results.map(r=>`<tr><td><b>${esc(r.c.name)}</b></td><td>${r.lineN!=null?`${r.lineN}${markOf(r.c)!==600?` <span style="color:var(--muted);font-size:11px">原${r.line}/${markOf(r.c)}</span>`:""}`:"—"}</td><td style="color:${r.cls==="bao"?"var(--ok)":r.cls==="wen"?"var(--warm)":"var(--risk)"}"><b>${r.verdict}</b></td></tr>`).join("")}
       </tbody></table></div>
       <div class="q-actions">
         <button class="btn ghost small" onclick="simGo(4)">← 上一步</button>
@@ -2471,6 +2530,7 @@ if (document.body && typeof requestAnimationFrame === "function" && typeof perfo
   const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!introDone && !reduceMotion) initIntro();
 }
+loadQuiz();
 render();
 </script>
 </body>
